@@ -2,6 +2,8 @@
 @font-face{font-family:"Reddit Sans";src:url(fonts/reddit-sans.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:Amiri;src:url(fonts/amiri.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Amiri;src:url(fonts/amiri-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Mushaf1;src:url(fonts/mushaf1.woff2) format("woff2");font-display:block}
+@font-face{font-family:Mushaf2;src:url(fonts/mushaf2.woff2) format("woff2");font-display:block}
 :root{
   --bg:#fff; --flaeche:#f4f7f5; --ink:#13201b; --muted:#5f6f68; --line:#e3e9e6; --accent:#0b6b50; --auf-accent:#fff; --warn:#b3362b;
   --text:"Reddit Sans",system-ui,-apple-system,sans-serif; --arab:Amiri,"Geeza Pro",serif;
@@ -29,6 +31,7 @@ button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
 .i{width:22px;height:22px;flex:none;display:block}
 .lead{color:var(--muted)}
 .audio-note{color:var(--muted);font-size:.88rem;margin:0 0 10px}
+label:has(>input.nur-vorlesen){position:relative;cursor:pointer}label:focus-within:has(>input.nur-vorlesen){outline:2px solid var(--accent);outline-offset:3px}
 .nur-vorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .progress{height:3px;background:var(--line);border-radius:3px;overflow:hidden;margin:14px 0 8px}
 .progress>div{height:100%;background:var(--accent);border-radius:3px;transition:width .3s}
@@ -49,13 +52,12 @@ button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
 /* Start */
 .start{display:flex;flex-direction:column}
 .s-titel{font-size:1.05rem;letter-spacing:-.005em;text-align:center;margin:0}
-.buch{position:relative;height:min(50vh,430px);height:min(50svh,430px);min-height:270px;margin:0 calc(-1*var(--rand-r)) 0 calc(-1*var(--rand));cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.buch{position:relative;height:min(42vh,390px);height:min(42svh,390px);min-height:240px;margin:0 calc(-1*var(--rand-r)) 0 calc(-1*var(--rand));cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .buch:active{cursor:grabbing}
 .buch-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .buch-ersatz{position:absolute;inset:0;margin:auto;width:150px;height:214px;border-radius:5px;background:#0d4b3a;color:#d8b25a;outline:1px solid #d8b25a;outline-offset:-9px;display:none;place-items:center;text-align:center;font:700 2rem/1.1 var(--arab)}
 .ohne3d .buch-ersatz{display:grid}
-.buch-hinweis{text-align:center;color:var(--muted);font-size:.88rem;margin:0 0 18px;transition:opacity .25s}
-.oeffnet .buch-hinweis,.oeffnet .zeilen,.oeffnet .s-titel{opacity:0;transition:opacity .35s}
+.oeffnet .zeilen,.oeffnet .s-titel{opacity:0;transition:opacity .35s}
 .zeilen{border-top:1px solid var(--line)}
 .zeile{display:flex;align-items:center;gap:16px;width:100%;padding:15px 0;border-bottom:1px solid var(--line)}
 .zeile>.i{color:var(--muted);width:20px;height:20px}
@@ -72,10 +74,21 @@ button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
 .suche:focus-within{box-shadow:0 0 0 2px var(--accent)}
 .filter{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 8px}
 select{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:9px 12px;max-width:100%}
-.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--rand-r)) 0 calc(-1*var(--rand));padding:2px var(--rand-r) 4px var(--rand)}
-.chips::-webkit-scrollbar,.sprung::-webkit-scrollbar{display:none}
-.chip{flex:none;padding:7px 14px;border:1px solid var(--line);border-radius:99px;font-size:.92rem}
-.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.zeile-paar{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.zeile-paar .zeile{border:0;flex:1;min-width:0}
+.seite-knopf{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line)}
+.seite-knopf.voll{background:var(--accent);border-color:var(--accent);color:var(--auf-accent)}
+.seite-knopf:disabled{opacity:.35}
+
+/* Koran-Seite */
+.seite-block{margin:0 0 34px}.seite-block .z-klein{margin:0}
+.seite-zeile{display:flex;align-items:center;justify-content:space-between;margin:6px 0 4px}
+.seite-zahl{margin:0;font-size:1.5rem;letter-spacing:-.02em}.seite-zahl b{font-size:3.2rem;line-height:1.1;font-weight:650;font-variant-numeric:tabular-nums}
+.seite-info{text-align:center;margin:0}.seite-frage{font-size:1.32rem;font-weight:650;margin:2px 0 14px}
+.seite-sprung{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;margin:12px 0}
+.seite-sprung label,.feld{display:block;color:var(--muted);font-size:.88rem}
+.seite-sprung input,.seite-sprung select,.feld textarea{display:block;width:100%;margin-top:4px;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:9px 12px;font-size:1.06rem}
+.feld{margin:20px 0 12px}.feld textarea{height:auto}
+.seite-mehr{margin-top:10px}.seite-mehr>summary{padding:12px 0;font-weight:500;color:var(--muted)}
 
 /* Lektionslisten */
 .l-zeile{display:flex;align-items:center;gap:14px;width:100%;padding:13px 0;border-bottom:1px solid var(--line)}
@@ -86,6 +99,7 @@ select{border:1px solid var(--line);border-radius:10px;background:var(--bg);padd
 .l-name{font-weight:600;line-height:1.35}
 .l-unter,.l-thema{color:var(--muted);font-size:.88rem;line-height:1.45}
 .l-thema{color:var(--ink);margin-top:4px}
+.l-zahl{color:var(--muted);font-variant-numeric:tabular-nums}.l-zeile>.i{color:var(--muted);width:20px;height:20px}
 .l-ar{font:400 1.45rem/1.3 var(--arab);direction:rtl}
 
 /* Lesen */
@@ -97,6 +111,7 @@ select{border:1px solid var(--line);border-radius:10px;background:var(--bg);padd
 .l-kopf-ar{font:400 2.6rem/1.7 var(--arab);margin:0 0 10px;direction:rtl}
 .l-kopf h1{margin:0 0 2px}.l-kopf .lead{margin:0 0 6px}
 .sprung{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));z-index:7;display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;background:var(--bg);border-bottom:1px solid var(--line);margin:0 calc(-1*var(--rand-r)) 26px calc(-1*var(--rand));padding:0 var(--rand-r) 0 var(--rand)}
+.sprung::-webkit-scrollbar{display:none}
 .sprung button{flex:none;padding:9px 0 11px;color:var(--muted);font-size:.94rem;font-weight:500}
 .lesen section{scroll-margin-top:calc(108px + env(safe-area-inset-top,0px))}
 .lesen section:first-of-type h2{margin-top:32px}
@@ -150,31 +165,45 @@ details[open]>summary>.i:last-child{transform:rotate(45deg)}
 .dua{border-bottom:1px solid var(--line)}
 .dua>summary{padding:15px 0}
 .dua-titel{font-weight:600;line-height:1.4;min-width:0}
-.dua-stand{flex:none;color:var(--accent);font-size:.84rem;font-weight:600;position:relative}
+.dua-stand{flex:none;color:var(--accent);position:relative}
 .dua-innen{padding:2px 0 24px}
 .dua-ar{font:400 1.85rem/2.05 var(--arab);direction:rtl;text-align:right;margin:0 0 12px}
 .dua-laut{font-size:1.06rem;color:var(--accent);font-weight:500;margin:0 0 12px}
 .dua-wdh{font-weight:600}
 .dua-nutzen{color:var(--muted)}
-.dua.playing>summary .dua-titel{color:var(--accent)}
 .knoepfe{margin-top:16px}
-.lernkarte{border-bottom:1px solid var(--line);padding:0 0 26px}
-.lernkarte h2{margin-top:26px}
+.satzliste{list-style:none;margin:14px 0 26px;padding:0}
+.satz-zeile{display:flex;gap:14px;padding:20px 0 6px;border-bottom:1px solid var(--line)}
+.satz-zeile>div{flex:1;min-width:0}
+.satz-zeile .dua-ar{font-size:1.7rem;line-height:1.95}
+.satz-ton{flex:none;width:44px;height:44px;margin-top:8px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--accent)}
+.spielt .satz-ton{background:var(--accent);border-color:var(--accent);color:var(--auf-accent)}
+/* Ein Satz pro Bildschirm */
 .uebung{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-top:calc(10px + env(safe-area-inset-top,0px));margin-bottom:calc(-1*(var(--menue-h) + 32px))}
-.ueb-kopf{display:flex;align-items:center;gap:14px}.ueb-kopf .progress{flex:1}
-.ueb-mitte{flex:1;padding:26px 0}
-.ueb-mitte h1{font-size:1.6rem;margin-bottom:26px}
-.ueb-mitte .dua-ar{font-size:2.1rem}
-.ueb-teil{color:var(--muted);margin:0 0 4px}
-.ueb-davor{color:var(--muted);margin:-14px 0 18px}
-.ueb-ton{margin-top:20px}
+.ueb-kopf{display:flex;align-items:center;gap:14px}.ueb-kopf .progress{flex:1;margin:0}
+.ueb-nr{color:var(--muted);font-size:.92rem;font-variant-numeric:tabular-nums}
+.ueb-mitte{flex:1;display:flex;flex-direction:column;padding:14px 0 20px}
+.ueb-titel{font-size:1rem;font-weight:500;letter-spacing:0;color:var(--muted);text-align:center;margin:0}
+.ueb-mitte.ganz .ueb-titel{color:var(--ink);font-size:1.6rem;font-weight:650;letter-spacing:-.022em;margin:10px 0 0}
+.satz{margin:auto 0;text-align:center;padding:14px 0}
+.satz .dua-ar{text-align:center;font-size:clamp(2.1rem,9.500vw,2.9rem);line-height:1.9;margin-bottom:18px;text-wrap:balance}
+.satz .dua-laut{font-size:1.24rem;line-height:1.5;margin-bottom:14px;text-wrap:balance}
+.satz .dua-de{font-size:1.06rem;margin:0;text-wrap:balance}
+.verdeckt .satz-text{visibility:hidden;height:0;overflow:hidden}
+.satz-zeigen{display:block;width:100%;padding:52px 0;margin:0 0 20px;border-radius:20px;background:var(--flaeche);color:var(--accent);font-weight:600;text-align:center}
+.ueb-ton{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center;padding:4px 0 12px}
+.ton-haupt{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--auf-accent)}.ton-haupt .i{width:32px;height:32px}
+.ton-neben{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);font-size:.84rem;min-width:88px;min-height:48px}
+.ton-neben.an{color:var(--accent);font-weight:650}
+.ton-fehlt{grid-column:1/-1}
+.ueb-hinweis{text-align:center}
+.dreher{width:26px;height:26px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:dreh .8s linear infinite}@keyframes dreh{to{transform:rotate(1turn)}}
 .ueb-fuss{position:sticky;bottom:0;display:flex;gap:10px;background:var(--bg);padding:12px 0 calc(16px + env(safe-area-inset-bottom,0px))}
-.ueb-fuss .audio-btn{flex:1}
-.luecke{color:transparent;border-bottom:2px solid var(--accent);background:var(--flaeche);border-radius:4px 4px 0 0;line-height:1.25;user-select:none;-webkit-user-select:none}
-.luecke.offen{color:inherit;background:none;border-color:var(--line)}
+.ueb-fuss .audio-btn{flex:1}.ueb-fuss .ghost{flex:0 1 34%}
 
 /* Gebet und Qibla (qibla.js) */
 .card{padding:0}
+.kompass-knopf{width:100%;margin:0 0 24px}
 .g-ort,.g-datum{margin:0;color:var(--muted)}
 .g-next{margin:14px 0 22px;font-size:1.14rem}
 .g-liste{border-top:1px solid var(--line);margin:0 0 16px}
@@ -214,7 +243,7 @@ details[open]>summary>.i:last-child{transform:rotate(45deg)}
 
 /* Abspielleiste und Meldungen */
 #kik-player{position:fixed;left:0;right:0;bottom:var(--menue-h);z-index:11;display:flex;align-items:center;gap:12px;background:var(--bg);border-top:1px solid var(--line);padding:10px var(--rand-r) 10px var(--rand)}
-.im-ueben #kik-player{bottom:78px}
+.im-ueben #kik-player{display:none}
 .kp-info{flex:1;min-width:0;display:flex;flex-direction:column}
 .kp-title{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kp-sub{color:var(--muted);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kp-ctrl{display:flex;flex:none}.kp-ctrl button{width:42px;height:44px;display:grid;place-items:center;border-radius:50%}

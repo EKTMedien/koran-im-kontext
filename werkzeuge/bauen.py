@@ -3,9 +3,20 @@
 Der Service Worker hält alle App-Dateien offline bereit. Seine Versionsnummer ist ein Hash über diese Dateien;
 bleibt sie gleich, bekommen installierte Apps die Änderungen nicht.
 """
-import hashlib, json, os
+import hashlib, json, os, re
+
+# Der Name der App steht nur hier. bauen.py trägt ihn in index.html, manifest.webmanifest und app.js ein.
+NAME = "Tadabbur"
+
 wurzel = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(wurzel)
+def ersetze(datei, muster, neu):
+    s = open(datei, encoding="utf-8").read(); t, n = re.subn(muster, lambda m: m[1] + NAME + m[2], s)
+    assert n == neu, f"Name in {datei}: {n} Stellen statt {neu}"
+    if s != t: open(datei, "w", encoding="utf-8").write(t)
+ersetze("index.html", r'(<title>|apple-mobile-web-app-title" content=")[^"<]*(</title>|">)', 2)
+ersetze("manifest.webmanifest", r'("(?:short_)?name": ")[^"]*(")', 2)
+ersetze("app.js", r'(const APP_NAME = ")[^"]*(")', 1)
 endungen = (".js", ".css", ".png", ".webmanifest", ".woff2", ".m4a", ".mp3")
 dateien = ["index.html"]
 for ordner in (".", "fonts", "audio"):

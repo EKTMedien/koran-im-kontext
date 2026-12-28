@@ -1,6 +1,6 @@
 // Grundlagenmodul + Lektionen 1–6 (Offenbarungsreihenfolge, Kairoer Chronologie)
 window.GRUNDLAGEN = {
-  titel: "Grundlagen: Wie du den Koran im Kontext liest",
+  titel: "Grundlagen: Wie du den Koran richtig einordnest",
   kurz: "Bevor du mit Sure 96 startest: Was Offenbarung bedeutet, warum die Reihenfolge im Buch nicht die Reihenfolge der Herabsendung ist, was Asbāb an-Nuzūl sind, woran man guten Tafsir erkennt, wie Hadith-Quellen funktionieren – und was die hanafitische Rechtsschule ist.",
   abschnitte: [
     {t: "Was ist der Koran – und wie kam er herab?",

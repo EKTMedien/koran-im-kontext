@@ -18,6 +18,9 @@ const S = {
   haken: '<path d="m5 12.500 4.500 4.500L19 7.500"/>',
   laden: '<path d="M12 4v11M7.500 10.800 12 15.300l4.500-4.500M5 19.500h14"/>',
   suche: '<circle cx="11" cy="11" r="6.500"/><path d="m16 16 4 4"/>',
+  minus: '<path d="M5 12h14"/>',
+  auge: '<path d="M3 12c2.4-4 5.400-6 9-6s6.600 2 9 6c-2.400 4-5.400 6-9 6s-6.600-2-9-6z"/><circle cx="12" cy="12" r="2.600"/>',
+  kompass: '<circle cx="12" cy="12" r="8.500"/><path d="m15.500 8.500-2 5-5 2 2-5z"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
 };
 window.ICON = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round">${S[n] || ""}</svg>`;

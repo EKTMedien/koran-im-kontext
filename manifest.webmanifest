@@ -1,7 +1,7 @@
 {
-  "name": "Koran im Kontext",
-  "short_name": "Koran",
-  "description": "Alle 114 Suren in Offenbarungsreihenfolge mit Tafsir, Duʿās und Rezitation.",
+  "name": "Tadabbur",
+  "short_name": "Tadabbur",
+  "description": "Koran-Seite merken, Duʿās Satz für Satz lernen, Gebetszeiten und alle 114 Suren mit Tafsir.",
   "lang": "de",
   "start_url": "./",
   "scope": "./",

@@ -34,7 +34,7 @@ function himmelsrichtung(b){
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 /* ───────── Zustand ───────── */
-let ort = null;            // {lat, lon, name, quelle, zeit}
+let ort = {lat: 50.938, lon: 6.960, name: "Köln", quelle: "stadt"}; // wie die Gebetszeiten, bis ein anderer Ort gewählt ist
 let heading = null;        // geglättete Blickrichtung in Grad
 let anzeigeDrehung = 0;    // fortlaufender Drehwinkel für weiche Animation
 let kompassStatus = "aus"; // aus | wartet | aktiv | keiner | ohnewert | verweigert | fehler
@@ -267,17 +267,20 @@ function aktualisiere(){
 }
 
 function view(){
+  return `<div class="view"><h1>Gebet</h1>
+    <button type="button" class="audio-btn kompass-knopf" data-kompass>${window.ICON("kompass")}Gebetsrichtung</button>
+    ${gebetHtml()}</div>`;
+}
+function richtungKurz(){ ladeOrt(); if (!ort) return ""; const b = qiblaRichtung(ort.lat, ort.lon); return `${Math.round(b)}° ${himmelsrichtung(b)}, ${ort.name}`; }
+function viewKompass(){
   ladeOrt();
   const b = ort ? qiblaRichtung(ort.lat, ort.lon) : null;
   const optionen = STAEDTE.map(([land, liste]) => `<optgroup label="${esc(land)}">${liste.map(([n, la, lo]) =>
     `<option value="${la},${lo},${esc(n)}" ${ort && ort.name === n ? "selected" : ""}>${esc(n)}</option>`).join("")}</optgroup>`).join("");
-  let html = `<div class="view"><h1>Gebet</h1>
-    ${gebetHtml()}
-    <h2 id="qibla-kompass">Qibla</h2>
-    <p class="lead">Die Richtung zur Kaaba, auf deinem Gerät berechnet. Funktioniert ohne Internet.</p>`;
+  let html = "";
   if (!IN_APP) {
     html += `<div class="app-banner" style="margin:0 0 16px"><p>Den <b>Live-Kompass</b> mit GPS gibt es nur in der Koran-App (claude.ai erlaubt keinen Zugriff auf Sensoren). Hier kannst du die Richtung für deine Stadt nachschlagen.</p>
-      <a class="audio-btn" href="${APP_URL}#qibla" target="_blank" rel="noopener">Kompass in der App öffnen</a></div>`;
+      <a class="audio-btn" href="${APP_URL}#kompass" target="_blank" rel="noopener">Kompass in der App öffnen</a></div>`;
   }
   html += `<div class="q-wrap">
     <div class="q-box" id="q-box">
@@ -310,7 +313,7 @@ function view(){
   </ul></div>
   <div class="hanafibox" style="margin-top:16px"><h3>Nach hanafitischer Schule</h3>
     <p style="margin:0">Wer die Kaaba nicht sieht, muss sich nach hanafitischer Schule auf ihre <b>Richtung (dschiha)</b> ausrichten, nicht auf den exakten Punkt. Kleine Abweichungen machen das Gebet nicht ungültig; die hanafitischen Gelehrten erlauben einen Spielraum, solange man noch zur Seite der Kaaba hin gewandt ist. Der Prophet ﷺ sagte zu den Leuten Medinas: „Was zwischen Osten und Westen liegt, ist Qibla“ (at-Tirmidhī, Nr. 342; hasan) – für Medina liegt Mekka im Süden. Ein Kompass, der ein paar Grad abweicht, ist also kein Problem. Hast du dich nach bestem Bemühen (taḥarrī) ausgerichtet und stellst später einen Fehler fest, ist dein Gebet gültig.</p></div>
-  </div>`;
+  `;
   return html;
 }
 function neuZeichnen(){
@@ -332,5 +335,5 @@ function bind(root){
 }
 function leave(){ stoppeKompass(); kompassStatus = "aus"; clearInterval(uhr); uhr = null; }
 
-window.KIK_QIBLA = {view, bind, leave, qiblaRichtung, entfernungKm, naechstes, naechstesKurz, isActive: () => !!listener};
+window.KIK_QIBLA = {view, viewKompass, richtungKurz, starte: () => { if (IN_APP && navigator.maxTouchPoints > 0) starteKompass(); }, bind, leave, qiblaRichtung, entfernungKm, naechstes, naechstesKurz, isActive: () => !!listener};
 })();
