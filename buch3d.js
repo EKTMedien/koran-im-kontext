@@ -1,5 +1,5 @@
 // 3D-Koran der Startseite (three.js, lokal eingebunden). Einband, Prägung und Buchseiten werden im Browser gezeichnet,
-// es gibt keine Bilddateien. Stil: nachtblauer Einband mit erhabener Kupferprägung, Licht wandert darüber, Sterne schweben
+// es gibt keine Bilddateien. Stil: tiefgrüner Ledereinband mit erhabener Goldprägung, Licht wandert darüber, Sterne schweben
 // davor. Unten auf dem Deckel leuchtet die Moschee des Propheten in Medina, innen liegen die beiden Schmuckseiten in der
 // echten Seitenschrift (mushaf.js). Arabische Bindung: Der Buchrücken liegt rechts, der Deckel klappt nach rechts auf.
 (function(){
@@ -56,7 +56,7 @@ function ranke(c, x0, y0, x1, y1, n, hub){
 // Spitzbogen mit der Spitze oben, unten offen auf Höhe y1
 function bogen(c, x, y0, y1, r){ const s = y0 + r * 1.15; c.beginPath(); c.moveTo(x - r, y1); c.lineTo(x - r, s); c.bezierCurveTo(x - r, s - r * .62, x - r * .42, s - r * .86, x, y0); c.bezierCurveTo(x + r * .42, s - r * .86, x + r, s - r * .62, x + r, s); c.lineTo(x + r, y1); }
 const MITTE = {x: 512, y: 668, r: 262}, STADT = {x: 512, y: 1306, r: 262};
-// Alles, was erhaben und kupfern ist. Farbe, Relief und Metall entstehen aus derselben Zeichnung.
+// Alles, was erhaben und golden ist. Farbe, Relief und Metall entstehen aus derselben Zeichnung.
 function praegung(c, w, h){
   c.strokeStyle = c.fillStyle = "#fff"; c.lineJoin = c.lineCap = "round";
   const rahmen = (e, s) => { c.lineWidth = s; c.strokeRect(e, e, w - 2 * e, h - 2 * e); };
@@ -97,14 +97,14 @@ function praegung(c, w, h){
 }
 function moschee(c, licht){
   const {x, y, r} = STADT; c.save(); c.beginPath(); c.arc(x, y, r - 6, Math.PI, 0); c.closePath(); c.clip();
-  const g = c.createRadialGradient(x, y - 20, 20, x, y - 20, r); g.addColorStop(0, "#fff3d6"); g.addColorStop(.45, "#ffc07e"); g.addColorStop(1, "#8d3f22"); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, r);
-  const f = licht ? "#1c0d0a" : "#4a1f1c"; c.fillStyle = f;
+  const g = c.createRadialGradient(x, y - 20, 20, x, y - 20, r); g.addColorStop(0, "#fff4d2"); g.addColorStop(.45, "#f2c273"); g.addColorStop(1, "#6b4a18"); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, r);
+  const f = licht ? "#0c0f08" : "#22301f"; c.fillStyle = f;
   const kuppel = (a, b, q, k) => { c.fillStyle = k; c.fillRect(a - q, b, 2 * q, 26); c.beginPath(); c.moveTo(a - q, b); c.bezierCurveTo(a - q * 1.14, b - q * .9, a - q * .4, b - q * 1.12, a, b - q * 1.5); c.bezierCurveTo(a + q * .4, b - q * 1.12, a + q * 1.14, b - q * .9, a + q, b); c.fill(); c.fillRect(a - 2, b - q * 1.5 - 18, 4, 20); };
   const turm = (a, b, q) => { c.fillStyle = f; c.fillRect(a - q, b, 2 * q, y - b); c.fillRect(a - q * 1.7, b + 34, q * 3.4, 7); c.fillRect(a - q * 1.7, b + 78, q * 3.4, 7); c.beginPath(); c.moveTo(a - q, b); c.quadraticCurveTo(a - q, b - 14, a, b - 32); c.quadraticCurveTo(a + q, b - 14, a + q, b); c.fill(); };
   turm(x - 128, y - 184, 9); turm(x + 128, y - 184, 9); turm(x - 196, y - 124, 7); turm(x + 196, y - 124, 7);
-  kuppel(x - 82, y - 84, 25, f); kuppel(x + 82, y - 84, 25, f); kuppel(x, y - 104, 52, licht ? "#0c2a1c" : "#1f6a4c");
+  kuppel(x - 82, y - 84, 25, f); kuppel(x + 82, y - 84, 25, f); kuppel(x, y - 104, 52, licht ? "#0a3a26" : "#14724f");
   c.fillStyle = f; c.fillRect(x - r, y - 80, 2 * r, 80);
-  c.fillStyle = "#ffd9a0"; for (let i = -6; i <= 6; i++) { bogen(c, x + i * 38, y - 62, y, 11); c.fill(); }
+  c.fillStyle = "#ffe2a6"; for (let i = -6; i <= 6; i++) { bogen(c, x + i * 38, y - 62, y, 11); c.fill(); }
   c.restore();
 }
 function rauschen(c, w, h, staerke){
@@ -118,61 +118,62 @@ function rauschen(c, w, h, staerke){
   c.putImageData(d, 0, 0);
 }
 function einbandTexturen(){
-  const w = 1024, h = 1463, farbig = t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; }, neu = () => leinwand(w, h);
-  const [m, mc] = neu(); praegung(mc, w, h);
-  // Kupfer mit heller Kante oben links und dunkler unten rechts
-  const kante = (dx, dy, farbe) => { const [k, c] = neu(); c.drawImage(m, 0, 0); c.globalCompositeOperation = "destination-out"; c.drawImage(m, dx, dy); c.globalCompositeOperation = "source-in"; c.fillStyle = farbe; c.fillRect(0, 0, w, h); return k; };
-  const [ku, kc] = neu(); kc.drawImage(m, 0, 0); kc.globalCompositeOperation = "source-in";
-  const g = kc.createLinearGradient(0, 0, w * .5, h); ["#ffd2a6", "#e79a63", "#f6bd8a", "#cf7c48", "#f3b27c", "#d98a55"].forEach((f, i) => g.addColorStop(i / 5, f)); kc.fillStyle = g; kc.fillRect(0, 0, w, h);
-  const [k1, f] = neu();
-  f.fillStyle = "#24409f"; f.fillRect(0, 0, w, h);
-  // Pinselstriche im Blau
+  // Gezeichnet wird in 1024 × 1463, die Leinwand ist Q-mal so fein, damit das Gold auch auf dem iPhone scharf bleibt
+  const w = 1024, h = 1463, Q = 1.5, farbig = t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; }, neu = () => { const l = leinwand(w * Q, h * Q); l[1].scale(Q, Q); return l; };
+  const lege = (c, k, x = 0, y = 0) => c.drawImage(k, x, y, w, h), koernig = (c, s) => rauschen(c, c.canvas.width, c.canvas.height, s);
   let z = 11; const zufall = () => (z = z * 16807 % 2147483647) / 2147483647;
-  for (let i = 0; i < 900; i++) { const x = zufall() * w, y = zufall() * h, l = 20 + zufall() * 90; f.strokeStyle = i % 3 ? `rgba(14,26,92,${.1 + zufall() * .25})` : `rgba(96,132,232,${.08 + zufall() * .18})`; f.lineWidth = 1 + zufall() * 4; f.beginPath(); f.moveTo(x, y); f.quadraticCurveTo(x + 10 * (zufall() - .5), y + l / 2, x + 24 * (zufall() - .5), y + l); f.stroke(); }
-  f.fillStyle = "rgba(9,15,58,.72)"; f.fillRect(66, 66, w - 132, 82); f.fillRect(66, h - 148, w - 132, 82); f.fillRect(66, 148, 82, h - 296); f.fillRect(w - 148, 148, 82, h - 296);
-  const nacht = f.createRadialGradient(512, 668, 120, 512, 668, 700); nacht.addColorStop(0, "#1d3593"); nacht.addColorStop(.45, "#0f1f66"); nacht.addColorStop(1, "#080f3a"); f.fillStyle = nacht; bogen(f, 512, 172, h - 150, 322); f.fill();
-  for (let i = 0; i < 260; i++) { f.fillStyle = `rgba(255,232,206,${.25 + zufall() * .6})`; f.beginPath(); f.arc(210 + zufall() * 604, 420 + zufall() * 880, .8 + zufall() * 1.8, 0, 7); f.fill(); }
-  f.fillStyle = "#0a1450"; f.beginPath(); f.arc(MITTE.x, MITTE.y, 180, 0, 7); f.fill();
-  moschee(f); rauschen(f, w, h, 12);
-  f.save(); f.shadowColor = "rgba(2,4,22,.95)"; f.shadowBlur = 16; f.shadowOffsetX = 4; f.shadowOffsetY = 8; f.drawImage(ku, 0, 0); f.restore();
-  f.drawImage(kante(3, 4, "rgba(255,240,218,.85)"), 0, 0); f.drawImage(kante(-3, -4, "rgba(92,36,16,.8)"), 0, 0);
-  // Relief: weiche Kante, damit die Prägung rund wirkt
-  const [k2, r] = neu(); r.fillStyle = "#404040"; r.fillRect(0, 0, w, h); rauschen(r, w, h, 34);
-  r.shadowColor = "#fff"; r.shadowOffsetX = 3 * w; r.shadowBlur = 11; r.drawImage(m, -3 * w, 0); r.shadowBlur = 4; r.globalAlpha = .7; r.drawImage(m, -3 * w, 0);
-  const [k3, o] = neu(), [km, oc] = neu(); oc.drawImage(m, 0, 0); oc.globalCompositeOperation = "source-in"; oc.fillStyle = "rgb(0,92,225)"; oc.fillRect(0, 0, w, h);
-  o.fillStyle = "rgb(0,150,20)"; o.fillRect(0, 0, w, h); o.drawImage(km, 0, 0);
+  const [m, mc] = neu(); praegung(mc, w, h);
+  // Gold mit heller Kante oben links und dunkler unten rechts
+  const kante = (dx, dy, farbe) => { const [k, c] = neu(); lege(c, m); c.globalCompositeOperation = "destination-out"; lege(c, m, dx, dy); c.globalCompositeOperation = "source-in"; c.fillStyle = farbe; c.fillRect(0, 0, w, h); return k; };
+  const [ku, kc] = neu(); lege(kc, m); kc.globalCompositeOperation = "source-in";
+  const g = kc.createLinearGradient(0, 0, w * .5, h); ["#f8dfa4", "#dcae5c", "#f1cf8a", "#c8964a", "#eac47c", "#cf9f52"].forEach((f, i) => g.addColorStop(i / 5, f)); kc.fillStyle = g; kc.fillRect(0, 0, w, h);
+  const [k1, f] = neu(), feld = f.createRadialGradient(512, 640, 200, 512, 731, 960);
+  feld.addColorStop(0, "#0f6046"); feld.addColorStop(.6, "#0a4633"); feld.addColorStop(1, "#052c20"); f.fillStyle = feld; f.fillRect(0, 0, w, h);
+  f.fillStyle = "rgba(2,24,17,.62)"; f.fillRect(66, 66, w - 132, 82); f.fillRect(66, h - 148, w - 132, 82); f.fillRect(66, 148, 82, h - 296); f.fillRect(w - 148, 148, 82, h - 296);
+  const nacht = f.createRadialGradient(512, 668, 120, 512, 668, 700); nacht.addColorStop(0, "#0d5a42"); nacht.addColorStop(.45, "#063827"); nacht.addColorStop(1, "#021a12"); f.fillStyle = nacht; bogen(f, 512, 172, h - 150, 322); f.fill();
+  for (let i = 0; i < 200; i++) { f.fillStyle = `rgba(250,226,170,${.2 + zufall() * .5})`; f.beginPath(); f.arc(210 + zufall() * 604, 420 + zufall() * 880, .6 + zufall() * 1.3, 0, 7); f.fill(); }
+  f.fillStyle = "#03251a"; f.beginPath(); f.arc(MITTE.x, MITTE.y, 180, 0, 7); f.fill();
+  moschee(f); koernig(f, 9);
+  f.save(); f.shadowColor = "rgba(0,10,6,.95)"; f.shadowBlur = 15 * Q; f.shadowOffsetX = 3 * Q; f.shadowOffsetY = 7 * Q; lege(f, ku); f.restore();
+  lege(f, kante(2.2, 3, "rgba(255,248,224,.85)")); lege(f, kante(-2.2, -3, "rgba(84,52,12,.8)"));
+  // Relief: Ledernarbung und eine weiche Kante, damit die Prägung rund wirkt
+  const [k2, r] = neu(); r.fillStyle = "#3c3c3c"; r.fillRect(0, 0, w, h);
+  for (let i = 0; i < 15000; i++) { const q = 2 + zufall() * 4.5; r.strokeStyle = `rgba(${zufall() < .5 ? "20,20,20" : "104,104,104"},.4)`; r.lineWidth = 1.1; r.beginPath(); r.arc(zufall() * w, zufall() * h, q, zufall() * 6, zufall() * 6 + 2); r.stroke(); }
+  r.shadowColor = "#fff"; r.shadowOffsetX = 3 * w * Q; r.shadowBlur = 10 * Q; lege(r, m, -3 * w); r.shadowBlur = 3.5 * Q; r.globalAlpha = .75; lege(r, m, -3 * w);
+  const [k3, o] = neu(), [km, oc] = neu(); lege(oc, m); oc.globalCompositeOperation = "source-in"; oc.fillStyle = "rgb(0,88,205)"; oc.fillRect(0, 0, w, h);
+  o.fillStyle = "rgb(0,142,10)"; o.fillRect(0, 0, w, h); lege(o, km);
   // Was von selbst leuchtet: Moschee und Lampe
   const [k4, e] = neu(); e.fillStyle = "#000"; e.fillRect(0, 0, w, h);
-  const schimmer = (x, y, q, a) => { const v = e.createRadialGradient(x, y, 4, x, y, q); v.addColorStop(0, `rgba(255,176,104,${a})`); v.addColorStop(1, "rgba(255,150,80,0)"); e.fillStyle = v; e.fillRect(x - q, y - q, 2 * q, 2 * q); };
-  schimmer(512, 304, 170, .75); schimmer(STADT.x, STADT.y - 100, 400, .4); schimmer(MITTE.x, MITTE.y, 330, .26); moschee(e, true);
+  const schimmer = (x, y, q, a) => { const v = e.createRadialGradient(x, y, 4, x, y, q); v.addColorStop(0, `rgba(255,206,120,${a})`); v.addColorStop(1, "rgba(220,160,70,0)"); e.fillStyle = v; e.fillRect(x - q, y - q, 2 * q, 2 * q); };
+  schimmer(512, 304, 150, .6); schimmer(STADT.x, STADT.y - 100, 380, .3); schimmer(MITTE.x, MITTE.y, 320, .16); moschee(e, true);
   return {map: farbig(new T.CanvasTexture(k1)), bumpMap: new T.CanvasTexture(k2), orm: new T.CanvasTexture(k3), licht: farbig(new T.CanvasTexture(k4))};
 }
 function schnittTextur(waagerecht){
   const [k, c] = leinwand(waagerecht ? 512 : 64, waagerecht ? 64 : 512), w = k.width, h = k.height;
-  c.fillStyle = "#e8bd8c"; c.fillRect(0, 0, w, h);
-  for (let i = 0; i < 64; i++) { c.fillStyle = `rgba(112,52,24,${.10 + .22 * ((i * 37) % 11) / 11})`; waagerecht ? c.fillRect(0, i, w, .6) : c.fillRect(i, 0, .6, h); }
+  c.fillStyle = "#e2c07a"; c.fillRect(0, 0, w, h);
+  for (let i = 0; i < 64; i++) { c.fillStyle = `rgba(104,72,18,${.10 + .22 * ((i * 37) % 11) / 11})`; waagerecht ? c.fillRect(0, i, w, .6) : c.fillRect(i, 0, .6, h); }
   const t = new T.CanvasTexture(k); t.colorSpace = T.SRGBColorSpace; return t;
 }
 // Die beiden Schmuckseiten am Anfang: rechts al-Fātiḥa, links der Beginn von al-Baqara
 function schmuckseite(nr){
-  const w = 900, h = 1300, [k, c] = leinwand(w, h), gold = "#c98450", blau = "#1c2f86", gruen = "#101c5c", creme = "#fdf6e8";
+  const w = 900, h = 1300, [k, c] = leinwand(w, h), gold = "#c39a4c", blau = "#0c4a37", gruen = "#06301f", creme = "#fdf8ea";
   const feld = (e, f) => { c.fillStyle = f; c.fillRect(e, e, w - 2 * e, h - 2 * e); };
   feld(0, creme); feld(34, gold); feld(40, blau); feld(128, gold); feld(136, gruen); feld(150, gold);
-  c.fillStyle = c.strokeStyle = "#f1bd8d";
+  c.fillStyle = c.strokeStyle = "#e9cd8d";
   ranke(c, 126, 84, w - 126, 84, 9, 26); ranke(c, w - 126, h - 84, 126, h - 84, 9, 26); ranke(c, w - 84, 126, w - 84, h - 126, 15, 26); ranke(c, 84, h - 126, 84, 126, 15, 26);
   for (const [x, y] of [[84, 84], [w - 84, 84], [84, h - 84], [w - 84, h - 84]]) { c.fillStyle = gold; stern(c, x, y, 38, 8, .72, 0); c.fill(); c.fillStyle = "#fdf6e8"; stern(c, x, y, 20, 8, .6, 0); c.fill(); }
   const x = w / 2, y = h / 2, oben = 156, hoehe = 128;
   // Felder für Name und Seitenzahl
   for (const [y0, t, gr] of [[oben, nr ? "سُورَةُ البَقَرَةِ" : "سُورَةُ الفَاتِحَةِ", 60], [h - oben - hoehe, nr ? "٢" : "١", 54]]) {
     c.fillStyle = blau; c.fillRect(156, y0, w - 312, hoehe);
-    c.fillStyle = "#f1bd8d"; for (const v of [-1, 1]) for (const d of [-1, -.5, 0, .5, 1]) { blatt(c, x + v * 206, y0 + hoehe / 2, v * Math.PI / 2 + d, 8, 62, 12); c.fill(); }
+    c.fillStyle = "#e9cd8d"; for (const v of [-1, 1]) for (const d of [-1, -.5, 0, .5, 1]) { blatt(c, x + v * 206, y0 + hoehe / 2, v * Math.PI / 2 + d, 8, 62, 12); c.fill(); }
     c.fillStyle = creme; c.strokeStyle = gold; c.lineWidth = 5; c.beginPath(); c.ellipse(x, y0 + hoehe / 2, 192, 48, 0, 0, 7); c.fill(); c.stroke();
     c.fillStyle = "#17211d"; c.textAlign = "center"; c.direction = "rtl"; c.font = `700 ${gr}px Amiri`; c.fillText(t, x, y0 + hoehe / 2 + gr * .3);
   }
   // Textfeld: Mandelform auf blauem Grund mit Blüten in den Ecken
   const y1 = oben + hoehe + 8, h1 = h - 2 * y1;
   c.fillStyle = gruen; c.fillRect(156, y1, w - 312, h1);
-  c.fillStyle = "#f1bd8d";
+  c.fillStyle = "#e9cd8d";
   for (const [ex, ey, a0] of [[156, y1, Math.PI / 2], [w - 156, y1, Math.PI], [w - 156, y1 + h1, -Math.PI / 2], [156, y1 + h1, 0]]) for (let i = 0; i <= 4; i++) { blatt(c, ex, ey, a0 + i * Math.PI / 8, 14, 120, 15); c.fill(); }
   c.fillStyle = gold; c.beginPath(); c.ellipse(x, y, 292, 356, 0, 0, 7); c.fill();
   c.fillStyle = creme; c.beginPath(); c.ellipse(x, y, 282, 346, 0, 0, 7); c.fill();
@@ -198,24 +199,24 @@ function platte(b, h, d, r, mat){
 // Dunkler Raum mit wenigen Lichtflächen: warm von links oben, kühl von rechts
 function umgebung(){
   const s = new T.Scene(), g = new T.BoxGeometry();
-  s.add(new T.Mesh(g, new T.MeshBasicMaterial({color: 0x1a2350, side: T.BackSide})));
+  s.add(new T.Mesh(g, new T.MeshBasicMaterial({color: 0x4a4a38, side: T.BackSide})));
   s.children[0].scale.setScalar(20);
   const licht = (x, y, z, a, b, c, k, f) => { const m = new T.Mesh(g, new T.MeshBasicMaterial({color: new T.Color(...f).multiplyScalar(k)})); m.position.set(x, y, z); m.scale.set(a, b, c); s.add(m); };
-  const warm = [1, .86, .7], kuehl = [.55, .7, 1];
+  const warm = [1, .92, .78], kuehl = [.72, .95, .86];
   licht(0, 9, 3, 9, .2, 5, 9, warm); licht(-9, 2, 4, .2, 8, 4, 10, warm); licht(9, 3, 1, .2, 6, 3, 7, kuehl); licht(-3, 3, 9.5, 5, 4, .2, 3, warm); licht(4, -5, 9, 5, 2, .2, 1.4, kuehl);
   const p = new T.PMREMGenerator(renderer), r = p.fromScene(s, .03).texture; p.dispose(); return r;
 }
 function schwebendes(){
-  const s = new T.Shape(); for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, q = i % 2 ? .45 : 1; s[i ? "lineTo" : "moveTo"](q * Math.sin(a), q * Math.cos(a)); }
-  const form = new T.ExtrudeGeometry(s, {depth: .12, bevelEnabled: true, bevelThickness: .16, bevelSize: .1, bevelSegments: 1});
-  const kupfer = new T.MeshStandardMaterial({color: 0xf0a877, metalness: 1, roughness: .34, flatShading: true});
-  for (const [x, y, z, g] of [[-1.5, 1.5, .5, .17], [1.62, 1.72, -.5, .24], [-1.7, -.5, -.8, .13], [1.55, -1.45, .8, .2], [-1.25, -1.72, .9, .13], [1.8, .2, -1.2, .12], [-2.7, .8, -1, .22], [2.8, -.6, -.6, .26], [-3.3, -1.2, .2, .2], [3.7, 1.3, -1.4, .2]]) {
-    const m = new T.Mesh(form, kupfer); m.scale.setScalar(g); m.position.set(x, y, z); m.userData = {x, y, p: x * 3 + y}; scene.add(m); sterne.push(m);
+  const s = new T.Shape(); for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, q = i % 2 ? .4 : 1; s[i ? "lineTo" : "moveTo"](q * Math.sin(a), q * Math.cos(a)); }
+  const form = new T.ExtrudeGeometry(s, {depth: .02, bevelEnabled: true, bevelThickness: .2, bevelSize: .24, bevelSegments: 1});
+  const stern3d = new T.MeshStandardMaterial({color: 0xe2b562, metalness: 1, roughness: .26, flatShading: true});
+  for (const [x, y, z, g] of [[-1.55, 1.45, .3, .1], [1.62, 1.62, -.5, .15], [-1.75, -.55, -.8, .08], [1.6, -1.4, .5, .11], [-1.35, -1.62, .4, .07], [1.95, .15, -1.2, .07], [-2.8, .8, -1, .13], [2.9, -.6, -.6, .15], [-3.4, -1.1, .2, .11], [3.7, 1.2, -1.4, .12]]) {
+    const m = new T.Mesh(form, stern3d); m.scale.setScalar(g); m.position.set(x, y, z); m.userData = {x, y, p: x * 3 + y}; scene.add(m); sterne.push(m);
   }
   const n = 170, p = new Float32Array(n * 3); let z = 5; const f = () => (z = z * 16807 % 2147483647) / 2147483647 - .5;
   for (let i = 0; i < n; i++) { p[i * 3] = f() * 11; p[i * 3 + 1] = f() * 6; p[i * 3 + 2] = f() * 4 - .6; }
   const g = new T.BufferGeometry(); g.setAttribute("position", new T.BufferAttribute(p, 3));
-  staub = new T.Points(g, new T.PointsMaterial({color: 0xffdcb8, size: .022, transparent: true, opacity: .75, depthWrite: false})); scene.add(staub);
+  staub = new T.Points(g, new T.PointsMaterial({color: 0xf6dfae, size: .018, transparent: true, opacity: .75, depthWrite: false})); scene.add(staub);
 }
 // Ein Blatt, das sich beim Umschlagen biegt. u läuft vom freien Rand (0) zum Rücken (1).
 function baueBlatt(b, h, vorn, hinten){
@@ -235,12 +236,12 @@ function baue(){
   renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.3;
   scene = new T.Scene(); scene.environment = umgebung();
   cam = new T.PerspectiveCamera(28, 1, .1, 60);
-  key = new T.DirectionalLight(0xffdcb8, 3); scene.add(key);
-  glut = new T.PointLight(0xffb070, 0, 9, 1.6); scene.add(glut);
+  key = new T.DirectionalLight(0xffeccb, 3); scene.add(key);
+  glut = new T.PointLight(0xffcf86, 0, 9, 1.6); scene.add(glut);
 
   const tx = einbandTexturen();
-  leder = new T.MeshStandardMaterial({map: tx.map, bumpMap: tx.bumpMap, bumpScale: 3.2, metalness: 1, roughness: 1, metalnessMap: tx.orm, roughnessMap: tx.orm, emissive: 0xffffff, emissiveMap: tx.licht, emissiveIntensity: .8});
-  const glatt = new T.MeshStandardMaterial({color: 0x1d3590, roughness: .55, metalness: .1});
+  leder = new T.MeshPhysicalMaterial({clearcoat: .22, clearcoatRoughness: .38, map: tx.map, bumpMap: tx.bumpMap, bumpScale: 3, metalness: 1, roughness: 1, metalnessMap: tx.orm, roughnessMap: tx.orm, emissive: 0xffffff, emissiveMap: tx.licht, emissiveIntensity: .8});
+  const glatt = new T.MeshStandardMaterial({color: 0x0a4a36, roughness: .5, metalness: .08});
   const papier = new T.MeshStandardMaterial({color: 0xfbf6e6, roughness: .95});
   buch = new T.Group(); scene.add(buch);
 
@@ -257,7 +258,7 @@ function baue(){
   bogen.absellipse(0, 0, .12, r - .05, Math.PI / 2, -Math.PI / 2, true);
   const ruecken = new T.Mesh(new T.ExtrudeGeometry(bogen, {depth: H, bevelEnabled: false, curveSegments: 24}), glatt);
   ruecken.rotation.x = Math.PI / 2; ruecken.position.set(B / 2 - .01, H / 2, 0); buch.add(ruecken);
-  const gold = new T.MeshStandardMaterial({color: 0xe79a63, metalness: 1, roughness: .32});
+  const gold = new T.MeshStandardMaterial({color: 0xdcae5c, metalness: 1, roughness: .32});
   const reif = new T.Shape();
   reif.absellipse(0, 0, .176, r + .001, -Math.PI / 2, Math.PI / 2, false);
   reif.absellipse(0, 0, .15, r - .02, Math.PI / 2, -Math.PI / 2, true);
@@ -279,7 +280,7 @@ function baue(){
   for (let i = 0; i < BLAETTER; i++) { const b = baueBlatt(bb - .05, bh - .02, leer, i === BLAETTER - 1 ? seiteRechts : leerHinten); b.position.set(B / 2 - .04, 0, D / 2); b.visible = false; buch.add(b); blaetter.push(b); }
 
   const [sk, sc] = leinwand(256, 256), v = sc.createRadialGradient(128, 128, 6, 128, 128, 127);
-  v.addColorStop(0, "rgba(255,168,104,.75)"); v.addColorStop(.35, "rgba(122,92,190,.32)"); v.addColorStop(1, "rgba(30,50,160,0)");
+  v.addColorStop(0, "rgba(244,202,122,.5)"); v.addColorStop(.35, "rgba(52,140,100,.26)"); v.addColorStop(1, "rgba(10,70,48,0)");
   sc.fillStyle = v; sc.fillRect(0, 0, 256, 256);
   schein = new T.Mesh(new T.PlaneGeometry(8.4, 7.4), new T.MeshBasicMaterial({map: new T.CanvasTexture(sk), transparent: true, depthWrite: false, toneMapped: false}));
   schein.position.z = -2; scene.add(schein);
@@ -320,10 +321,10 @@ function zeichne(jetzt){
   blaetter.forEach((b, i) => { b.visible = auf > 0; if (auf > 0) biege(b, teil(auf, .1 + i * .1, .58) * OFFEN, .076 + i * .004); });
   const breite = 2.7 + 2 * k, hoehe = 3.86 - .46 * k + Math.sin(Math.PI * k) * .7, tan = Math.tan(cam.fov * Math.PI / 360);
   cam.position.z = (Math.max(hoehe / 2 / tan, breite / 2 / tan / cam.aspect) + .6) * (1 - .5 * nah);
-  // Das Licht wandert über das Kupfer
+  // Das Licht wandert über das Gold
   key.position.set(Math.sin(s * .55) * 6, 3.5 + Math.cos(s * .4) * 2, 5); key.intensity = 3.2 * e;
   glut.position.set(Math.sin(s * .8) * 1.6, Math.cos(s * .6) * 1.8, 1.7); glut.intensity = 5 * e + 9 * Math.sin(Math.PI * Math.min(1, auf * 1.2));
-  leder.envMapIntensity = .12 + .88 * e; leder.emissiveIntensity = (.75 + Math.sin(s * 1.3) * .2) * (.35 + .65 * e);
+  leder.envMapIntensity = .12 + 1.25 * e; leder.emissiveIntensity = (.75 + Math.sin(s * 1.3) * .2) * (.35 + .65 * e);
   schein.material.opacity = (.5 + Math.sin(s * .8) * .08) * e + .5 * k; schein.position.y = -.1;
   sterne.forEach(m => { const u = m.userData; m.position.set(u.x * (1 + 1.5 * k) + Math.sin(s * .3 + u.p) * .08, u.y * (1 + .5 * k) + Math.sin(s * .45 + u.p) * .1, m.position.z); m.rotation.set(Math.sin(s * .4 + u.p) * .5, Math.sin(s * .5 + u.p * 2) * .8, s * .12 + u.p); });
   staub.rotation.y = Math.sin(s * .05) * .3; staub.position.y = Math.sin(s * .12) * .3;
