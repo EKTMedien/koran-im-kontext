@@ -10,8 +10,9 @@ const CACHE = "kik-audio-alafasy64-v1";
 const BYTES_PER_CHAR = 1207;
 const DUA_MB = 80;
 const host = location.hostname;
-const AUDIO_OK = location.protocol === "file:" || host === "localhost" || host === "127.0.0.1" || host.endsWith("github.io");
-const OFFLINE_OK = AUDIO_OK && location.protocol.startsWith("http") && "caches" in window;
+const APP = location.protocol === "tadabbur:"; // echte iPhone-App, siehe ios/
+const AUDIO_OK = APP || location.protocol === "file:" || host === "localhost" || host === "127.0.0.1" || host.endsWith("github.io");
+const OFFLINE_OK = AUDIO_OK && (APP || location.protocol.startsWith("http")) && "caches" in window;
 
 const pad = n => String(n).padStart(3, "0");
 const urlFor = (s, v) => BASE + pad(s) + pad(v) + ".mp3";
@@ -480,10 +481,10 @@ function viewOffline(){
       <span class="audio-note" data-sura-state="${s}"></span>
       <button type="button" class="audio-btn ghost small" data-save-sura="${s}" aria-label="${esc(sure(s).name)} speichern">${I("laden")}${fmtMB(suraMB(s))}</button></div>`;
   }
-  html += `</div>
+  html += `</div>${APP ? "" : `
     <h3>So nutzt du die App offline</h3>
     <div class="card"><p style="margin-top:0"><b>iPhone:</b> Öffne die App in Safari → Teilen-Symbol → „Zum Home-Bildschirm“. Starte sie dann immer über das neue Symbol und speichere dort (gespeicherte Daten gehören zu diesem Symbol, nicht zu Safari).</p>
-    <p style="margin-bottom:0"><b>Mac:</b> Öffne die App in Safari → Menü „Ablage“ → „Zum Dock hinzufügen“ (oder in Chrome: Installieren-Symbol in der Adresszeile). Danach startet sie wie ein Programm, auch ohne Internet.</p></div>
+    <p style="margin-bottom:0"><b>Mac:</b> Öffne die App in Safari → Menü „Ablage“ → „Zum Dock hinzufügen“ (oder in Chrome: Installieren-Symbol in der Adresszeile). Danach startet sie wie ein Programm, auch ohne Internet.</p></div>`}
   </div>`;
   return html;
 }

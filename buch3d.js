@@ -156,21 +156,21 @@ function schnittTextur(waagerecht){
 }
 // Die beiden Schmuckseiten am Anfang: rechts al-Fātiḥa, links der Beginn von al-Baqara
 function schmuckseite(nr){
-  const w = 900, h = 1300, [k, c] = leinwand(w, h), gold = "#c39a4c", blau = "#0c4a37", gruen = "#06301f", creme = "#fdf8ea";
+  const w = 900, h = 1300, [k, c] = leinwand(w, h), gold = "#c39a4c", rand = "#0c4a37", gruen = "#06301f", creme = "#fdf8ea";
   const feld = (e, f) => { c.fillStyle = f; c.fillRect(e, e, w - 2 * e, h - 2 * e); };
-  feld(0, creme); feld(34, gold); feld(40, blau); feld(128, gold); feld(136, gruen); feld(150, gold);
+  feld(0, creme); feld(34, gold); feld(40, rand); feld(128, gold); feld(136, gruen); feld(150, gold);
   c.fillStyle = c.strokeStyle = "#e9cd8d";
   ranke(c, 126, 84, w - 126, 84, 9, 26); ranke(c, w - 126, h - 84, 126, h - 84, 9, 26); ranke(c, w - 84, 126, w - 84, h - 126, 15, 26); ranke(c, 84, h - 126, 84, 126, 15, 26);
   for (const [x, y] of [[84, 84], [w - 84, 84], [84, h - 84], [w - 84, h - 84]]) { c.fillStyle = gold; stern(c, x, y, 38, 8, .72, 0); c.fill(); c.fillStyle = "#fdf6e8"; stern(c, x, y, 20, 8, .6, 0); c.fill(); }
   const x = w / 2, y = h / 2, oben = 156, hoehe = 128;
   // Felder für Name und Seitenzahl
   for (const [y0, t, gr] of [[oben, nr ? "سُورَةُ البَقَرَةِ" : "سُورَةُ الفَاتِحَةِ", 60], [h - oben - hoehe, nr ? "٢" : "١", 54]]) {
-    c.fillStyle = blau; c.fillRect(156, y0, w - 312, hoehe);
+    c.fillStyle = rand; c.fillRect(156, y0, w - 312, hoehe);
     c.fillStyle = "#e9cd8d"; for (const v of [-1, 1]) for (const d of [-1, -.5, 0, .5, 1]) { blatt(c, x + v * 206, y0 + hoehe / 2, v * Math.PI / 2 + d, 8, 62, 12); c.fill(); }
     c.fillStyle = creme; c.strokeStyle = gold; c.lineWidth = 5; c.beginPath(); c.ellipse(x, y0 + hoehe / 2, 192, 48, 0, 0, 7); c.fill(); c.stroke();
     c.fillStyle = "#17211d"; c.textAlign = "center"; c.direction = "rtl"; c.font = `700 ${gr}px Amiri`; c.fillText(t, x, y0 + hoehe / 2 + gr * .3);
   }
-  // Textfeld: Mandelform auf blauem Grund mit Blüten in den Ecken
+  // Textfeld: ovales Feld auf grünem Grund mit Blüten in den Ecken
   const y1 = oben + hoehe + 8, h1 = h - 2 * y1;
   c.fillStyle = gruen; c.fillRect(156, y1, w - 312, h1);
   c.fillStyle = "#e9cd8d";

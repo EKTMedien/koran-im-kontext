@@ -33,6 +33,7 @@ Ohne `bauen.py` bleibt die Versionsnummer gleich und installierte Apps bekommen 
 | `lektionen1–13.js` | 114 Lektionen, sortiert über `offb` (Kairoer Chronologie) |
 | `duas.js` | 220 Duʿās in 12 Kategorien, mit `teile` (Sätze) und `ton` (Schnittzeiten) |
 | `styles.css` | ein Look für alles: tiefes Grün und Gold, Zeilen auf runden Flächen, schwebendes Menü. Keine Sternpunkte hinter arabischem Text |
+| `ios/` | iPhone-App für Xcode: zeigt dieselben Dateien aus dem Paket (`tadabbur://app`), keine Internetseite. `bauen.py` füllt `ios/web` neu, danach in Xcode bauen |
 | `suratext.js`, `data-suren.js` | alle 6236 Verse (Uthmani + Bubenheim/Elyas); Suren-Übersicht |
 | `brennpunkte.js`, `glossar.js`, `icons.js` | umstrittene Verse; Begriffe und Quellen; Symbole |
 | `three.min.js`, `fonts/` | three.js r160 (MIT), Reddit Sans und Amiri (OFL), `mushaf1/2` (König-Fahd-Komplex), lokal wegen offline |

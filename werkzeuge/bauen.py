@@ -3,7 +3,7 @@
 Der Service Worker hält alle App-Dateien offline bereit. Seine Versionsnummer ist ein Hash über diese Dateien;
 bleibt sie gleich, bekommen installierte Apps die Änderungen nicht.
 """
-import hashlib, json, os, re
+import hashlib, json, os, re, shutil
 
 # Der Name der App steht nur hier. bauen.py trägt ihn in index.html, manifest.webmanifest und app.js ein.
 NAME = "Tadabbur"
@@ -30,4 +30,9 @@ for f in dateien:
 version = h.hexdigest()[:12]
 vorlage = open("werkzeuge/sw.vorlage.js", encoding="utf-8").read()
 open("sw.js", "w", encoding="utf-8").write(vorlage.replace("__VERSION__", version).replace("__DATEIEN__", json.dumps(["./"] + dateien)))
+# Dieselben Dateien für die iPhone-App (ios/web wird nicht eingecheckt, Xcode packt den Ordner in die App)
+if os.path.isdir("ios"):
+    shutil.rmtree("ios/web", ignore_errors=True)
+    for f in dateien:
+        ziel = "ios/web/" + f; os.makedirs(os.path.dirname(ziel), exist_ok=True); shutil.copyfile(f, ziel)
 print(f"sw.js: Version {version}, {len(dateien)} Dateien, {sum(os.path.getsize(f) for f in dateien) / 1e6:.1f} MB")

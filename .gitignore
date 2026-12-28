@@ -3,3 +3,6 @@ __pycache__/
 CLAUDE.local.md
 .claude/
 privat/
+ios/web/
+xcuserdata/
+ios/build/
