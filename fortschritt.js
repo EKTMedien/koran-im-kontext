@@ -28,7 +28,7 @@ function block(){
   const s = stand(), n = s ? s.seite : 1, i = info(n);
   const sprung = `<div class="seite-sprung"><label>Seite<input type="number" inputmode="numeric" min="1" max="${M.SEITEN}" id="k-seite" value="${s ? n : ""}" placeholder="1 bis ${M.SEITEN}"></label>
     <label>oder Sure<select id="k-sure"><option value="">Auswählen</option>${window.SUREN.slice().sort((a, b) => a.n - b.n).map(x => `<option value="${M.SURE[x.n - 1]}">${x.n}. ${esc(x.name)}</option>`).join("")}</select></label></div>`;
-  if (!s) return `<section class="seite-block"><p class="z-klein">Mein Stand</p><p class="seite-frage">Auf welcher Seite bist du gerade?</p>${sprung}
+  if (!s) return `<section class="seite-block"><p class="z-klein">Mein Stand</p><p class="seite-frage">Auf welcher Seite bist du gerade?</p>${sprung}<button type="button" class="audio-btn seite-merken" data-merken>Merken</button>
     <p class="audio-note">Gezählt wird nach dem Medina-Mushaf mit 604 Seiten. Steht in deinem Koran eine andere Seitenzahl, wähl einfach die Sure.</p></section>`;
   return `<section class="seite-block"><p class="z-klein">Ich bin auf</p>
     <div class="seite-zeile"><button type="button" class="seite-knopf" data-seite="-1" aria-label="Eine Seite zurück"${n === 1 ? " disabled" : ""}>${I("minus")}</button>
@@ -49,6 +49,8 @@ function bind(root, neu){
   root.querySelectorAll("[data-seite]").forEach(b => { b.onclick = () => { const d = +b.dataset.seite; weiter(d); neu(); const x = document.querySelector(`[data-seite="${d}"]`); if (x) x.focus({preventScroll: true}); }; });
   const z = root.querySelector("#k-seite"), s = root.querySelector("#k-sure");
   if (z) z.onchange = () => { const n = Number(z.value); if (gueltig(n)) { setze(n); neu(); } else if (z.value) { window.KIK_AUDIO.toast(`Bitte eine Seite von 1 bis ${M.SEITEN} eintragen.`); } };
+  // Das Feld speichert schon beim Verlassen, der Knopf muss nur noch auf ein leeres Feld hinweisen
+  root.querySelectorAll("[data-merken]").forEach(b => { b.onclick = () => { if (z.value) z.onchange(); else z.focus(); }; });
   if (s) s.onchange = () => { if (s.value) { setze(+s.value); neu(); } };
 }
 

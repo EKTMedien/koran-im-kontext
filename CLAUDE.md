@@ -32,6 +32,7 @@ Ohne `bauen.py` bleibt die Versionsnummer gleich und installierte Apps bekommen 
 | `update.js`, `sw.js` | Service Worker (`sw.js` wird erzeugt, Vorlage: `werkzeuge/sw.vorlage.js`) |
 | `lektionen1–13.js` | 114 Lektionen, sortiert über `offb` (Kairoer Chronologie) |
 | `duas.js` | 220 Duʿās in 12 Kategorien, mit `teile` (Sätze) und `ton` (Schnittzeiten) |
+| `styles.css` | ein Look für alles: Nachtblau und Kupfer, Zeilen auf runden Flächen, schwebendes Menü. Keine Sternpunkte hinter arabischem Text |
 | `suratext.js`, `data-suren.js` | alle 6236 Verse (Uthmani + Bubenheim/Elyas); Suren-Übersicht |
 | `brennpunkte.js`, `glossar.js`, `icons.js` | umstrittene Verse; Begriffe und Quellen; Symbole |
 | `three.min.js`, `fonts/` | three.js r160 (MIT), Reddit Sans und Amiri (OFL), `mushaf1/2` (König-Fahd-Komplex), lokal wegen offline |
@@ -42,7 +43,7 @@ Ohne `bauen.py` bleibt die Versionsnummer gleich und installierte Apps bekommen 
 - Diese Speicher-Namen nie umbenennen, daran hängen Fortschritt und bis zu 900 MB gespeicherter Ton: `kik-done`, `kik-dua-learned`, `kik-dua-liste`, `kik-dua-satz`, `kik-dua-stufe`, `kik-dua-wdh`, `kik-koran-seite`, `kik-lesestelle`, `kik-lese-art`, `kik-letzte`, `kik-qibla-ort`, Cache `kik-audio-alafasy64-v1`, Cache `kik-eigene-ton-v1`. Neue Lernstände auch in `fortschritt.js` (`sammle`, `einspielen`) aufnehmen.
 - Hash-Ziele bleiben gültig: `#sure-2` (nur Verse lesen, Vorbild quran.com), `#l-112` (Lektion mit Erklärung), `#dua-ko22`, `#ueben-ve11`, `#wieder-ve11`, `#duas-koran`, `#suren`, `#qibla`, `#kompass`, `#offline`, `#sichern`.
 - Koranverse nie abtippen, sondern aus `suratext.js` nehmen. Hadithe mit Werk und Nummer; umstrittene oder schwache Überlieferungen offen kennzeichnen.
-- Gestaltung: weißer Grund, feine Linien, eine Akzentfarbe, keine Kästen in Kästen. Gold nur auf dem 3D-Koran. Keine Emojis, Symbole aus `icons.js`.
+- Gestaltung: nachtblauer Grund, Kupfer als einzige Akzentfarbe, Listen auf runden Flächen, keine Kästen in Kästen. Lesetext ruhig und groß. Keine Emojis, Symbole aus `icons.js`.
 - Arabische Bindung: Der Buchrücken liegt rechts, der Deckel klappt nach rechts auf, die rechte Seite wird zuerst gelesen.
 
 ## Häufige Aufgaben
