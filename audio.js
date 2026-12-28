@@ -320,26 +320,35 @@ function updateUI(scroll){
 
 /* ───────── Offline speichern ───────── */
 let job = null;
+// Lädt alles Fehlende, sechs Aufnahmen gleichzeitig. Was an einem Aussetzer scheitert, kommt bis zu dreimal noch mal dran.
 async function saveUrls(urls, onProgress){
   const c = await caches.open(CACHE);
   if (!cacheLoaded) await loadCached();
-  const todo = urls.filter(u => !cachedSet.has(u));
-  let done = urls.length - todo.length, failed = 0, i = 0;
-  onProgress(done, urls.length);
-  async function worker(){
-    while (i < todo.length) {
-      if (job && job.cancel) return;
-      const u = todo[i++];
-      try {
-        const r = await fetch(u, {mode: "cors"});
-        if (r.ok) { await c.put(u, r); cachedSet.add(u); } else failed++;
-      } catch (e) { failed++; }
-      done++; onProgress(done, urls.length);
-    }
+  let offen = urls.filter(u => !cachedSet.has(u)), da = urls.length - offen.length;
+  const halt = () => job && (job.cancel || job.voll);
+  onProgress(da, urls.length);
+  for (let runde = 0; offen.length && runde < 4 && !halt(); runde++) {
+    for (let w = 0; w < 10 * runde && !halt(); w++) await new Promise(r => setTimeout(r, 200));
+    const liste = offen; let i = 0, serie = 0; offen = [];
+    const lader = async () => {
+      while (i < liste.length && serie < 20 && !halt()) {
+        const u = liste[i++];
+        try {
+          const r = await fetch(u, {mode: "cors"}); if (!r.ok) throw new Error("HTTP " + r.status);
+          await c.put(u, r); cachedSet.add(u); serie = 0; onProgress(++da, urls.length);
+        } catch (e) { offen.push(u); serie++; if (e && e.name === "QuotaExceededError" && job) job.voll = true; }
+      }
+    };
+    await Promise.all([1, 2, 3, 4, 5, 6].map(lader)); offen.push(...liste.slice(i));
   }
-  await Promise.all([worker(), worker(), worker(), worker()]);
-  return failed;
+  return offen.length;
 }
+// Bildschirm anlassen, solange geladen wird: Das iPhone hält die App sonst beim Sperren an.
+let wach = null;
+async function bleibWach(an){
+  try { if (an) { if (navigator.wakeLock) wach = await navigator.wakeLock.request("screen"); } else if (wach) { const w = wach; wach = null; await w.release(); } } catch (e) {}
+}
+document.addEventListener("visibilitychange", () => { if (job && document.visibilityState === "visible") bleibWach(true); });
 async function askPersist(){
   try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) {}
 }
@@ -355,20 +364,21 @@ async function saveSura(s){
   rerender();
 }
 const SETS = {
+  alles: {urls: () => [...new Set([...duaUrls(), ...koranUrls()])], name: "Alles", done: "Fertig. Koran und Duʿās sind jetzt komplett auf deinem Gerät."},
   koran: {urls: koranUrls, name: "Koran", done: "Der ganze Koran ist offline gespeichert. Māschāʾ Allāh!"},
   duas: {urls: duaUrls, name: "Duʿās", done: "Alle Duʿā-Aufnahmen sind offline gespeichert."},
 };
 async function saveSet(kind){
   if (!OFFLINE_OK || job) return;
   job = {s: kind, cancel: false};
-  rerender();
-  await askPersist();
+  rerender(); askPersist(); bleibWach(true);
   const failed = await saveUrls(SETS[kind].urls(), (d, t) => setSetState(kind, d, t));
-  const cancelled = job && job.cancel;
-  job = null;
+  const cancelled = job && job.cancel, voll = job && job.voll;
+  job = null; bleibWach(false);
   rerender();
   if (cancelled) toast("Speichern angehalten. Bereits Gespeichertes bleibt erhalten.");
-  else if (failed) toast(`${failed} Aufnahmen fehlen noch – tippe erneut auf den Knopf, dann werden nur die fehlenden geladen.`);
+  else if (voll) toast("Dein Gerät hat keinen Platz mehr. Mach Speicher frei und tippe auf „Weiter laden“.");
+  else if (failed) toast(`${failed} Aufnahmen fehlen noch. Prüf dein Internet und tippe auf „Weiter laden“.`);
   else toast(SETS[kind].done);
 }
 function cancelJob(){ if (job) job.cancel = true; }
@@ -391,7 +401,7 @@ function setSuraState(s, text){
 function setSetState(kind, d, t){
   const pct = Math.round(100 * d / t);
   document.querySelectorAll(`[data-set-bar="${kind}"]`).forEach(b => b.style.width = pct + "%");
-  document.querySelectorAll(`[data-set-progress="${kind}"]`).forEach(x => x.textContent = `Speichert … ${d} von ${t} Aufnahmen (${pct} %) – bitte die App geöffnet lassen.`);
+  document.querySelectorAll(`[data-set-progress="${kind}"]`).forEach(x => x.textContent = `Speichert … ${d} von ${t} Aufnahmen (${pct} %). Lass die App offen.`);
 }
 function rerender(){
   if (typeof window.render === "function") { const y = window.scrollY; window.render(); window.scrollTo(0, y); }
@@ -402,8 +412,8 @@ function offlineWidget(kind){
   if (!OFFLINE_OK) return "";
   const urls = SETS[kind].urls();
   const n = savedCount(urls), all = n === urls.length, running = job && job.s === kind;
-  const label = kind === "koran" ? `Ganzen Koran speichern (≈ ${fmtMB(koranMB())})` : `Alle Duʿā-Aufnahmen speichern (≈ ${DUA_MB} MB)`;
-  const status = kind === "koran" ? `${savedSuraCount()} von 114 Suren offline gespeichert` : `${n} von ${urls.length} Duʿā-Aufnahmen offline gespeichert`;
+  const label = n && kind === "alles" ? "Weiter laden" : kind === "alles" ? `Alles laden (≈ ${fmtMB(koranMB() + DUA_MB)})` : kind === "koran" ? `Ganzen Koran speichern (≈ ${fmtMB(koranMB())})` : `Alle Duʿā-Aufnahmen speichern (≈ ${DUA_MB} MB)`;
+  const status = kind === "alles" ? (all ? "Koran und Duʿās sind komplett gespeichert" : `${n} von ${urls.length} Aufnahmen gespeichert`) : kind === "koran" ? `${savedSuraCount()} von 114 Suren offline gespeichert` : `${n} von ${urls.length} Duʿā-Aufnahmen offline gespeichert`;
   return `<div class="off-widget">
     <p class="off-status">${all ? I("haken") : ""}${status}</p>
     <div class="progress"><div data-set-bar="${kind}" style="width:${Math.round(100 * n / Math.max(1, urls.length))}%"></div></div>
@@ -411,6 +421,16 @@ function offlineWidget(kind){
     ${running ? `<button type="button" class="audio-btn ghost" data-off="cancel">Anhalten</button>`
       : all ? "" : `<button type="button" class="audio-btn" data-off="${kind}" ${job ? "disabled" : ""}>${label}</button>`}
   </div>`;
+}
+// Startseite: ein Knopf für alles. Verschwindet, sobald alles gespeichert ist.
+function startOffline(){
+  if (!OFFLINE_OK) return "";
+  const urls = cacheLoaded ? SETS.alles.urls() : [], n = savedCount(urls), t = urls.length, laeuft = job && job.s === "alles";
+  if (!cacheLoaded || n === t) return `<div class="off-start" hidden></div>`;
+  return `<section class="off-start"><h2>Alles offline laden</h2>
+    ${laeuft || n ? `<div class="progress"><div data-set-bar="alles" style="width:${Math.round(100 * n / t)}%"></div></div>` : ""}
+    <p class="audio-note" data-set-progress="alles">${laeuft ? "Speichert …" : n ? `${n} von ${t} Aufnahmen sind schon da.` : "Ganzer Koran und alle Duʿās mit Ton. Nur einmal nötig, danach brauchst du kein Internet mehr."}</p>
+    ${laeuft ? `<button type="button" class="audio-btn ghost" data-off="cancel">Anhalten</button>` : `<button type="button" class="audio-btn" data-off="alles"${job ? " disabled" : ""}>${I("laden")}${n ? "Weiter laden" : `Alles laden (≈ ${fmtMB(koranMB() + DUA_MB)})`}</button><p class="audio-note">Am besten im WLAN. Lass die App dabei offen.</p>`}</section>`;
 }
 // Stand für die Startseite: null, wenn hier nicht offline gespeichert werden kann.
 function offlineStand(){ return OFFLINE_OK && cacheLoaded ? {suren: savedSuraCount(), laeuft: !!job} : null; }
@@ -451,11 +471,11 @@ function bind(root){
   root.querySelectorAll("[data-eigen-weg]").forEach(b => b.onclick = () => loescheEigene(b.dataset.eigenWeg));
   root.querySelectorAll("[data-save-sura]").forEach(b => b.onclick = () => saveSura(+b.dataset.saveSura));
   const after = () => root.querySelectorAll("[data-sura-state]").forEach(x => setSuraState(+x.dataset.suraState, job && job.s === +x.dataset.suraState ? "Speichert …" : ""));
-  if (cacheLoaded) after(); else loadCached().then(() => { after(); if (root.querySelector(".off-widget, [data-eigen], [data-code]")) rerender(); });
+  if (cacheLoaded) after(); else loadCached().then(() => { after(); if (root.querySelector(".off-widget, .off-start, [data-eigen], [data-code]")) rerender(); });
   updateUI(false);
   root.querySelectorAll("[data-off]").forEach(b => b.onclick = () => {
     const k = b.dataset.off;
-    if (k === "koran" || k === "duas") saveSet(k);
+    if (SETS[k]) saveSet(k);
     else if (k === "cancel") cancelJob();
     else if (k === "delete") {
       if (b.dataset.confirm === "1") deleteAll();
@@ -487,7 +507,8 @@ function viewOffline(){
     return html;
   }
   html += `<div class="card off-card">
-      <h3 style="margin-top:0">Ganzer Koran</h3>${offlineWidget("koran")}
+      <h3 style="margin-top:0">Alles auf einmal</h3>${offlineWidget("alles")}
+      <h3>Ganzer Koran</h3>${offlineWidget("koran")}
       <h3>Alle Duʿās</h3>${offlineWidget("duas")}
       <p class="audio-note" id="off-storage"></p>
       <div class="off-actions"><button type="button" class="audio-btn ghost" data-off="delete">Alle gespeicherten Aufnahmen löschen</button></div>
@@ -508,5 +529,5 @@ function viewOffline(){
   return html;
 }
 
-window.KIK_AUDIO = {AUDIO_OK, OFFLINE_OK, PAGES_URL, suraToolbar, verseActions, duaActions, hatTon, zusammen, spieleSatz, vorbereiten, stand, tonFehlt, toast, askPersist, offlineWidget, offlineStand, banner, bind, viewOffline, playSura, stop};
+window.KIK_AUDIO = {AUDIO_OK, OFFLINE_OK, PAGES_URL, suraToolbar, verseActions, duaActions, hatTon, zusammen, spieleSatz, vorbereiten, stand, tonFehlt, toast, askPersist, offlineWidget, startOffline, offlineStand, banner, bind, viewOffline, playSura, stop};
 })();

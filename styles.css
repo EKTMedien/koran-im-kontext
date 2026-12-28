@@ -262,6 +262,7 @@ details[open]>summary>.i:last-child{transform:rotate(45deg)}
 .q-werte div{display:flex;flex-direction:column}.q-zahl{font-size:1.14rem;font-weight:650;font-variant-numeric:tabular-nums}.q-werte .audio-note{margin:0;line-height:1.35}
 
 /* Offline und Ton */
+.off-start{background:linear-gradient(150deg,#175040,#0b271d 75%);border:1px solid rgba(230,192,122,.28);border-radius:24px;padding:20px;margin:0 0 14px}.off-start[hidden]{display:none}.off-start h2{margin:0 0 6px}.off-start p{margin:0 0 14px}.off-start .audio-btn{width:100%}.off-start .audio-btn+p{margin:10px 0 0;text-align:center}
 .off-widget{margin:0 0 26px}.off-status{display:flex;align-items:center;gap:8px;font-weight:600;margin:0}.off-status .i{color:var(--accent)}
 .off-card h3{font-size:1.14rem}
 .off-row{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}

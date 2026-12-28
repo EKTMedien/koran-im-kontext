@@ -48,6 +48,7 @@ function kompassZeile(){
 function viewStart(){
   const offen = LERN.liste(), dua = offen.length ? LERN.finde(offen[0]) : null, heute = LERN.faellig();
   return `<div class="view start"><h1>${APP_NAME}</h1>
+    ${AUD.startOffline()}
     <div class="zeilen">
       <div id="s-koran">${koranZeile()}</div>
       <div id="s-gebet">${gebetZeile()}</div>
