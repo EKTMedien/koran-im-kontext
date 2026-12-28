@@ -97,7 +97,7 @@ function starteKompass(){
 }
 function zeigeDiagnose(){
   const el = document.getElementById("q-diag"); if (!el) return;
-  if (kompassStatus === "aus") { el.hidden = true; return; }
+  if (kompassStatus === "aus" || kompassStatus === "aktiv" || kompassStatus === "wartet") { el.hidden = true; return; }
   el.hidden = false;
   el.textContent = `Technische Details: Erlaubnis: ${diag.erlaubnis} · Sensor-Messungen: ${diag.ereignisse}${diag.ohneWert ? ` (davon ohne Kompasswert: ${diag.ohneWert})` : ""} · Quelle: ${diag.quelle}` +
     (heading !== null ? ` · Blickrichtung: ${Math.round(heading)}°` : "") + (diag.fehler ? ` · Fehler: ${diag.fehler}` : "");
@@ -141,6 +141,10 @@ function naechstes(){
   const t2 = Z.tage[tagKey(mo)];
   return t2 ? {i: 0, morgen: true, zeit: t2[1], bis: 24 * 60 - jetzt + minOf(t2[1]), aktuell: 5} : {i: -1, aktuell: 5};
 }
+function naechstesKurz(){
+  const n = naechstes(); if (!n || n.i < 0) return null;
+  return {name: GEBETE[n.i][0], zeit: n.zeit, morgen: n.morgen, dauer: dauer(n.bis)};
+}
 function dauer(min){
   min = Math.ceil(min);
   const h = Math.floor(min / 60), m = min % 60;
@@ -154,12 +158,12 @@ function gebetHtml(){
   const Z = window.GEBETSZEITEN; if (!Z) return "";
   const now = new Date(), k = tagKey(now), t = Z.tage[k];
   angezeigterTag = k;
-  if (!t) return `<div class="card g-card"><div class="block-label">Gebetszeiten Köln</div>
+  if (!t) return `<div class="card g-card"><p class="g-ort">Köln, nach DITIB / Diyanet</p>
     <p>Für heute sind keine Zeiten gespeichert (gespeichert: ${Z.von} bis ${Z.bis}). Bitte öffne die App einmal mit Internet, damit sie sich aktualisiert.</p></div>`;
   const n = naechstes(), ber = (Z.berechnet || []).includes(k);
   const datum = now.toLocaleDateString("de-DE", {weekday: "long", day: "numeric", month: "long", year: "numeric"});
   let html = `<div class="card g-card">
-    <div class="g-kopf"><div><div class="block-label">Gebetszeiten Köln · DITIB / Diyanet</div>
+    <div class="g-kopf"><div><p class="g-ort">Köln, nach DITIB / Diyanet</p>
       <p class="g-datum">${datum}${t[0] ? ` · ${esc(t[0])}` : ""}</p></div>
       <p class="g-next" id="g-next">${naechstesText(n)}</p></div>
     <div class="g-liste" id="g-liste">${GEBETE.map((g, i) => `<div class="g-row${n && !n.morgen && n.i === i ? " next" : ""}${n && n.aktuell === i ? " jetzt" : ""}" data-g="${i}">
@@ -236,7 +240,7 @@ function zeichneStatus(){
   el.textContent = t;
   el.hidden = !t;
   const btn = document.getElementById("q-start");
-  if (btn) btn.textContent = kompassStatus === "aktiv" ? "Kompass läuft ✓" : kompassStatus === "wartet" ? "Kompass startet …" : "Kompass starten";
+  if (btn) btn.textContent = kompassStatus === "aktiv" ? "Kompass läuft" : kompassStatus === "wartet" ? "Kompass startet …" : "Kompass starten";
   zeigeDiagnose();
 }
 function aktualisiere(){
@@ -253,7 +257,7 @@ function aktualisiere(){
   else {
     const diff = norm180(b - heading);
     ok = Math.abs(diff) <= TOLERANZ;
-    text = ok ? "✓ Du schaust Richtung Qibla"
+    text = ok ? "Du schaust Richtung Qibla"
       : diff > 0 ? `Dreh dich nach rechts – noch ${Math.round(diff)}°` : `Dreh dich nach links – noch ${Math.round(-diff)}°`;
   }
   if (hinweis.textContent !== text) hinweis.textContent = text;
@@ -267,10 +271,10 @@ function view(){
   const b = ort ? qiblaRichtung(ort.lat, ort.lon) : null;
   const optionen = STAEDTE.map(([land, liste]) => `<optgroup label="${esc(land)}">${liste.map(([n, la, lo]) =>
     `<option value="${la},${lo},${esc(n)}" ${ort && ort.name === n ? "selected" : ""}>${esc(n)}</option>`).join("")}</optgroup>`).join("");
-  let html = `<div class="view"><h2 class="sec">Gebet &amp; Qibla</h2>
+  let html = `<div class="view"><h1>Gebet</h1>
     ${gebetHtml()}
-    <h3 id="qibla-kompass">Qibla – die Gebetsrichtung</h3>
-    <p class="lead">Der Kompass zeigt dir die Richtung zur Kaaba in Mekka. Er funktioniert ohne Internet: Die Richtung wird auf deinem Gerät berechnet, der Standort kommt vom GPS oder aus der Städteliste.</p>`;
+    <h2 id="qibla-kompass">Qibla</h2>
+    <p class="lead">Die Richtung zur Kaaba, auf deinem Gerät berechnet. Funktioniert ohne Internet.</p>`;
   if (!IN_APP) {
     html += `<div class="app-banner" style="margin:0 0 16px"><p>Den <b>Live-Kompass</b> mit GPS gibt es nur in der Koran-App (claude.ai erlaubt keinen Zugriff auf Sensoren). Hier kannst du die Richtung für deine Stadt nachschlagen.</p>
       <a class="audio-btn" href="${APP_URL}#qibla" target="_blank" rel="noopener">Kompass in der App öffnen</a></div>`;
@@ -285,7 +289,7 @@ function view(){
         <button type="button" class="audio-btn ghost" id="q-gps">Standort per GPS bestimmen</button></div>` : ""}
     </div>
     <div class="q-info card">
-      <div class="block-label">Dein Standort</div>
+      <h3>Dein Standort</h3>
       <p id="q-ort">${ort ? `<b>${esc(ort.name)}</b><br><span class="audio-note">${Math.abs(ort.lat).toFixed(3)}° ${ort.lat >= 0 ? "N" : "S"}, ${Math.abs(ort.lon).toFixed(3)}° ${ort.lon >= 0 ? "O" : "W"}${ort.genau ? ` · Genauigkeit ± ${ort.genau} m` : ""}</span>` : "Noch kein Standort gewählt."}</p>
       <p class="audio-note" id="q-ort-status"></p>
       <label class="q-label" for="q-stadt">Oder Stadt wählen (funktioniert immer, auch offline):</label>
@@ -297,14 +301,14 @@ function view(){
       </div>` : ""}
     </div>
   </div>
-  <h3>So benutzt du den Kompass</h3>
+  <h2>So benutzt du den Kompass</h2>
   <div class="card"><ul class="todo" style="margin:0">
     <li>Tippe auf „Kompass starten“ und erlaube auf dem iPhone den Zugriff auf „Bewegung und Ausrichtung“.</li>
-    <li>Halte das Handy <b>flach</b> vor dich und dreh dich langsam, bis die Kaaba oben am Pfeil steht und „✓ Du schaust Richtung Qibla“ erscheint.</li>
+    <li>Halte das Handy <b>flach</b> vor dich und dreh dich langsam, bis die Kaaba oben am Pfeil steht und „Du schaust Richtung Qibla“ erscheint.</li>
     <li>Halte Abstand zu Metall, Lautsprechern und Magnet-Hüllen – sie lenken den Kompass ab. Springt die Anzeige, bewege das Handy einige Male in Form einer liegenden Acht (Kalibrieren).</li>
     <li>Am Mac oder Laptop gibt es keinen Kompass: Nutze die Gradzahl (z. B. 130° = etwas mehr als Südost) zusammen mit einem bekannten Bezug wie dem Sonnenstand.</li>
   </ul></div>
-  <div class="hanafibox" style="margin-top:16px"><div class="block-label">Hanafitischer Hinweis</div>
+  <div class="hanafibox" style="margin-top:16px"><h3>Nach hanafitischer Schule</h3>
     <p style="margin:0">Wer die Kaaba nicht sieht, muss sich nach hanafitischer Schule auf ihre <b>Richtung (dschiha)</b> ausrichten, nicht auf den exakten Punkt. Kleine Abweichungen machen das Gebet nicht ungültig; die hanafitischen Gelehrten erlauben einen Spielraum, solange man noch zur Seite der Kaaba hin gewandt ist. Der Prophet ﷺ sagte zu den Leuten Medinas: „Was zwischen Osten und Westen liegt, ist Qibla“ (at-Tirmidhī, Nr. 342; hasan) – für Medina liegt Mekka im Süden. Ein Kompass, der ein paar Grad abweicht, ist also kein Problem. Hast du dich nach bestem Bemühen (taḥarrī) ausgerichtet und stellst später einen Fehler fest, ist dein Gebet gültig.</p></div>
   </div>`;
   return html;
@@ -328,5 +332,5 @@ function bind(root){
 }
 function leave(){ stoppeKompass(); kompassStatus = "aus"; clearInterval(uhr); uhr = null; }
 
-window.KIK_QIBLA = {view, bind, leave, qiblaRichtung, entfernungKm, naechstes, isActive: () => !!listener};
+window.KIK_QIBLA = {view, bind, leave, qiblaRichtung, entfernungKm, naechstes, naechstesKurz, isActive: () => !!listener};
 })();

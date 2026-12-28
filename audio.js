@@ -19,6 +19,8 @@ const hisnUrl = id => HISN_BASE + id + ".mp3";
 const itemUrl = it => it.url || urlFor(it.s, it.v);
 const quranCom = (s, v) => "https://quran.com/" + s + (v ? "/" + v : "");
 const sure = s => window.SUREN.find(x => x.n === s) || {v: 0, name: "Sure " + s};
+const I = n => window.ICON ? window.ICON(n) : "";
+const eigene = d => new URL(d.audio, location.href).href;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 function suraUrls(s){
@@ -35,6 +37,7 @@ function parseRef(ref){
 function duaUrls(){
   const out = [];
   ((window.DUAS || {}).kategorien || []).forEach(k => k.items.forEach(d => {
+    if (d.audio) { out.push(eigene(d)); return; }
     if (d.hisn) out.push(hisnUrl(d.hisn));
     const r = parseRef(d.ref); if (r) for (let v = r.a; v <= r.b; v++) out.push(urlFor(r.s, v));
   }));
@@ -88,7 +91,7 @@ async function playIndex(i){
   qi = i;
   audio.src = await srcFor(itemUrl(queue[i]));
   try { await audio.play(); playing = true; }
-  catch (e) { playing = false; toast("Wiedergabe nicht möglich. Tippe noch einmal auf ▶."); }
+  catch (e) { playing = false; toast("Wiedergabe nicht möglich. Tippe noch einmal auf Abspielen."); }
   updateUI(true);
 }
 audio.addEventListener("ended", () => {
@@ -123,7 +126,8 @@ function findDua(id){
 function playDua(id){
   const d = findDua(id); if (!d) return;
   const list = [];
-  if (d.hisn) list.push({url: hisnUrl(d.hisn), label: d.titel, dua: d.id, sub: "Aufnahme: Ḥiṣn al-Muslim"});
+  if (d.audio) list.push({url: eigene(d), label: d.titel, dua: d.id, sub: "Eigene Aufnahme"});
+  else if (d.hisn) list.push({url: hisnUrl(d.hisn), label: d.titel, dua: d.id, sub: "Aufnahme: Ḥiṣn al-Muslim"});
   else { const r = parseRef(d.ref); if (r) for (let v = r.a; v <= r.b; v++) list.push({s: r.s, v, label: d.titel, dua: d.id}); }
   if (list.length) playVerses(list, 0);
 }
@@ -149,11 +153,11 @@ function ensurePlayer(){
   player.hidden = true;
   player.innerHTML = `<div class="kp-info"><span class="kp-title"></span><span class="kp-sub"></span></div>
     <div class="kp-ctrl">
-      <button type="button" data-kp="prev" aria-label="Zurück">⏮</button>
-      <button type="button" data-kp="toggle" aria-label="Pause oder Weiter" class="kp-main">⏸</button>
-      <button type="button" data-kp="next" aria-label="Weiter">⏭</button>
-      <button type="button" data-kp="repeat" aria-label="Wiederholen" class="kp-repeat">🔁</button>
-      <button type="button" data-kp="stop" aria-label="Stoppen">✕</button>
+      <button type="button" data-kp="prev" aria-label="Zurück">${I("zurueckspulen")}</button>
+      <button type="button" data-kp="toggle" aria-label="Pause oder Weiter" class="kp-main">${I("pause")}</button>
+      <button type="button" data-kp="next" aria-label="Weiter">${I("vorspulen")}</button>
+      <button type="button" data-kp="repeat" aria-label="Wiederholen" class="kp-repeat">${I("wiederholen")}</button>
+      <button type="button" data-kp="stop" aria-label="Stoppen">${I("schliessen")}</button>
     </div>`;
   document.body.appendChild(player);
   player.addEventListener("click", e => {
@@ -184,7 +188,7 @@ function updateUI(scroll){
   else title = sure(it.s).name + " " + it.s + ":" + it.v;
   player.querySelector(".kp-title").textContent = title;
   player.querySelector(".kp-sub").textContent = (it.sub || RECITER_NAME) + (queue.length > 1 ? ` · ${qi + 1}/${queue.length}` : "") + (cachedSet.has(itemUrl(it)) ? " · offline" : "");
-  player.querySelector(".kp-main").textContent = playing ? "⏸" : "▶";
+  player.querySelector(".kp-main").innerHTML = I(playing ? "pause" : "spielen");
   player.querySelector(".kp-repeat").classList.toggle("on", repeatOne);
   let target = null;
   if (it.dua) target = document.getElementById("dua-" + it.dua);
@@ -258,7 +262,7 @@ async function deleteAll(){
 }
 function setSuraState(s, text){
   document.querySelectorAll(`[data-sura-state="${s}"]`).forEach(x => {
-    x.textContent = text || (suraSaved(s) ? "✓ offline gespeichert" : "");
+    x.textContent = text || (suraSaved(s) ? "Gespeichert" : "");
   });
   document.querySelectorAll(`[data-save-sura="${s}"]`).forEach(b => {
     b.hidden = !text && suraSaved(s);
@@ -279,44 +283,37 @@ function offlineWidget(kind){
   if (!OFFLINE_OK) return "";
   const urls = SETS[kind].urls();
   const n = savedCount(urls), all = n === urls.length, running = job && job.s === kind;
-  const label = kind === "koran" ? `⬇ Ganzen Koran offline speichern (≈ ${fmtMB(koranMB())})` : `⬇ Alle Duʿā-Aufnahmen offline speichern (≈ ${DUA_MB} MB)`;
+  const label = kind === "koran" ? `Ganzen Koran speichern (≈ ${fmtMB(koranMB())})` : `Alle Duʿā-Aufnahmen speichern (≈ ${DUA_MB} MB)`;
   const status = kind === "koran" ? `${savedSuraCount()} von 114 Suren offline gespeichert` : `${n} von ${urls.length} Duʿā-Aufnahmen offline gespeichert`;
   return `<div class="off-widget">
-    <p class="off-status">${all ? "✓ " : ""}${status}</p>
+    <p class="off-status">${all ? I("haken") : ""}${status}</p>
     <div class="progress"><div data-set-bar="${kind}" style="width:${Math.round(100 * n / Math.max(1, urls.length))}%"></div></div>
     <p class="audio-note" data-set-progress="${kind}">${running ? "Speichert …" : ""}</p>
     ${running ? `<button type="button" class="audio-btn ghost" data-off="cancel">Anhalten</button>`
       : all ? "" : `<button type="button" class="audio-btn" data-off="${kind}" ${job ? "disabled" : ""}>${label}</button>`}
   </div>`;
 }
-function startCard(){
-  if (!AUDIO_OK) return "";
-  if (!OFFLINE_OK) return "";
-  return `<div class="card start-off"><p style="margin-top:0"><b>Offline nutzen:</b> Speichere die Rezitation des ganzen Korans und alle Duʿā-Aufnahmen mit einem Klick – danach funktioniert alles ohne Internet. Am besten im WLAN.</p>
-    ${offlineWidget("koran")}${offlineWidget("duas")}</div>`;
-}
+// Stand für die Startseite: null, wenn hier nicht offline gespeichert werden kann.
+function offlineStand(){ return OFFLINE_OK && cacheLoaded ? {suren: savedSuraCount(), laeuft: !!job} : null; }
 function suraToolbar(s){
   if (!AUDIO_OK) {
-    return `<div class="audio-bar"><a class="audio-btn" href="${PAGES_URL}#l-${s}" target="_blank" rel="noopener">▶ In der App anhören</a>
-      <span class="audio-note">Öffnet diese Lektion in der Koran-App, wo du Vers für Vers hören und offline speichern kannst.</span></div>`;
+    return `<div class="audio-bar"><a class="audio-btn" href="${PAGES_URL}#l-${s}" target="_blank" rel="noopener">${I("spielen")}In der App anhören</a></div>`;
   }
   return `<div class="audio-bar">
-    <button type="button" class="audio-btn" data-play-sura="${s}">▶ Ganze Sure anhören</button>
-    ${OFFLINE_OK ? `<button type="button" class="audio-btn ghost" data-save-sura="${s}">⬇ Offline speichern (≈ ${fmtMB(suraMB(s))})</button>` : ""}
-    <span class="audio-note" data-sura-state="${s}"></span>
-    <span class="audio-note">Rezitation: ${RECITER_NAME}</span></div>`;
+    <button type="button" class="audio-btn" data-play-sura="${s}">${I("spielen")}Ganze Sure anhören</button>
+    ${OFFLINE_OK ? `<button type="button" class="audio-btn ghost" data-save-sura="${s}">${I("laden")}Speichern (${fmtMB(suraMB(s))})</button>` : ""}
+    <span class="audio-note" data-sura-state="${s}"></span></div>`;
 }
 function verseActions(s, v){
-  if (!AUDIO_OK) return `<div class="v-actions"><a class="v-play" href="${PAGES_URL}#l-${s}" target="_blank" rel="noopener">▶ in der App</a></div>`;
-  return `<div class="v-actions"><button type="button" class="v-play" data-play-v="${s}:${v}" aria-label="Vers ${s}:${v} anhören">▶ Anhören</button><a class="v-link" href="${quranCom(s, v)}" target="_blank" rel="noopener">quran.com ↗</a></div>`;
+  if (!AUDIO_OK) return "";
+  return `<div class="v-actions"><button type="button" class="v-play" data-play-v="${s}:${v}" aria-label="Vers ${s}:${v} anhören">${I("spielen")}</button><a class="v-link" href="${quranCom(s, v)}" target="_blank" rel="noopener" aria-label="Vers ${s}:${v} auf quran.com">quran.com</a></div>`;
 }
 function duaActions(d){
-  const hasAudio = !!(d.hisn || parseRef(d.ref));
-  if (!hasAudio) return `<span class="audio-note">Für diese Duʿā gibt es keine Aufnahme.</span>`;
-  if (!AUDIO_OK) return `<a class="v-play" href="${PAGES_URL}#dua-${d.id}" target="_blank" rel="noopener">▶ In der App anhören</a>`;
-  const label = d.hisn ? "▶ Aussprache anhören" : "▶ Rezitation anhören";
+  if (d.aufnahme_folgt && !d.audio) return `<span class="audio-note">Aufnahme folgt</span>`;
   const r = parseRef(d.ref);
-  return `<span class="v-actions"><button type="button" class="v-play" data-play-dua="${d.id}">${label}</button>${r ? `<a class="v-link" href="${quranCom(r.s, r.a)}" target="_blank" rel="noopener">quran.com ↗</a>` : ""}${d.audio_voll ? `<span class="audio-note">Die Aufnahme enthält den vollständigen Text aus dem Ḥiṣn al-Muslim.</span>` : ""}</span>`;
+  if (!d.audio && !d.hisn && !r) return `<span class="audio-note">Ohne Aufnahme</span>`;
+  if (!AUDIO_OK) return `<a class="audio-btn ghost" href="${PAGES_URL}#dua-${d.id}" target="_blank" rel="noopener">${I("spielen")}In der App anhören</a>`;
+  return `<button type="button" class="audio-btn ghost" data-play-dua="${d.id}">${I("spielen")}Anhören</button>`;
 }
 function verseRangeActions(ref, duaId){
   const d = duaId && findDua(duaId);
@@ -324,10 +321,8 @@ function verseRangeActions(ref, duaId){
 }
 function banner(){
   if (AUDIO_OK) return "";
-  return `<div class="app-banner"><p><b>Hinweis:</b> Dies ist die Lese-Vorschau auf claude.ai. Hier kann nichts abgespielt und nichts offline gespeichert werden.
-    Zum <b>Hören</b> (Verse und Duʿās) und für die <b>Offline-Nutzung</b> auf iPhone und Mac öffne die Koran-App:</p>
-    <a class="audio-btn" href="${PAGES_URL}" target="_blank" rel="noopener">Koran-App öffnen</a>
-    <span class="audio-note copy-url"><code>${PAGES_URL}</code></span></div>`;
+  return `<div class="app-banner"><p>Das ist die Lese-Vorschau. Hören und offline speichern kannst du in der Koran-App.</p>
+    <a class="audio-btn" href="${PAGES_URL}" target="_blank" rel="noopener">Koran-App öffnen</a></div>`;
 }
 function bind(root){
   ensurePlayer();
@@ -358,14 +353,14 @@ function bind(root){
 /* ───────── Ansicht „Offline & Audio“ ───────── */
 function viewOffline(){
   if (!AUDIO_OK) {
-    return `<div class="view"><h2 class="sec">Offline &amp; Audio</h2>
+    return `<div class="view"><h1>Offline und Ton</h1>
       <p class="lead">Diese claude.ai-Vorschau kann technisch weder Audio abspielen noch offline laufen. Beides kann die Koran-App:</p>
       <div class="card"><p style="margin-top:0"><a class="audio-btn" href="${PAGES_URL}" target="_blank" rel="noopener">Koran-App öffnen</a></p>
       <p class="copy-url"><code>${PAGES_URL}</code></p>
       <p><b>iPhone:</b> Adresse in Safari öffnen → Teilen-Symbol → „Zum Home-Bildschirm“. Danach immer über das neue Symbol starten.</p>
       <p style="margin-bottom:0"><b>Mac:</b> Adresse in Safari öffnen → Menü „Ablage“ → „Zum Dock hinzufügen“.</p></div></div>`;
   }
-  let html = `<div class="view"><h2 class="sec">Offline &amp; Audio</h2>
+  let html = `<div class="view"><h1>Offline und Ton</h1>
     <p class="lead">Die Koran-Rezitation von <b>${RECITER_NAME}</b> läuft Vers für Vers, die Duʿās haben Original-Aufnahmen aus dem Ḥiṣn al-Muslim. Online wird direkt abgespielt; Gespeichertes spielt auch ohne Internet – im Flugzeug, in der Moschee, unterwegs.</p>`;
   if (!OFFLINE_OK) {
     html += `<div class="hinweis">Offline-Speichern funktioniert nur, wenn die App über ihre Web-Adresse geöffnet wird (nicht als lokale Datei).</div></div>`;
@@ -383,7 +378,7 @@ function viewOffline(){
   for (let s = 1; s <= 114; s++) {
     html += `<div class="off-row"><span class="off-name">${s}. ${esc(sure(s).name)}</span>
       <span class="audio-note" data-sura-state="${s}"></span>
-      <button type="button" class="audio-btn ghost small" data-save-sura="${s}">⬇ ${fmtMB(suraMB(s))}</button></div>`;
+      <button type="button" class="audio-btn ghost small" data-save-sura="${s}" aria-label="${esc(sure(s).name)} speichern">${I("laden")}${fmtMB(suraMB(s))}</button></div>`;
   }
   html += `</div>
     <h3>So nutzt du die App offline</h3>
@@ -393,5 +388,5 @@ function viewOffline(){
   return html;
 }
 
-window.KIK_AUDIO = {AUDIO_OK, OFFLINE_OK, PAGES_URL, suraToolbar, verseActions, verseRangeActions, duaActions, offlineWidget, startCard, banner, bind, viewOffline, playSura, stop};
+window.KIK_AUDIO = {AUDIO_OK, OFFLINE_OK, PAGES_URL, suraToolbar, verseActions, verseRangeActions, duaActions, offlineWidget, offlineStand, banner, bind, viewOffline, playSura, stop};
 })();

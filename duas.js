@@ -19,7 +19,41 @@ window.DUAS = {
 "nutzen": "Wer ihn morgens spricht, ist bis zum Abend vor den Dschinn geschützt, und wer ihn abends spricht, bis zum Morgen. Er ist der gewaltigste Vers des Korans (Sahih Muslim, Nr. 810).",
 "wdh": "1× morgens, 1× abends",
 "arab": "أَعُوذُ بِاللَّهِ مِنَ الشَّيطَانِ الرَّجِيمِ اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالْأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ",
-"hisn": 75
+"hisn": 75,
+"teile": [
+[
+5,
+5
+],
+[
+12,
+12
+],
+[
+17,
+18
+],
+[
+24,
+26
+],
+[
+31,
+33
+],
+[
+37,
+40
+],
+[
+45,
+49
+],
+[
+55,
+62
+]
+]
 },
 {
 "id": "ma02",
@@ -31,7 +65,41 @@ window.DUAS = {
 "wdh": "3× morgens, 3× abends",
 "arab": "بسم الله الرحمن الرحيم قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُواً أَحَدٌ. بسم الله الرحمن الرحيم قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ. بسم الله الرحمن الرحيم قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَ النَّاسِ",
 "audio_voll": true,
-"hisn": 76
+"hisn": 76,
+"teile": [
+[
+9,
+7
+],
+[
+22,
+20
+],
+[
+31,
+27
+],
+[
+42,
+37
+],
+[
+53,
+49
+],
+[
+62,
+56
+],
+[
+73,
+64
+],
+[
+83,
+73
+]
+]
 },
 {
 "id": "ma03",
@@ -43,7 +111,37 @@ window.DUAS = {
 "wdh": "1× morgens (abends in der Abendform)",
 "arab": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيرَ مَا بَعْدَهُ ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
 "audio_voll": true,
-"hisn": 77
+"hisn": 77,
+"teile": [
+[
+5,
+5
+],
+[
+15,
+16
+],
+[
+24,
+27
+],
+[
+35,
+38
+],
+[
+46,
+51
+],
+[
+53,
+59
+],
+[
+63,
+70
+]
+]
 },
 {
 "id": "ma04",
@@ -55,7 +153,21 @@ window.DUAS = {
 "wdh": "1× morgens (abends in der Abendform)",
 "arab": "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا ، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ",
 "audio_voll": true,
-"hisn": 78
+"hisn": 78,
+"teile": [
+[
+3,
+3
+],
+[
+8,
+9
+],
+[
+12,
+15
+]
+]
 },
 {
 "id": "ma05",
@@ -66,7 +178,37 @@ window.DUAS = {
 "nutzen": "Wer es tagsüber mit Gewissheit spricht und vor dem Abend stirbt, gehört zu den Leuten des Paradieses – und wer es nachts spricht und vor dem Morgen stirbt, ebenso.",
 "wdh": "1× morgens, 1× abends",
 "arab": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لاَ يَغْفِرُ الذُّنوبَ إِلاَّ أَنْتَ",
-"hisn": 79
+"hisn": 79,
+"teile": [
+[
+7,
+7
+],
+[
+10,
+11
+],
+[
+16,
+19
+],
+[
+22,
+25
+],
+[
+26,
+29
+],
+[
+30,
+34
+],
+[
+36,
+40
+]
+]
 },
 {
 "id": "ma06",
@@ -78,7 +220,29 @@ window.DUAS = {
 "wdh": "4× morgens, 4× abends",
 "arab": "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلاَئِكَتِكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلاَّ أَنْتَ وَحْدَكَ لاَ شَرِيكَ لَكَ، وَأَنَّ مُحَمَّداً عَبْدُكَ وَرَسُولُكَ",
 "audio_voll": true,
-"hisn": 80
+"hisn": 80,
+"teile": [
+[
+4,
+4
+],
+[
+7,
+8
+],
+[
+10,
+13
+],
+[
+21,
+24
+],
+[
+25,
+30
+]
+]
 },
 {
 "id": "ma07",
@@ -90,7 +254,17 @@ window.DUAS = {
 "wdh": "1× morgens (abends in der Abendform)",
 "arab": "اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لاَ شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",
 "audio_voll": true,
-"hisn": 81
+"hisn": 81,
+"teile": [
+[
+15,
+15
+],
+[
+19,
+20
+]
+]
 },
 {
 "id": "ma08",
@@ -101,7 +275,37 @@ window.DUAS = {
 "wdh": "3× morgens, 3× abends",
 "arab": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لاَ إِلَهَ إِلاَّ أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ، وَالفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ القَبْرِ، لاَ إِلَهَ إِلاَّ أَنْتَ",
 "audio_voll": true,
-"hisn": 82
+"hisn": 82,
+"teile": [
+[
+4,
+4
+],
+[
+8,
+8
+],
+[
+12,
+12
+],
+[
+16,
+16
+],
+[
+23,
+24
+],
+[
+28,
+30
+],
+[
+32,
+34
+]
+]
 },
 {
 "id": "ma09",
@@ -113,7 +317,17 @@ window.DUAS = {
 "wdh": "7× morgens, 7× abends",
 "arab": "حَسْبِيَ اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ عَلَيهِ تَوَكَّلتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
 "audio_voll": true,
-"hisn": 83
+"hisn": 83,
+"teile": [
+[
+6,
+6
+],
+[
+12,
+13
+]
+]
 },
 {
 "id": "ma10",
@@ -124,7 +338,37 @@ window.DUAS = {
 "nutzen": "Der Prophet ﷺ ließ diese Bitten morgens und abends nie aus.",
 "wdh": "1× morgens, 1× abends",
 "arab": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ: فِي دِينِي وَدُنْيَايَ وَأَهْلِي، وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَينِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",
-"hisn": 84
+"hisn": 84,
+"teile": [
+[
+8,
+10
+],
+[
+18,
+24
+],
+[
+21,
+27
+],
+[
+28,
+35
+],
+[
+32,
+41
+],
+[
+36,
+47
+],
+[
+42,
+54
+]
+]
 },
 {
 "id": "ma11",
@@ -135,7 +379,37 @@ window.DUAS = {
 "nutzen": "Der Prophet ﷺ lehrte sie Abū Bakr für Morgen, Abend und das Schlafengehen – ein Tazkiya-Gebet: Das erste Übel, vor dem Zuflucht gesucht wird, ist die eigene Seele.",
 "wdh": "morgens, abends und vor dem Schlafen",
 "arab": "اللَّهُمَّ عَالِمَ الغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطانِ وَشَرَكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءاً، أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ",
-"hisn": 85
+"hisn": 85,
+"teile": [
+[
+4,
+5
+],
+[
+7,
+9
+],
+[
+11,
+14
+],
+[
+17,
+20
+],
+[
+22,
+25
+],
+[
+26,
+31
+],
+[
+35,
+41
+]
+]
 },
 {
 "id": "ma12",
@@ -147,7 +421,17 @@ window.DUAS = {
 "wdh": "3× morgens, 3× abends",
 "arab": "بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلاَ فِي السّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
 "audio_voll": true,
-"hisn": 86
+"hisn": 86,
+"teile": [
+[
+13,
+13
+],
+[
+16,
+17
+]
+]
 },
 {
 "id": "ma13",
@@ -159,7 +443,17 @@ window.DUAS = {
 "wdh": "3× morgens, 3× abends",
 "arab": "رَضِيتُ بِاللَّهِ رَبَّاً، وَبِالْإِسْلاَمِ دِيناً، وَبِمُحَمَّدٍ صلى الله عليه وسلم نَبِيّاً",
 "audio_voll": true,
-"hisn": 87
+"hisn": 87,
+"teile": [
+[
+3,
+3
+],
+[
+11,
+14
+]
+]
 },
 {
 "id": "ma14",
@@ -170,7 +464,21 @@ window.DUAS = {
 "nutzen": "Der Prophet ﷺ empfahl sie seiner Tochter Fāṭima für Morgen und Abend.",
 "wdh": "1× morgens, 1× abends",
 "arab": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغيثُ أَصْلِحْ لِي شَأْنِيَ كُلَّهُ وَلاَ تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ",
-"hisn": 88
+"hisn": 88,
+"teile": [
+[
+4,
+4
+],
+[
+10,
+10
+],
+[
+16,
+17
+]
+]
 },
 {
 "id": "ma15",
@@ -182,7 +490,25 @@ window.DUAS = {
 "wdh": "1× morgens (abends in der Abendform)",
 "arab": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ:فَتْحَهُ، وَنَصْرَهُ، وَنورَهُ، وَبَرَكَتَهُ، وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ",
 "audio_voll": true,
-"hisn": 89
+"hisn": 89,
+"teile": [
+[
+6,
+7
+],
+[
+12,
+14
+],
+[
+15,
+20
+],
+[
+25,
+33
+]
+]
 },
 {
 "id": "ma16",
@@ -194,7 +520,25 @@ window.DUAS = {
 "wdh": "1× morgens (abends in der Abendform)",
 "arab": "أَصْبَحْنا عَلَى فِطْرَةِ الْإِسْلاَمِ، وَعَلَى كَلِمَةِ الْإِخْلاَصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صلى الله عليه وسلم، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ الْمُشرِكِينَ",
 "audio_voll": true,
-"hisn": 90
+"hisn": 90,
+"teile": [
+[
+4,
+4
+],
+[
+7,
+8
+],
+[
+15,
+18
+],
+[
+25,
+30
+]
+]
 },
 {
 "id": "ma17",
@@ -206,7 +550,13 @@ window.DUAS = {
 "wdh": "100× morgens, 100× abends",
 "arab": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
 "audio_voll": true,
-"hisn": 91
+"hisn": 91,
+"teile": [
+[
+3,
+4
+]
+]
 },
 {
 "id": "ma18",
@@ -218,7 +568,21 @@ window.DUAS = {
 "wdh": "10× am Tag (1× bei Trägheit); 100× morgens",
 "arab": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
 "audio_voll": true,
-"hisn": 92
+"hisn": 92,
+"teile": [
+[
+8,
+8
+],
+[
+12,
+13
+],
+[
+17,
+19
+]
+]
 },
 {
 "id": "ma19",
@@ -230,7 +594,21 @@ window.DUAS = {
 "wdh": "3× morgens",
 "arab": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ",
 "audio_voll": true,
-"hisn": 94
+"hisn": 94,
+"teile": [
+[
+3,
+4
+],
+[
+7,
+9
+],
+[
+11,
+15
+]
+]
 },
 {
 "id": "ma20",
@@ -242,7 +620,17 @@ window.DUAS = {
 "wdh": "1× morgens (nach dem Fadschr-Gebet)",
 "arab": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نَافِعاً، وَرِزْقاً طَيِّباً، وَعَمَلاً مُتَقَبَّلاً",
 "audio_voll": true,
-"hisn": 95
+"hisn": 95,
+"teile": [
+[
+5,
+5
+],
+[
+9,
+11
+]
+]
 },
 {
 "id": "ma21",
@@ -254,7 +642,13 @@ window.DUAS = {
 "wdh": "3× abends",
 "arab": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
 "audio_voll": true,
-"hisn": 97
+"hisn": 97,
+"teile": [
+[
+8,
+8
+]
+]
 },
 {
 "id": "ma22",
@@ -266,7 +660,13 @@ window.DUAS = {
 "wdh": "10× morgens, 10× abends",
 "arab": "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبَيِّنَا مُحَمَّدٍ",
 "audio_voll": true,
-"hisn": 98
+"hisn": 98,
+"teile": [
+[
+6,
+7
+]
+]
 }
 ]
 },
@@ -283,7 +683,13 @@ window.DUAS = {
 "quelle": "Koran 2:201; nach Anas war dies die häufigste Duʿā des Propheten ﷺ (Sahih al-Buchari, Nr. 6389; Sahih Muslim, Nr. 2690)",
 "nutzen": "Die umfassendste kurze Bitte überhaupt: Sie umschließt alles Gute beider Welten. Auch beim Ṭawāf zwischen der jemenitischen Ecke und dem Schwarzen Stein überliefert.",
 "arab": "رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةًۭ وَفِى ٱلْءَاخِرَةِ حَسَنَةًۭ وَقِنَا عَذَابَ ٱلنَّارِ",
-"ref": "2:201"
+"ref": "2:201",
+"teile": [
+[
+11,
+11
+]
+]
 },
 {
 "id": "ko02",
@@ -293,7 +699,17 @@ window.DUAS = {
 "quelle": "Koran 2:127 – Ibrāhīm und Ismāʿīl beim Bau der Kaaba",
 "nutzen": "Nach jeder guten Tat sprechen: Nicht die Leistung zählt, sondern dass Allah sie annimmt. Ibrāhīm baute das Haus Allahs – und bat trotzdem demütig um Annahme.",
 "arab": "رَبَّنَا تَقَبَّلْ مِنَّآ ۖ إِنَّكَ أَنتَ ٱلسَّمِيعُ ٱلْعَلِيمُ",
-"ref": "2:127"
+"ref": "2:127",
+"teile": [
+[
+4,
+3
+],
+[
+8,
+7
+]
+]
 },
 {
 "id": "ko03",
@@ -303,7 +719,21 @@ window.DUAS = {
 "quelle": "Koran 2:128 – Ibrāhīm und Ismāʿīl",
 "nutzen": "Eine Duʿā für sich selbst und die kommenden Generationen – Ibrāhīm dachte beim Bauen schon an seine Nachkommen.",
 "arab": "رَبَّنَا وَٱجْعَلْنَا مُسْلِمَيْنِ لَكَ وَمِن ذُرِّيَّتِنَآ أُمَّةًۭ مُّسْلِمَةًۭ لَّكَ وَأَرِنَا مَنَاسِكَنَا وَتُبْ عَلَيْنَآ ۖ إِنَّكَ أَنتَ ٱلتَّوَّابُ ٱلرَّحِيمُ",
-"ref": "2:128"
+"ref": "2:128",
+"teile": [
+[
+9,
+10
+],
+[
+14,
+16
+],
+[
+18,
+20
+]
+]
 },
 {
 "id": "ko04",
@@ -313,7 +743,13 @@ window.DUAS = {
 "quelle": "Koran 2:250 – das kleine Heer Ṭālūts vor Dschālūt (Goliath)",
 "nutzen": "Vor Prüfungen, schweren Gesprächen oder Herausforderungen: Die Wenigen baten zuerst um Geduld – dann um Sieg.",
 "arab": "رَبَّنَآ أَفْرِغْ عَلَيْنَا صَبْرًۭا وَثَبِّتْ أَقْدَامَنَا وَٱنصُرْنَا عَلَى ٱلْقَوْمِ ٱلْكَٰفِرِينَ",
-"ref": "2:250"
+"ref": "2:250",
+"teile": [
+[
+10,
+11
+]
+]
 },
 {
 "id": "ko05",
@@ -324,7 +760,41 @@ window.DUAS = {
 "nutzen": "Ein Geschenk aus der Himmelsreise: Auf jede dieser Bitten antwortete Allah „Ich habe es getan“ (Sahih Muslim, Nr. 126). Ideal jeden Abend vor dem Schlafen.",
 "wdh": "jeden Abend",
 "arab": "ءَامَنَ ٱلرَّسُولُ بِمَآ أُنزِلَ إِلَيْهِ مِن رَّبِّهِۦ وَٱلْمُؤْمِنُونَ ۚ كُلٌّ ءَامَنَ بِٱللَّهِ وَمَلَٰٓئِكَتِهِۦ وَكُتُبِهِۦ وَرُسُلِهِۦ لَا نُفَرِّقُ بَيْنَ أَحَدٍۢ مِّن رُّسُلِهِۦ ۚ وَقَالُوا۟ سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ ٱلْمَصِيرُ ۝ لَا يُكَلِّفُ ٱللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا ٱكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَآ إِن نَّسِينَآ أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَآ إِصْرًۭا كَمَا حَمَلْتَهُۥ عَلَى ٱلَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِۦ ۖ وَٱعْفُ عَنَّا وَٱغْفِرْ لَنَا وَٱرْحَمْنَآ ۚ أَنتَ مَوْلَىٰنَا فَٱنصُرْنَا عَلَى ٱلْقَوْمِ ٱلْكَٰفِرِينَ",
-"ref": "2:285-286"
+"ref": "2:285-286",
+"teile": [
+[
+15,
+17
+],
+[
+22,
+23
+],
+[
+31,
+33
+],
+[
+45,
+46
+],
+[
+53,
+53
+],
+[
+65,
+65
+],
+[
+74,
+74
+],
+[
+86,
+85
+]
+]
 },
 {
 "id": "ko06",
@@ -334,7 +804,17 @@ window.DUAS = {
 "quelle": "Koran 3:8 – die Bitte der „im Wissen Gefestigten“",
 "nutzen": "Rechtleitung ist kein Besitz, sondern Gnade, die bleiben muss. Passt zur prophetischen Duʿā „O Wender der Herzen, festige mein Herz auf Deiner Religion“ (at-Tirmidhī, Nr. 2140).",
 "arab": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۚ إِنَّكَ أَنتَ ٱلْوَهَّابُ",
-"ref": "3:8"
+"ref": "3:8",
+"teile": [
+[
+13,
+13
+],
+[
+16,
+16
+]
+]
 },
 {
 "id": "ko07",
@@ -343,7 +823,13 @@ window.DUAS = {
 "de": "Unser Herr, wir glauben, so vergib uns unsere Sünden und bewahre uns vor der Strafe des Feuers.",
 "quelle": "Koran 3:16 – Beschreibung der Gottesfürchtigen, die im letzten Teil der Nacht um Vergebung bitten (3:17)",
 "arab": "رَبَّنَآ إِنَّنَآ ءَامَنَّا فَٱغْفِرْ لَنَا ذُنُوبَنَا وَقِنَا عَذَابَ ٱلنَّارِ",
-"ref": "3:16"
+"ref": "3:16",
+"teile": [
+[
+9,
+10
+]
+]
 },
 {
 "id": "ko08",
@@ -353,7 +839,17 @@ window.DUAS = {
 "quelle": "Koran 3:38 – Zakarijjā im Gebetsraum Maryams",
 "nutzen": "Bei Kinderwunsch: Zakarijjā war alt und seine Frau unfruchtbar – und er bat trotzdem, weil er bei Maryam Allahs unbegrenzte Versorgung gesehen hatte.",
 "arab": "رَبِّ هَبْ لِى مِن لَّدُنكَ ذُرِّيَّةًۭ طَيِّبَةً ۖ إِنَّكَ سَمِيعُ ٱلدُّعَآءِ",
-"ref": "3:38"
+"ref": "3:38",
+"teile": [
+[
+8,
+7
+],
+[
+11,
+10
+]
+]
 },
 {
 "id": "ko09",
@@ -363,7 +859,13 @@ window.DUAS = {
 "quelle": "Koran 3:147 – die Worte der gottesfürchtigen Kämpfer an der Seite früherer Propheten",
 "nutzen": "Vorbildlich: In der Krise suchten sie den Fehler zuerst bei sich selbst – und baten erst danach um Hilfe.",
 "arab": "رَبَّنَا ٱغْفِرْ لَنَا ذُنُوبَنَا وَإِسْرَافَنَا فِىٓ أَمْرِنَا وَثَبِّتْ أَقْدَامَنَا وَٱنصُرْنَا عَلَى ٱلْقَوْمِ ٱلْكَٰفِرِينَ",
-"ref": "3:147"
+"ref": "3:147",
+"teile": [
+[
+13,
+15
+]
+]
 },
 {
 "id": "ko10",
@@ -373,7 +875,13 @@ window.DUAS = {
 "quelle": "Koran 3:173; nach Ibn ʿAbbās sprach Ibrāhīm diese Worte, als er ins Feuer geworfen wurde, und Muhammad ﷺ, als man ihm sagte, die Feinde hätten sich gegen sie versammelt (Sahih al-Buchari, Nr. 4563)",
 "nutzen": "Bei Angst vor Menschen, Drohungen oder Übermacht. Der nächste Vers berichtet die Folge: „Da kehrten sie mit Gunst von Allah zurück, und kein Übel traf sie.“",
 "arab": "حَسْبُنَا ٱللَّهُ وَنِعْمَ ٱلْوَكِيلُ",
-"ref": "3:173"
+"ref": "3:173",
+"teile": [
+[
+4,
+5
+]
+]
 },
 {
 "id": "ko11",
@@ -383,7 +891,25 @@ window.DUAS = {
 "quelle": "Koran 3:193–194; der Prophet ﷺ rezitierte die Schlussverse von Āl ʿImrān (ab 3:190), wenn er nachts zum Gebet aufstand (Sahih al-Buchari, Nr. 4569; Sahih Muslim, Nr. 763)",
 "nutzen": "Die Duʿā der „Verständigen“, die über die Schöpfung nachdenken – ideal beim nächtlichen Aufstehen.",
 "arab": "رَّبَّنَآ إِنَّنَا سَمِعْنَا مُنَادِيًۭا يُنَادِى لِلْإِيمَٰنِ أَنْ ءَامِنُوا۟ بِرَبِّكُمْ فَـَٔامَنَّا ۚ رَبَّنَا فَٱغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّـَٔاتِنَا وَتَوَفَّنَا مَعَ ٱلْأَبْرَارِ ۝ رَبَّنَا وَءَاتِنَا مَا وَعَدتَّنَا عَلَىٰ رُسُلِكَ وَلَا تُخْزِنَا يَوْمَ ٱلْقِيَٰمَةِ ۗ إِنَّكَ لَا تُخْلِفُ ٱلْمِيعَادَ",
-"ref": "3:193-194"
+"ref": "3:193-194",
+"teile": [
+[
+11,
+10
+],
+[
+22,
+22
+],
+[
+33,
+34
+],
+[
+37,
+38
+]
+]
 },
 {
 "id": "ko12",
@@ -393,7 +919,13 @@ window.DUAS = {
 "quelle": "Koran 7:23 – Ādam und Ḥawwāʾ nach ihrem Fehler (vgl. Lektion 39)",
 "nutzen": "Die erste Tauba der Menschheit: keine Ausrede, kein Verweis auf andere – nur Eingeständnis und Hoffnung. Das ist der Unterschied zu Iblīs.",
 "arab": "رَبَّنَا ظَلَمْنَآ أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ ٱلْخَٰسِرِينَ",
-"ref": "7:23"
+"ref": "7:23",
+"teile": [
+[
+11,
+13
+]
+]
 },
 {
 "id": "ko13",
@@ -402,7 +934,13 @@ window.DUAS = {
 "de": "Unser Herr, stelle uns nicht zu dem Volk der Ungerechten.",
 "quelle": "Koran 7:47 – die Leute der „Höhen“ (al-Aʿrāf), als ihr Blick auf die Leute des Feuers fällt",
 "arab": "رَبَّنَا لَا تَجْعَلْنَا مَعَ ٱلْقَوْمِ ٱلظَّٰلِمِينَ",
-"ref": "7:47"
+"ref": "7:47",
+"teile": [
+[
+6,
+6
+]
+]
 },
 {
 "id": "ko14",
@@ -412,7 +950,13 @@ window.DUAS = {
 "quelle": "Koran 7:126 – die Zauberer Pharaos, nachdem sie geglaubt hatten und mit dem Tod bedroht wurden",
 "nutzen": "Am Morgen waren sie Zauberer Pharaos, am Abend Märtyrer des Glaubens – ihre Bitte ist der gute Abschluss (ḥusn al-chātima).",
 "arab": "رَبَّنَآ أَفْرِغْ عَلَيْنَا صَبْرًۭا وَتَوَفَّنَا مُسْلِمِينَ",
-"ref": "7:126"
+"ref": "7:126",
+"teile": [
+[
+6,
+7
+]
+]
 },
 {
 "id": "ko15",
@@ -421,7 +965,21 @@ window.DUAS = {
 "de": "Auf Allah verlassen wir uns. Unser Herr, mache uns nicht zu einer Prüfung für das ungerechte Volk und errette uns in Deiner Barmherzigkeit vor dem ungläubigen Volk.",
 "quelle": "Koran 10:85–86 – die Gläubigen aus dem Volk Mūsās unter Pharaos Druck",
 "arab": "عَلَى ٱللَّهِ تَوَكَّلْنَا رَبَّنَا لَا تَجْعَلْنَا فِتْنَةًۭ لِّلْقَوْمِ ٱلظَّٰلِمِينَ ۝ وَنَجِّنَا بِرَحْمَتِكَ مِنَ ٱلْقَوْمِ ٱلْكَٰفِرِينَ",
-"ref": "10:85-86"
+"ref": "10:85-86",
+"teile": [
+[
+3,
+3
+],
+[
+10,
+9
+],
+[
+15,
+15
+]
+]
 },
 {
 "id": "ko16",
@@ -431,7 +989,17 @@ window.DUAS = {
 "quelle": "Koran 11:47 – Nūḥ, nachdem sein Sohn in der Flut umkam",
 "nutzen": "Adab im Schmerz: Nūḥ nimmt Allahs Entscheidung an, statt mit Ihm zu streiten.",
 "arab": "رَبِّ إِنِّىٓ أَعُوذُ بِكَ أَنْ أَسْـَٔلَكَ مَا لَيْسَ لِى بِهِۦ عِلْمٌۭ ۖ وَإِلَّا تَغْفِرْ لِى وَتَرْحَمْنِىٓ أَكُن مِّنَ ٱلْخَٰسِرِينَ",
-"ref": "11:47"
+"ref": "11:47",
+"teile": [
+[
+12,
+11
+],
+[
+19,
+20
+]
+]
 },
 {
 "id": "ko17",
@@ -441,7 +1009,21 @@ window.DUAS = {
 "quelle": "Koran 12:101 – Yūsuf auf dem Höhepunkt seines Lebens",
 "nutzen": "Auf dem Gipfel von Macht und Familienglück bittet Yūsuf nicht um mehr Dunya, sondern um einen guten Tod.",
 "arab": "فَاطِرَ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ أَنتَ وَلِىِّۦ فِى ٱلدُّنْيَا وَٱلْءَاخِرَةِ ۖ تَوَفَّنِى مُسْلِمًۭا وَأَلْحِقْنِى بِٱلصَّٰلِحِينَ",
-"ref": "12:101"
+"ref": "12:101",
+"teile": [
+[
+3,
+3
+],
+[
+9,
+7
+],
+[
+13,
+12
+]
+]
 },
 {
 "id": "ko18",
@@ -451,7 +1033,21 @@ window.DUAS = {
 "quelle": "Koran 14:40–41 – Ibrāhīm",
 "nutzen": "Wird in vielen hanafitischen Gemeinden nach den Ṣalawāt im letzten Sitzen vor dem Salām gesprochen – eine Bitte für dich, deine Kinder, deine Eltern und alle Gläubigen.",
 "arab": "رَبِّ ٱجْعَلْنِى مُقِيمَ ٱلصَّلَوٰةِ وَمِن ذُرِّيَّتِى ۚ رَبَّنَا وَتَقَبَّلْ دُعَآءِ ۝ رَبَّنَا ٱغْفِرْ لِى وَلِوَٰلِدَىَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ ٱلْحِسَابُ",
-"ref": "14:40-41"
+"ref": "14:40-41",
+"teile": [
+[
+7,
+7
+],
+[
+11,
+11
+],
+[
+19,
+21
+]
+]
 },
 {
 "id": "ko19",
@@ -461,7 +1057,13 @@ window.DUAS = {
 "quelle": "Koran 17:24 – Teil der Gebote über die Eltern",
 "nutzen": "Täglich für die Eltern sprechen, ob sie leben oder verstorben sind. Der Vers davor: Sag zu ihnen nicht einmal „uff“.",
 "arab": "رَّبِّ ٱرْحَمْهُمَا كَمَا رَبَّيَانِى صَغِيرًۭا",
-"ref": "17:24"
+"ref": "17:24",
+"teile": [
+[
+5,
+5
+]
+]
 },
 {
 "id": "ko20",
@@ -471,7 +1073,13 @@ window.DUAS = {
 "quelle": "Koran 17:80 – nach verbreiteter Deutung im Zusammenhang mit der Hidschra nach Medina",
 "nutzen": "Vor Neuanfängen: Umzug, neue Arbeit, neue Aufgabe, Beginn eines Unterrichts.",
 "arab": "رَّبِّ أَدْخِلْنِى مُدْخَلَ صِدْقٍۢ وَأَخْرِجْنِى مُخْرَجَ صِدْقٍۢ وَٱجْعَل لِّى مِن لَّدُنكَ سُلْطَٰنًۭا نَّصِيرًۭا",
-"ref": "17:80"
+"ref": "17:80",
+"teile": [
+[
+13,
+14
+]
+]
 },
 {
 "id": "ko21",
@@ -481,7 +1089,13 @@ window.DUAS = {
 "quelle": "Koran 18:10 – die jungen Männer der Höhle auf der Flucht vor Verfolgung",
 "nutzen": "Wenn du keinen Ausweg siehst: Sie wussten nicht, wie es weitergeht – und baten um Rahma und um den richtigen Weg.",
 "arab": "رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحْمَةًۭ وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًۭا",
-"ref": "18:10"
+"ref": "18:10",
+"teile": [
+[
+10,
+11
+]
+]
 },
 {
 "id": "ko22",
@@ -491,7 +1105,21 @@ window.DUAS = {
 "quelle": "Koran 20:25–28 – Mūsā vor seinem Gang zu Pharao (vgl. Lektion 12: scharḥ aṣ-ṣadr)",
 "nutzen": "Vor Prüfungen, Vorträgen, Unterricht und schwierigen Gesprächen – die Duʿā jedes Lehrers und Dāʿī.",
 "arab": "رَبِّ ٱشْرَحْ لِى صَدْرِى ۝ وَيَسِّرْ لِىٓ أَمْرِى ۝ وَٱحْلُلْ عُقْدَةًۭ مِّن لِّسَانِى ۝ يَفْقَهُوا۟ قَوْلِى",
-"ref": "20:25-28"
+"ref": "20:25-28",
+"teile": [
+[
+5,
+4
+],
+[
+9,
+8
+],
+[
+16,
+14
+]
+]
 },
 {
 "id": "ko23",
@@ -501,7 +1129,13 @@ window.DUAS = {
 "quelle": "Koran 20:114",
 "nutzen": "Die einzige Sache, um deren Vermehrung Allah Seinen Propheten ﷺ ausdrücklich bitten lässt. Vor jedem Lernen sprechen.",
 "arab": "رَّبِّ زِدْنِى عِلْمًۭا",
-"ref": "20:114"
+"ref": "20:114",
+"teile": [
+[
+3,
+3
+]
+]
 },
 {
 "id": "ko24",
@@ -511,7 +1145,13 @@ window.DUAS = {
 "quelle": "Koran 21:83 – Ayyūb nach langer Krankheit und Verlust (vgl. Lektion 38)",
 "nutzen": "Adab der Klage: Ayyūb beschreibt nur seine Lage und Allahs Barmherzigkeit – er fordert nichts und klagt Allah nicht an. Die Antwort folgte im nächsten Vers.",
 "arab": "أَنِّى مَسَّنِىَ ٱلضُّرُّ وَأَنتَ أَرْحَمُ ٱلرَّٰحِمِينَ",
-"ref": "21:83"
+"ref": "21:83",
+"teile": [
+[
+6,
+7
+]
+]
 },
 {
 "id": "ko25",
@@ -521,7 +1161,13 @@ window.DUAS = {
 "quelle": "Koran 21:87; „Kein Muslim bittet damit um etwas, ohne dass Allah ihm antwortet.“ (at-Tirmidhī, Nr. 3505; sahih)",
 "nutzen": "In jeder Enge – drei Dunkelheiten umgaben Yūnus: Nacht, Meer, Fischbauch. Tauḥīd, Lobpreis und Schuldeingeständnis öffneten den Ausweg.",
 "arab": "لَّآ إِلَٰهَ إِلَّآ أَنتَ سُبْحَٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّٰلِمِينَ",
-"ref": "21:87"
+"ref": "21:87",
+"teile": [
+[
+9,
+9
+]
+]
 },
 {
 "id": "ko26",
@@ -530,7 +1176,13 @@ window.DUAS = {
 "de": "Mein Herr, lass mich nicht allein (ohne Nachkommen), und Du bist der beste Erbe.",
 "quelle": "Koran 21:89 – Zakarijjā",
 "arab": "رَبِّ لَا تَذَرْنِى فَرْدًۭا وَأَنتَ خَيْرُ ٱلْوَٰرِثِينَ",
-"ref": "21:89"
+"ref": "21:89",
+"teile": [
+[
+7,
+8
+]
+]
 },
 {
 "id": "ko27",
@@ -540,7 +1192,13 @@ window.DUAS = {
 "quelle": "Koran 23:29 – Nūḥ beim Verlassen der Arche",
 "nutzen": "Beim Umzug, bei der Ankunft in einer neuen Stadt oder Wohnung.",
 "arab": "رَّبِّ أَنزِلْنِى مُنزَلًۭا مُّبَارَكًۭا وَأَنتَ خَيْرُ ٱلْمُنزِلِينَ",
-"ref": "23:29"
+"ref": "23:29",
+"teile": [
+[
+7,
+8
+]
+]
 },
 {
 "id": "ko28",
@@ -550,7 +1208,17 @@ window.DUAS = {
 "quelle": "Koran 23:97–98",
 "nutzen": "Gegen Zorn, Zweifel und Einflüsterungen (vgl. Lektion 21, An-Nās).",
 "arab": "رَّبِّ أَعُوذُ بِكَ مِنْ هَمَزَٰتِ ٱلشَّيَٰطِينِ ۝ وَأَعُوذُ بِكَ رَبِّ أَن يَحْضُرُونِ",
-"ref": "23:97-98"
+"ref": "23:97-98",
+"teile": [
+[
+7,
+6
+],
+[
+12,
+12
+]
+]
 },
 {
 "id": "ko29",
@@ -559,7 +1227,13 @@ window.DUAS = {
 "de": "Mein Herr, vergib und erbarme Dich, Du bist der Beste der Erbarmer.",
 "quelle": "Koran 23:118 – der Schlussvers von Al-Muʾminūn",
 "arab": "رَّبِّ ٱغْفِرْ وَٱرْحَمْ وَأَنتَ خَيْرُ ٱلرَّٰحِمِينَ",
-"ref": "23:118"
+"ref": "23:118",
+"teile": [
+[
+6,
+7
+]
+]
 },
 {
 "id": "ko30",
@@ -568,7 +1242,17 @@ window.DUAS = {
 "de": "Unser Herr, wende von uns die Strafe der Hölle ab; ihre Strafe ist wahrlich eine anhaltende Pein.",
 "quelle": "Koran 25:65 – eine Eigenschaft der „Diener des Allerbarmers“ (vgl. Lektion 42)",
 "arab": "رَبَّنَا ٱصْرِفْ عَنَّا عَذَابَ جَهَنَّمَ ۖ إِنَّ عَذَابَهَا كَانَ غَرَامًا",
-"ref": "25:65"
+"ref": "25:65",
+"teile": [
+[
+6,
+5
+],
+[
+10,
+9
+]
+]
 },
 {
 "id": "ko31",
@@ -578,7 +1262,13 @@ window.DUAS = {
 "quelle": "Koran 25:74 – Abschluss des Profils der „Diener des Allerbarmers“ (vgl. Lektion 42)",
 "nutzen": "Das Familien-Duʿā des Korans – täglich sprechen, ob verheiratet oder nicht.",
 "arab": "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَٰجِنَا وَذُرِّيَّٰتِنَا قُرَّةَ أَعْيُنٍۢ وَٱجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
-"ref": "25:74"
+"ref": "25:74",
+"teile": [
+[
+11,
+12
+]
+]
 },
 {
 "id": "ko32",
@@ -588,7 +1278,21 @@ window.DUAS = {
 "quelle": "Koran 26:83–85 – Ibrāhīm",
 "nutzen": "Erhört: In jedem Gebet sprechen Muslime bis heute die Ṣalawāt für Ibrāhīm – sein „wahrhaftiger Ruf bei den Späteren“.",
 "arab": "رَبِّ هَبْ لِى حُكْمًۭا وَأَلْحِقْنِى بِٱلصَّٰلِحِينَ ۝ وَٱجْعَل لِّى لِسَانَ صِدْقٍۢ فِى ٱلْءَاخِرِينَ ۝ وَٱجْعَلْنِى مِن وَرَثَةِ جَنَّةِ ٱلنَّعِيمِ",
-"ref": "26:83-85"
+"ref": "26:83-85",
+"teile": [
+[
+7,
+7
+],
+[
+14,
+12
+],
+[
+19,
+17
+]
+]
 },
 {
 "id": "ko33",
@@ -598,7 +1302,13 @@ window.DUAS = {
 "quelle": "Koran 27:19 – Sulaimān, als er die Ameise hörte",
 "nutzen": "Ein König mit einzigartiger Macht – und seine Reaktion auf ein kleines Wunder ist Dankbarkeit, nicht Stolz.",
 "arab": "رَبِّ أَوْزِعْنِىٓ أَنْ أَشْكُرَ نِعْمَتَكَ ٱلَّتِىٓ أَنْعَمْتَ عَلَىَّ وَعَلَىٰ وَٰلِدَىَّ وَأَنْ أَعْمَلَ صَٰلِحًۭا تَرْضَىٰهُ وَأَدْخِلْنِى بِرَحْمَتِكَ فِى عِبَادِكَ ٱلصَّٰلِحِينَ",
-"ref": "27:19"
+"ref": "27:19",
+"teile": [
+[
+19,
+22
+]
+]
 },
 {
 "id": "ko34",
@@ -608,7 +1318,13 @@ window.DUAS = {
 "quelle": "Koran 28:16 – Mūsā nach dem unbeabsichtigten Totschlag; „da vergab Er ihm“",
 "nutzen": "Kurz, ehrlich, sofort – das Muster jeder Tauba.",
 "arab": "رَبِّ إِنِّى ظَلَمْتُ نَفْسِى فَٱغْفِرْ لِى",
-"ref": "28:16"
+"ref": "28:16",
+"teile": [
+[
+6,
+6
+]
+]
 },
 {
 "id": "ko35",
@@ -618,7 +1334,13 @@ window.DUAS = {
 "quelle": "Koran 28:24 – Mūsā allein, hungrig und fremd in Madyan",
 "nutzen": "Bei Arbeitssuche, Geldnot, Einsamkeit: Kurz nach dieser Duʿā bekam Mūsā Arbeit, eine Familie und ein Zuhause.",
 "arab": "رَبِّ إِنِّى لِمَآ أَنزَلْتَ إِلَىَّ مِنْ خَيْرٍۢ فَقِيرٌۭ",
-"ref": "28:24"
+"ref": "28:24",
+"teile": [
+[
+8,
+8
+]
+]
 },
 {
 "id": "ko36",
@@ -628,7 +1350,17 @@ window.DUAS = {
 "quelle": "Koran 46:15 – die Duʿā dessen, der seine volle Reife und vierzig Jahre erreicht",
 "nutzen": "Eine Lebensmitte-Bilanz: Dank, gute Werke, rechtschaffene Kinder und Tauba – in einem Atemzug.",
 "arab": "رَبِّ أَوْزِعْنِىٓ أَنْ أَشْكُرَ نِعْمَتَكَ ٱلَّتِىٓ أَنْعَمْتَ عَلَىَّ وَعَلَىٰ وَٰلِدَىَّ وَأَنْ أَعْمَلَ صَٰلِحًۭا تَرْضَىٰهُ وَأَصْلِحْ لِى فِى ذُرِّيَّتِىٓ ۖ إِنِّى تُبْتُ إِلَيْكَ وَإِنِّى مِنَ ٱلْمُسْلِمِينَ",
-"ref": "46:15"
+"ref": "46:15",
+"teile": [
+[
+19,
+21
+],
+[
+25,
+28
+]
+]
 },
 {
 "id": "ko37",
@@ -638,7 +1370,21 @@ window.DUAS = {
 "quelle": "Koran 59:10 – die Haltung der späteren Generationen gegenüber den Gefährten",
 "nutzen": "Gegen Groll und Spaltung in der Gemeinde – und als Duʿā für alle, die vor uns starben.",
 "arab": "رَبَّنَا ٱغْفِرْ لَنَا وَلِإِخْوَٰنِنَا ٱلَّذِينَ سَبَقُونَا بِٱلْإِيمَٰنِ وَلَا تَجْعَلْ فِى قُلُوبِنَا غِلًّۭا لِّلَّذِينَ ءَامَنُوا۟ رَبَّنَآ إِنَّكَ رَءُوفٌۭ رَّحِيمٌ",
-"ref": "59:10"
+"ref": "59:10",
+"teile": [
+[
+7,
+8
+],
+[
+14,
+16
+],
+[
+18,
+20
+]
+]
 },
 {
 "id": "ko38",
@@ -647,7 +1393,21 @@ window.DUAS = {
 "de": "Unser Herr, auf Dich verlassen wir uns, Dir wenden wir uns reumütig zu, und zu Dir ist der Ausgang. Unser Herr, mache uns nicht zu einer Prüfung für die Ungläubigen und vergib uns, unser Herr. Du bist der Allmächtige, der Allweise.",
 "quelle": "Koran 60:4–5 – Ibrāhīm und die mit ihm waren, „ein schönes Vorbild“",
 "arab": "رَّبَّنَا عَلَيْكَ تَوَكَّلْنَا وَإِلَيْكَ أَنَبْنَا وَإِلَيْكَ ٱلْمَصِيرُ ۝ رَبَّنَا لَا تَجْعَلْنَا فِتْنَةًۭ لِّلَّذِينَ كَفَرُوا۟ وَٱغْفِرْ لَنَا رَبَّنَآ ۖ إِنَّكَ أَنتَ ٱلْعَزِيزُ ٱلْحَكِيمُ",
-"ref": "60:4-5"
+"ref": "60:4-5",
+"teile": [
+[
+8,
+9
+],
+[
+18,
+18
+],
+[
+22,
+22
+]
+]
 },
 {
 "id": "ko39",
@@ -656,7 +1416,17 @@ window.DUAS = {
 "de": "Unser Herr, vervollkommne uns unser Licht und vergib uns. Du hast ja zu allem die Macht.",
 "quelle": "Koran 66:8 – die Gläubigen am Tag der Auferstehung, deren Licht vor ihnen her eilt",
 "arab": "رَبَّنَآ أَتْمِمْ لَنَا نُورَنَا وَٱغْفِرْ لَنَآ ۖ إِنَّكَ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌۭ",
-"ref": "66:8"
+"ref": "66:8",
+"teile": [
+[
+7,
+6
+],
+[
+12,
+11
+]
+]
 },
 {
 "id": "ko40",
@@ -666,7 +1436,13 @@ window.DUAS = {
 "quelle": "Koran 71:28 – Nūḥ nach 950 Jahren Daʿwa (vgl. Lektion zu Sure 71)",
 "nutzen": "Eine Duʿā, die niemanden vergisst – auch die Gäste deines Hauses.",
 "arab": "رَّبِّ ٱغْفِرْ لِى وَلِوَٰلِدَىَّ وَلِمَن دَخَلَ بَيْتِىَ مُؤْمِنًۭا وَلِلْمُؤْمِنِينَ وَٱلْمُؤْمِنَٰتِ",
-"ref": "71:28"
+"ref": "71:28",
+"teile": [
+[
+10,
+13
+]
+]
 }
 ]
 },
@@ -684,7 +1460,13 @@ window.DUAS = {
 "nutzen": "Sprich dem Muezzin jeden Satz leise nach – nur bei „Hayya ‘ala s-salah“ und „Hayya ‘ala l-falah“ antwortest du mit diesem Satz. Hanafitisch ist das Nachsprechen empfohlen (mustahabb); die eigentliche Antwort auf den Ruf ist, zum Gebet zu gehen.",
 "arab": "لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ",
 "audio_voll": true,
-"hisn": 22
+"hisn": 22,
+"teile": [
+[
+6,
+7
+]
+]
 },
 {
 "id": "ge02",
@@ -695,7 +1477,25 @@ window.DUAS = {
 "nutzen": "Wer dies spricht, wenn der Muezzin das Glaubensbekenntnis ruft, dem werden seine Sünden vergeben.",
 "arab": "وَأَنَا أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ وَأَنَّ مُحَمَّداً عَبْدُهُ وَرَسُولُهُ، رَضِيتُ بِاللَّهِ رَبَّاً، وَبِمُحَمَّدٍ رَسُولاً، وَبِالْإِسْلاَمِ دِينَاً",
 "audio_voll": true,
-"hisn": 23
+"hisn": 23,
+"teile": [
+[
+11,
+11
+],
+[
+15,
+17
+],
+[
+18,
+20
+],
+[
+22,
+26
+]
+]
 },
 {
 "id": "ge03",
@@ -706,7 +1506,25 @@ window.DUAS = {
 "nutzen": "Zuerst die Ṣalawāt auf den Propheten ﷺ sprechen, dann diese Duʿā – wer sie spricht, dem wird seine Fürsprache am Tag der Auferstehung zuteil. Danach für dich selbst bitten: Die Duʿā zwischen Adhān und Iqāma wird nicht zurückgewiesen (Sunan Abū Dāwūd, Nr. 521; at-Tirmidhī, Nr. 212).",
 "arab": "اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلاَةِ الْقَائِمَةِ، آتِ مُحَمَّداً الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامَاً مَحمُوداً الَّذِي وَعَدْتَهُ، [إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ]",
 "audio_voll": true,
-"hisn": 25
+"hisn": 25,
+"teile": [
+[
+5,
+5
+],
+[
+11,
+12
+],
+[
+16,
+17
+],
+[
+20,
+21
+]
+]
 },
 {
 "id": "ge04",
@@ -716,7 +1534,21 @@ window.DUAS = {
 "quelle": "Sunan Abū Dāwūd, Nr. 775–776; at-Tirmidhī, Nr. 243; ʿUmar sprach sie zur Belehrung hörbar: Sahih Muslim, Nr. 399",
 "nutzen": "Hanafitisch die Standard-Eröffnung in jedem Gebet: nach dem Eröffnungs-Takbīr leise gesprochen – vom Imam, vom Einzelbetenden und vom Mitbetenden, solange der Imam noch nicht laut rezitiert. Danach folgen leise Taʿawwudh und Basmala.",
 "arab": "سُبْحانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبارَكَ اسْمُكَ، وَتَعَالَى جَدُّكَ، وَلاَ إِلَهَ غَيْرُكَ",
-"hisn": 28
+"hisn": 28,
+"teile": [
+[
+3,
+4
+],
+[
+7,
+10
+],
+[
+10,
+14
+]
+]
 },
 {
 "id": "ge05",
@@ -726,7 +1558,21 @@ window.DUAS = {
 "quelle": "Sahih al-Buchari, Nr. 744; Sahih Muslim, Nr. 598",
 "nutzen": "Damit eröffnete der Prophet ﷺ sein Gebet still zwischen Takbīr und Rezitation. Hanafitisch besonders für freiwillige Gebete geeignet; im Pflichtgebet bleibt die Thanāʾ-Formel der Standard.",
 "arab": "اللَّهُمَّ بَاعِدْ بَيْنِي وَبَيْنَ خَطَايَايَ كَمَا بَاعَدْتَ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ، اللَّهُمَّ نَقِّنِي مِنْ خَطَايَايَ كَمَا يُنَقَّى الثَّوْبُ الْأَبْيَضُ مِنَ الدَّنَسِ، اللَّهُمَّ اغْسِلْني مِنْ خَطَايَايَ، بِالثَّلْجِ وَالْماءِ وَالْبَرَدِ",
-"hisn": 27
+"hisn": 27,
+"teile": [
+[
+10,
+11
+],
+[
+20,
+21
+],
+[
+27,
+28
+]
+]
 },
 {
 "id": "ge06",
@@ -736,7 +1582,41 @@ window.DUAS = {
 "quelle": "Sahih Muslim, Nr. 771",
 "nutzen": "Lang und gehaltvoll – ideal für Tahadschdschud und freiwillige Gebete.",
 "arab": "وَجَّهْتُ وَجْهِيَ لِلَّذِي فَطَرَ السَّمَوَاتِ وَالأَرْضَ حَنِيفَاً وَمَا أَنَا مِنَ الْمُشْرِكِينَ، إِنَّ صَلاَتِي، وَنُسُكِي، وَمَحْيَايَ، وَمَمَاتِي لِلَّهِ رَبِّ الْعَالَمِينَ، لاَ شَرِيكَ لَهُ وَبِذَلِكَ أُمِرْتُ وَأَنَا مِنَ الْمُسْلِمِينَ. اللَّهُمَّ أَنْتَ المَلِكُ لاَ إِلَهَ إِلاَّ أَنْتَ، أَنْتَ رَبِّي وَأَنَا عَبْدُكَ، ظَلَمْتُ نَفْسِي وَاعْتَرَفْتُ بِذَنْبِي فَاغْفِرْ لِي ذُنُوبي جَمِيعَاً إِنَّهُ لاَ يَغْفِرُ الذُّنوبَ إِلاَّ أَنْتَ. وَاهْدِنِي لِأَحْسَنِ الأَخْلاقِ لاَ يَهْدِي لِأَحْسَنِها إِلاَّ أَنْتَ، وَاصْرِفْ عَنِّي سَيِّئَهَا، لاَ يَصْرِفُ عَنِّي سَيِّئَهَا إِلاَّ أَنْتَ، لَبَّيْكَ وَسَعْدَيْكَ، وَالخَيْرُ كُلُّهُ بِيَدَيْكَ، وَالشَّرُّ لَيْسَ إِلَيْكَ، أَنَا بِكَ وَإِلَيْكَ، تَبارَكْتَ وَتَعَالَيْتَ، أَسْتَغْفِرُكَ وَأَتوبُ إِلَيْكَ",
-"hisn": 29
+"hisn": 29,
+"teile": [
+[
+11,
+12
+],
+[
+19,
+23
+],
+[
+34,
+40
+],
+[
+42,
+49
+],
+[
+52,
+59
+],
+[
+60,
+67
+],
+[
+69,
+76
+],
+[
+85,
+96
+]
+]
 },
 {
 "id": "ge07",
@@ -748,7 +1628,13 @@ window.DUAS = {
 "wdh": "3×",
 "arab": "سُبْحانَ رَبِّيَ الْعَظِيمِ",
 "audio_voll": true,
-"hisn": 33
+"hisn": 33,
+"teile": [
+[
+3,
+3
+]
+]
 },
 {
 "id": "ge08",
@@ -758,7 +1644,17 @@ window.DUAS = {
 "quelle": "Sahih al-Buchari, Nr. 794; Sahih Muslim, Nr. 484",
 "nutzen": "ʿĀʾischa berichtet, dass der Prophet ﷺ dies oft in Verbeugung und Niederwerfung sprach – als Umsetzung von Sure An-Naṣr (110:3). Hanafitisch vor allem im freiwilligen Gebet, zusätzlich zum Tasbīḥ.",
 "arab": "سُبْحَانَكَ اللَّهُمَّ رَبَّنَا وَبِحَمْدِكَ، اللَّهُمَّ اغْفِرْ لِي",
-"hisn": 34
+"hisn": 34,
+"teile": [
+[
+4,
+5
+],
+[
+7,
+8
+]
+]
 },
 {
 "id": "ge09",
@@ -768,7 +1664,13 @@ window.DUAS = {
 "quelle": "Sahih al-Buchari, Nr. 789; Sahih Muslim, Nr. 392",
 "nutzen": "Hanafitisch: Der Imam sagt nur „Sami‘a llahu li-man hamidah“, die Mitbetenden nur „Rabbana wa laka l-hamd“; wer allein betet, sagt beides.",
 "arab": "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ",
-"hisn": 38
+"hisn": 38,
+"teile": [
+[
+4,
+4
+]
+]
 },
 {
 "id": "ge10",
@@ -778,7 +1680,17 @@ window.DUAS = {
 "quelle": "Sahih al-Buchari, Nr. 799",
 "nutzen": "Ein Gefährte sprach dies hinter dem Propheten ﷺ; danach sagte er: „Ich sah über dreißig Engel, die wetteiferten, wer es zuerst aufschreibt.“",
 "arab": "رَبَّنَا وَلَكَ الْحَمْدُ، حَمْداً كَثيراً طَيِّباً مُبارَكاً فِيهِ",
-"hisn": 39
+"hisn": 39,
+"teile": [
+[
+3,
+4
+],
+[
+8,
+9
+]
+]
 },
 {
 "id": "ge11",
@@ -788,7 +1700,41 @@ window.DUAS = {
 "quelle": "Sahih Muslim, Nr. 477",
 "nutzen": "Fortsetzung von „Rabbana wa laka l-hamd“; besonders schön im Nachtgebet.",
 "arab": "مِلْءَ السَّمَوَاتِ وَمِلْءَ الأَرْضِ، وَمَا بَيْنَهُمَا، وَمِلْءَ مَا شِئْتَ مِنْ شَيءٍ بَعْدُ. أَهلَ الثَّناءِ وَالْمَجْدِ، أَحَقُّ مَا قَالَ الْعَبْدُ، وَكُلُّنَا لَكَ عَبْدٌ. اللَّهُمَّ لاَ مَانِعَ لِمَا أَعْطَيْتَ، وَلاَ مُعْطِيَ لِمَا مَنَعْتَ، وَلاَ يَنْفَعُ ذَا الجَدِّ مِنْكَ الجَدُّ",
-"hisn": 40
+"hisn": 40,
+"teile": [
+[
+4,
+5
+],
+[
+12,
+15
+],
+[
+15,
+18
+],
+[
+19,
+22
+],
+[
+22,
+26
+],
+[
+27,
+31
+],
+[
+31,
+36
+],
+[
+37,
+42
+]
+]
 },
 {
 "id": "ge12",
@@ -800,7 +1746,13 @@ window.DUAS = {
 "wdh": "3×",
 "arab": "سُبْحَانَ رَبِّيَ الأَعْلَى",
 "audio_voll": true,
-"hisn": 41
+"hisn": 41,
+"teile": [
+[
+3,
+3
+]
+]
 },
 {
 "id": "ge13",
@@ -810,7 +1762,17 @@ window.DUAS = {
 "quelle": "Sahih Muslim, Nr. 483",
 "nutzen": "„Am nächsten ist der Diener seinem Herrn in der Niederwerfung – so bittet dort viel“ (Sahih Muslim, Nr. 482). Hanafitisch im Pflichtgebet mit überlieferten Formeln wie dieser; eigene Anliegen besonders im freiwilligen Gebet.",
 "arab": "اللَّهُمَّ اغْفِرْ لِي ذَنْبِي كُلَّهُ: دِقَّهُ وَجِلَّهُ، وَأَوَّلَهُ وَآخِرَهُ، وَعَلاَنِيَّتَهُ وَسِرَّهُ",
-"hisn": 46
+"hisn": 46,
+"teile": [
+[
+5,
+5
+],
+[
+11,
+16
+]
+]
 },
 {
 "id": "ge14",
@@ -820,7 +1782,29 @@ window.DUAS = {
 "quelle": "Sahih Muslim, Nr. 486",
 "nutzen": "ʿĀʾischa fand den Propheten ﷺ nachts in der Niederwerfung, wie er diese Worte sprach.",
 "arab": "اللَّهُمَّ إِنِّي أَعُوذُ بِرِضَاكَ مِنْ سَخَطِكَ، وَبِمُعَافَاتِكَ مِنْ عُقوبَتِكَ، وَأَعُوذُ بِكَ مِنْكَ، لاَ أُحْصِي ثَنَاءً عَلَيْكَ، أَنْتَ كَمَا أَثْنَيْتَ عَلَى نَفْسِكَ",
-"hisn": 47
+"hisn": 47,
+"teile": [
+[
+6,
+6
+],
+[
+9,
+10
+],
+[
+12,
+14
+],
+[
+16,
+18
+],
+[
+21,
+23
+]
+]
 },
 {
 "id": "ge15",
@@ -830,7 +1814,17 @@ window.DUAS = {
 "quelle": "Sunan Abū Dāwūd, Nr. 874; Ibn Mādscha, Nr. 897",
 "nutzen": "Die kürzeste überlieferte Form für das Sitzen zwischen den Niederwerfungen.",
 "arab": "رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي",
-"hisn": 48
+"hisn": 48,
+"teile": [
+[
+3,
+3
+],
+[
+6,
+6
+]
+]
 },
 {
 "id": "ge16",
@@ -840,7 +1834,21 @@ window.DUAS = {
 "quelle": "Sunan Abū Dāwūd, Nr. 850; at-Tirmidhī, Nr. 284; Ibn Mādscha, Nr. 898 (die Wortlaute variieren leicht)",
 "nutzen": "Sieben Bitten in einem Atemzug. Hanafitisch vor allem im freiwilligen Gebet empfohlen; im Pflichtgebet zulässig, solange die Ruhe (ṭumaʾnīna) gewahrt bleibt.",
 "arab": "اللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَاهْدِنِي، وَاجْبُرْنِي، وَعَافِنِي، وَارْزُقْنِي، وَارْفَعْنِي",
-"hisn": 49
+"hisn": 49,
+"teile": [
+[
+3,
+3
+],
+[
+6,
+6
+],
+[
+9,
+10
+]
+]
 },
 {
 "id": "ge17",
@@ -850,7 +1858,21 @@ window.DUAS = {
 "quelle": "Sunan Abū Dāwūd, Nr. 1414; at-Tirmidhī, Nr. 580 (hasan sahih); der Schluss „fa-tabaraka llahu …“: al-Ḥākim",
 "nutzen": "Hanafitisch ist die Tilāwa-Sadschda bei den 14 Sadschda-Versen wādschib für den, der rezitiert oder zuhört: Takbīr, eine Niederwerfung, Takbīr – ohne Taschahhud und Salām. Darin sprichst du „Subhana rabbija l-a‘la“ oder diese Duʿā.",
 "arab": "سَجَدَ وَجْهِيَ لِلَّذِي خَلَقَهُ، وَشَقَّ سَمْعَهُ وَبَصَرَهُ بِحَوْلِهِ وَقُوَّتِهِ، فَتَبارَكَ اللَّهُ أَحْسَنُ الْخَالِقِينَ",
-"hisn": 50
+"hisn": 50,
+"teile": [
+[
+4,
+4
+],
+[
+9,
+12
+],
+[
+13,
+16
+]
+]
 },
 {
 "id": "ge18",
@@ -860,7 +1882,29 @@ window.DUAS = {
 "quelle": "Sahih al-Buchari, Nr. 831; Sahih Muslim, Nr. 402",
 "nutzen": "Das ist die hanafitische Fassung; der Taschahhud ist nach der Schule wādschib. Im ersten Sitzen nur bis „‘abduhu wa rasuluh“, dann zügig aufstehen; im letzten Sitzen folgen Ṣalawāt und Duʿā. Den Zeigefinger hebt man nach hanafitischer Lehre bei „la ilaha“ und senkt ihn bei „illallah“.",
 "arab": "التَّحِيَّاتُ لِلَّهِ، وَالصَّلَواتُ، وَالطَّيِّباتُ، السَّلاَمُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلاَمُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ. أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّداً عَبْدُهُ وَرَسولُهُ",
-"hisn": 52
+"hisn": 52,
+"teile": [
+[
+4,
+4
+],
+[
+11,
+13
+],
+[
+17,
+20
+],
+[
+23,
+25
+],
+[
+28,
+32
+]
+]
 },
 {
 "id": "ge19",
@@ -870,7 +1914,33 @@ window.DUAS = {
 "quelle": "Sahih al-Buchari, Nr. 3370; Sahih Muslim, Nr. 406",
 "nutzen": "Hanafitisch im letzten Sitzen nach dem Taschahhud Sunna. „Wer mich einmal segnet, den segnet Allah zehnmal“ (Sahih Muslim, Nr. 408).",
 "arab": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيتَ عَلَى إِبْرَاهِيمَ، وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
-"hisn": 53
+"hisn": 53,
+"teile": [
+[
+7,
+8
+],
+[
+14,
+16
+],
+[
+17,
+19
+],
+[
+24,
+27
+],
+[
+31,
+35
+],
+[
+34,
+38
+]
+]
 },
 {
 "id": "ge20",
@@ -880,7 +1950,25 @@ window.DUAS = {
 "quelle": "Sahih Muslim, Nr. 588; Sahih al-Buchari, Nr. 1377",
 "nutzen": "Der Prophet ﷺ befahl, nach dem letzten Taschahhud vor diesen vier Dingen Zuflucht zu suchen.",
 "arab": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، وَمِنْ عَذَابِ جَهَنَّمَ، وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ، وَمِنْ شَرِّ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ",
-"hisn": 55
+"hisn": 55,
+"teile": [
+[
+7,
+7
+],
+[
+10,
+11
+],
+[
+14,
+16
+],
+[
+19,
+22
+]
+]
 },
 {
 "id": "ge21",
@@ -890,7 +1978,25 @@ window.DUAS = {
 "quelle": "Sahih al-Buchari, Nr. 834; Sahih Muslim, Nr. 2705",
 "nutzen": "Abū Bakr bat um eine Duʿā für sein Gebet, und das war die Antwort. Hanafitisch soll die Duʿā im Gebet dem Wortlaut von Koran und Sunna ähneln – diese ist ideal vor dem Salām.",
 "arab": "اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْماً كَثِيراً، وَلاَ يَغْفِرُ الذُّنوبَ إِلاَّ أَنْتَ، فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ وَارْحَمْنِي، إِنَّكَ أَنْتَ الغَفورُ الرَّحيمُ",
-"hisn": 57
+"hisn": 57,
+"teile": [
+[
+6,
+6
+],
+[
+11,
+12
+],
+[
+16,
+17
+],
+[
+21,
+22
+]
+]
 },
 {
 "id": "ge22",
@@ -900,7 +2006,13 @@ window.DUAS = {
 "quelle": "Sunan Abū Dāwūd, Nr. 1522; an-Nasāʾī, Nr. 1303 (sahih)",
 "nutzen": "Der Prophet ﷺ sagte zu Muʿādh: „Bei Allah, ich liebe dich – lass es nach keinem Gebet, dies zu sagen.“",
 "arab": "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ، وَشُكْرِكَ، وَحُسْنِ عِبادَتِكَ",
-"hisn": 59
+"hisn": 59,
+"teile": [
+[
+7,
+9
+]
+]
 },
 {
 "id": "ge23",
@@ -912,7 +2024,13 @@ window.DUAS = {
 "wdh": "3×",
 "arab": "أَسْتَغْفِرُ اللَّهَ",
 "audio_voll": true,
-"hisn": 66
+"hisn": 66,
+"teile": [
+[
+2,
+1
+]
+]
 },
 {
 "id": "ge24",
@@ -923,7 +2041,17 @@ window.DUAS = {
 "nutzen": "Hanafitisch: Nach Pflichtgebeten, denen ein Sunna-Gebet folgt (Ẓuhr, Maghrib, ʿIschāʾ), spricht man kurz diese Worte und steht dann zur Sunna auf – ʿĀʾischa: Er blieb nur so lange sitzen. Die längeren Adhkār folgen danach.",
 "arab": "اللَّهُمَّ أَنْتَ السَّلاَمُ، وَمِنْكَ السَّلاَمُ، تَبَارَكْتَ يَا ذَا الْجَلاَلِ وَالْإِكْرَامِ",
 "audio_voll": true,
-"hisn": 66
+"hisn": 66,
+"teile": [
+[
+3,
+3
+],
+[
+10,
+10
+]
+]
 },
 {
 "id": "ge25",
@@ -932,7 +2060,33 @@ window.DUAS = {
 "de": "Es gibt keinen Gott außer Allah, allein, ohne Partner; Ihm gehört die Herrschaft und Ihm gebührt das Lob, und Er hat Macht über alle Dinge. O Allah, niemand hält zurück, was Du gibst, niemand gibt, was Du zurückhältst, und dem Mächtigen nützt seine Macht nichts gegen Dich.",
 "quelle": "Sahih al-Buchari, Nr. 844; Sahih Muslim, Nr. 593 (die Dreizahl in eckigen Klammern nach dem Ḥiṣn al-Muslim)",
 "arab": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ [ثلاثاً]، اللَّهُمَّ لاَ مَانِعَ لِمَا أَعْطَيْتَ، وَلاَ مُعْطِيَ لِمَا مَنَعْتَ، وَلاَ يَنْفَعُ ذَا الْجَدِّ مِنْكَ الجَدُّ",
-"hisn": 67
+"hisn": 67,
+"teile": [
+[
+8,
+7
+],
+[
+12,
+12
+],
+[
+17,
+19
+],
+[
+23,
+24
+],
+[
+27,
+29
+],
+[
+33,
+35
+]
+]
 },
 {
 "id": "ge26",
@@ -942,7 +2096,41 @@ window.DUAS = {
 "quelle": "Sahih Muslim, Nr. 594",
 "nutzen": "ʿAbdullāh ibn az-Zubair sprach es nach jedem Gebet und sagte: So pflegte der Gesandte Allahs ﷺ es nach jedem Gebet zu sprechen.",
 "arab": "لَا إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ، وَلاَ نَعْبُدُ إِلاَّ إِيَّاهُ, لَهُ النِّعْمَةُ وَلَهُ الْفَضْلُ وَلَهُ الثَّنَاءُ الْحَسَنُ، لَا إِلَهَ إِلاَّ اللَّهُ مُخْلِصِينَ لَهُ الدِّينَ وَلَوْ كَرِهَ الكَافِرُونَ",
-"hisn": 68
+"hisn": 68,
+"teile": [
+[
+8,
+7
+],
+[
+12,
+12
+],
+[
+17,
+18
+],
+[
+23,
+25
+],
+[
+27,
+28
+],
+[
+31,
+33
+],
+[
+38,
+42
+],
+[
+48,
+52
+]
+]
 },
 {
 "id": "ge27",
@@ -953,7 +2141,29 @@ window.DUAS = {
 "nutzen": "Wer das nach jedem Gebet spricht, dem werden seine Sünden vergeben, selbst wenn sie so viel wären wie der Schaum des Meeres.",
 "wdh": "33 + 33 + 33 + 1",
 "arab": "سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَاللَّهُ أَكْبَرُ ثلاثاً وثلاثين لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
-"hisn": 69
+"hisn": 69,
+"teile": [
+[
+4,
+3
+],
+[
+8,
+7
+],
+[
+16,
+14
+],
+[
+20,
+19
+],
+[
+25,
+25
+]
+]
 },
 {
 "id": "ge28",
@@ -965,7 +2175,41 @@ window.DUAS = {
 "arab": "اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ",
 "audio_voll": true,
 "hisn": 71,
-"ref": "2:255"
+"ref": "2:255",
+"teile": [
+[
+7,
+7
+],
+[
+12,
+13
+],
+[
+19,
+20
+],
+[
+26,
+27
+],
+[
+32,
+34
+],
+[
+40,
+43
+],
+[
+44,
+47
+],
+[
+50,
+55
+]
+]
 },
 {
 "id": "ge29",
@@ -974,9 +2218,43 @@ window.DUAS = {
 "de": "Sag: Er ist Allah, ein Einziger, Allah, der Absolute. Er hat nicht gezeugt und ist nicht gezeugt worden, und niemand ist Ihm ebenbürtig. – Sag: Ich nehme Zuflucht beim Herrn des Frühlichts vor dem Übel dessen, was Er erschaffen hat, vor dem Übel der Finsternis, wenn sie hereinbricht, vor dem Übel derer, die auf die Knoten blasen, und vor dem Übel eines Neiders, wenn er neidet. – Sag: Ich nehme Zuflucht beim Herrn der Menschen, dem König der Menschen, dem Gott der Menschen, vor dem Übel des Einflüsterers, des Davonschleichenden, der in die Brüste der Menschen einflüstert, von den Dschinn und den Menschen.",
 "quelle": "Sunan Abū Dāwūd, Nr. 1523; at-Tirmidhī, Nr. 2903",
 "nutzen": "Nach jedem Gebet einmal; morgens und abends je dreimal (siehe Morgen & Abend). Vgl. Lektionen 20–22.",
-"arab": "بسم الله الرحمن الرحيم قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُواً أَحَدٌ، بسم الله الرحمن الرحيم قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ،بسم الله الرحمن الرحيم قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَ النَّاسِ",
+"arab": "بسم الله الرحمن الرحيم قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُواً أَحَدٌ، بسم الله الرحمن الرحيم قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ، بسم الله الرحمن الرحيم قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَ النَّاسِ",
 "audio_voll": true,
-"hisn": 70
+"hisn": 70,
+"teile": [
+[
+9,
+7
+],
+[
+22,
+20
+],
+[
+31,
+27
+],
+[
+42,
+37
+],
+[
+53,
+48
+],
+[
+62,
+55
+],
+[
+73,
+63
+],
+[
+83,
+71
+]
+]
 },
 {
 "id": "ge30",
@@ -988,7 +2266,21 @@ window.DUAS = {
 "wdh": "10× nach Fadschr und Maghrib",
 "arab": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
 "audio_voll": true,
-"hisn": 72
+"hisn": 72,
+"teile": [
+[
+8,
+7
+],
+[
+12,
+12
+],
+[
+19,
+21
+]
+]
 },
 {
 "id": "ge31",
@@ -998,7 +2290,17 @@ window.DUAS = {
 "quelle": "Ibn Mādscha, Nr. 925 (sahih)",
 "arab": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نافِعاً، وَرِزْقاً طَيِّباً، وَعَمَلاً مُتَقَبَّلاً",
 "audio_voll": true,
-"hisn": 73
+"hisn": 73,
+"teile": [
+[
+5,
+5
+],
+[
+9,
+11
+]
+]
 },
 {
 "id": "ge32",
@@ -1008,7 +2310,41 @@ window.DUAS = {
 "quelle": "Sunan Abū Dāwūd, Nr. 1425; at-Tirmidhī, Nr. 464; an-Nasāʾī, Nr. 1745",
 "nutzen": "Hanafitisch ist das Qunūt im Witr wādschib: in der dritten Rakʿa nach der Rezitation, vor dem Rukūʿ – Takbīr mit erhobenen Händen, dann das Qunūt. Diese Fassung ist zulässig; die Schule bevorzugt „Allahumma inna nasta‘inuka …“ (nächster Eintrag). Wer noch keins kann, sagt z. B. dreimal „Allahumma ghfir li“.",
 "arab": "اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ؛ فَإِنَّكَ تَقْضِي وَلاَ يُقْضَى عَلَيْكَ، إِنَّهُ لاَ يَذِلُّ مَنْ وَالَيْتَ، [وَلاَ يَعِزُّ مَنْ عَادَيْتَ]، تَبارَكْتَ رَبَّنا وَتَعَالَيْتَ",
-"hisn": 116
+"hisn": 116,
+"teile": [
+[
+4,
+4
+],
+[
+10,
+12
+],
+[
+14,
+17
+],
+[
+18,
+22
+],
+[
+23,
+28
+],
+[
+28,
+33
+],
+[
+32,
+38
+],
+[
+35,
+42
+]
+]
 },
 {
 "id": "ge33",
@@ -1017,7 +2353,41 @@ window.DUAS = {
 "de": "O Allah, wir bitten Dich um Hilfe, um Rechtleitung und um Vergebung und kehren reuig zu Dir zurück. Wir glauben an Dich, vertrauen auf Dich und preisen Dich mit allem Guten. Wir danken Dir und sind nicht undankbar gegen Dich, und wir sagen uns los von dem, der sich gegen Dich vergeht, und lassen ihn. O Allah, Dir allein dienen wir, zu Dir beten wir und vor Dir werfen wir uns nieder; zu Dir eilen wir und Dir dienen wir eifrig. Wir hoffen auf Deine Barmherzigkeit und fürchten Deine Strafe – wahrlich, Deine Strafe trifft die Ungläubigen.",
 "quelle": "Āthār der Gefährten (u. a. ʿUmar): Muṣannaf Ibn Abī Schaiba; al-Baihaqī, as-Sunan al-kubrā; Wortlaut nach den hanafitischen Fiqh-Werken (z. B. Nūr al-Īḍāḥ) – kein Hadith vom Propheten ﷺ selbst",
 "nutzen": "Die in der hanafitischen Schule bevorzugte Qunūt-Duʿā: in der dritten Rakʿa des Witr vor dem Rukūʿ, nach dem Takbīr mit erhobenen Händen; danach Ṣalawāt auf den Propheten ﷺ. Das Qunūt des Ḥasan (vorheriger Eintrag) ist ebenfalls zulässig; ein ähnlicher Wortlaut wie dieser steht auch im Ḥiṣn al-Muslim.",
-"arab": "اللَّهُمَّ إِنَّا نَسْتَعِينُكَ وَنَسْتَهْدِيكَ وَنَسْتَغْفِرُكَ وَنَتُوبُ إِلَيْكَ، وَنُؤْمِنُ بِكَ وَنَتَوَكَّلُ عَلَيْكَ، وَنُثْنِي عَلَيْكَ الْخَيْرَ كُلَّهُ، نَشْكُرُكَ وَلَا نَكْفُرُكَ، وَنَخْلَعُ وَنَتْرُكُ مَنْ يَفْجُرُكَ. اللَّهُمَّ إِيَّاكَ نَعْبُدُ، وَلَكَ نُصَلِّي وَنَسْجُدُ، وَإِلَيْكَ نَسْعَى وَنَحْفِدُ، نَرْجُو رَحْمَتَكَ وَنَخْشَى عَذَابَكَ، إِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ"
+"arab": "اللَّهُمَّ إِنَّا نَسْتَعِينُكَ وَنَسْتَهْدِيكَ وَنَسْتَغْفِرُكَ وَنَتُوبُ إِلَيْكَ، وَنُؤْمِنُ بِكَ وَنَتَوَكَّلُ عَلَيْكَ، وَنُثْنِي عَلَيْكَ الْخَيْرَ كُلَّهُ، نَشْكُرُكَ وَلَا نَكْفُرُكَ، وَنَخْلَعُ وَنَتْرُكُ مَنْ يَفْجُرُكَ. اللَّهُمَّ إِيَّاكَ نَعْبُدُ، وَلَكَ نُصَلِّي وَنَسْجُدُ، وَإِلَيْكَ نَسْعَى وَنَحْفِدُ، نَرْجُو رَحْمَتَكَ وَنَخْشَى عَذَابَكَ، إِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ",
+"teile": [
+[
+7,
+10
+],
+[
+11,
+16
+],
+[
+18,
+25
+],
+[
+22,
+31
+],
+[
+28,
+39
+],
+[
+31,
+44
+],
+[
+35,
+49
+],
+[
+39,
+53
+]
+]
 },
 {
 "id": "ge34",
@@ -1029,7 +2399,13 @@ window.DUAS = {
 "wdh": "3×, beim dritten Mal laut und gedehnt",
 "arab": "سُبْحَانَ المَلِكِ القُدُّوسِ",
 "audio_voll": true,
-"hisn": 119
+"hisn": 119,
+"teile": [
+[
+3,
+3
+]
+]
 },
 {
 "id": "ge35",
@@ -1040,7 +2416,41 @@ window.DUAS = {
 "nutzen": "Zwei freiwillige Rakʿa (nicht in den verbotenen Zeiten), danach diese Duʿā. Hanafitische Werke (Ibn ʿĀbidīn) empfehlen, sie bei Bedarf bis zu siebenmal zu wiederholen – gestützt auf eine schwache Überlieferung; danach handelt man nach dem, wozu das Herz sich öffnet. Ein Traum ist nicht nötig, und auch kundige Menschen um Rat zu fragen gehört dazu (3:159).",
 "arab": "اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ العَظِيمِ؛ فَإِنَّكَ تَقْدِرُ وَلاَ أَقْدِرُ، وَتَعْلَمُ وَلاَ أَعْلَمُ، وَأَنْتَ عَلاَّمُ الغُيُوبِ، اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الأمْرَ - وَيُسَمِّي حَاجَتَهُ - خَيْرٌ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي – أَوْ قَالَ: عَاجِلِهِ وَآجِلِهِ - فَاقْدُرْهُ لِي وَيَسِّرْهُ لِي ثمَّ بَارِكْ لِي فِيهِ، وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ شَرٌّ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي – أَوْ قَالَ: عَاجِلِهِ وَآجِلِهِ – فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ وَاقْدُرْ لِيَ الْخَيْرَ حَيْثُ كَانَ، ثُمَّ أَرْضِنِي بِهِ",
 "audio_voll": true,
-"hisn": 74
+"hisn": 74,
+"teile": [
+[
+10,
+12
+],
+[
+14,
+17
+],
+[
+20,
+26
+],
+[
+41,
+47
+],
+[
+52,
+59
+],
+[
+68,
+76
+],
+[
+75,
+83
+],
+[
+83,
+91
+]
+]
 }
 ]
 },
@@ -1059,7 +2469,41 @@ window.DUAS = {
 "wdh": "3× vor dem Schlafen",
 "arab": "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُواً أَحَدٌ. بسم الله الرحمن الرحيم قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ. بسم الله الرحمن الرحيم قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَ النَّاسِ",
 "audio_voll": true,
-"hisn": 99
+"hisn": 99,
+"teile": [
+[
+13,
+11
+],
+[
+18,
+17
+],
+[
+27,
+24
+],
+[
+38,
+34
+],
+[
+49,
+46
+],
+[
+58,
+53
+],
+[
+69,
+61
+],
+[
+79,
+70
+]
+]
 },
 {
 "id": "sc02",
@@ -1070,7 +2514,41 @@ window.DUAS = {
 "nutzen": "Wer ihn vor dem Schlafen liest, über dem bleibt die ganze Nacht ein Wächter von Allah, und kein Satan nähert sich ihm bis zum Morgen.",
 "wdh": "1× vor dem Schlafen",
 "arab": "اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ",
-"hisn": 100
+"hisn": 100,
+"teile": [
+[
+7,
+7
+],
+[
+12,
+13
+],
+[
+19,
+21
+],
+[
+26,
+28
+],
+[
+32,
+35
+],
+[
+40,
+44
+],
+[
+44,
+49
+],
+[
+50,
+57
+]
+]
 },
 {
 "id": "sc03",
@@ -1081,7 +2559,41 @@ window.DUAS = {
 "nutzen": "Wer die beiden letzten Verse der Sure al-Baqara in der Nacht liest, dem genügen sie.",
 "wdh": "1× in der Nacht",
 "arab": "آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ كُلٌّ آمَنَ بِاللَّهِ وَمَلآئِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لاَ نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ وَقَالُواْ سَمِعْنَا وَأَطَعْنَا غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ ۝ لاَ يُكَلِّفُ اللَّهُ نَفْساً إِلاَّ وُسْعَهَا لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ رَبَّنَا لاَ تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا رَبَّنَا وَلاَ تَحْمِلْ عَلَيْنَا إِصْراً كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا رَبَّنَا وَلاَ تُحَمِّلْنَا مَا لاَ طَاقَةَ لَنَا بِهِ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَآ أَنتَ مَوْلاَنَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ",
-"hisn": 101
+"hisn": 101,
+"teile": [
+[
+14,
+18
+],
+[
+20,
+24
+],
+[
+28,
+34
+],
+[
+40,
+47
+],
+[
+47,
+54
+],
+[
+58,
+66
+],
+[
+66,
+75
+],
+[
+77,
+88
+]
+]
 },
 {
 "id": "sc04",
@@ -1091,7 +2603,21 @@ window.DUAS = {
 "quelle": "Sahih al-Buchari, Nr. 6320; Sahih Muslim, Nr. 2714",
 "nutzen": "Vorher das Bett mit dem Ende des Gewandes dreimal abstauben – so im Hadith.",
 "arab": "بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِن أَمْسَكْتَ نَفْسِي فارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا، بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ",
-"hisn": 102
+"hisn": 102,
+"teile": [
+[
+4,
+4
+],
+[
+10,
+11
+],
+[
+18,
+20
+]
+]
 },
 {
 "id": "sc05",
@@ -1100,7 +2626,29 @@ window.DUAS = {
 "de": "O Allah, Du hast meine Seele erschaffen, und Du nimmst sie zu Dir. Dir gehört ihr Sterben und ihr Leben. Wenn Du sie am Leben lässt, so behüte sie, und wenn Du sie sterben lässt, so vergib ihr. O Allah, ich bitte Dich um Wohlergehen.",
 "quelle": "Sahih Muslim, Nr. 2712",
 "arab": "اللَّهُمَّ إِنَّكَ خَلَقْتَ نَفْسِي وَأَنْتَ تَوَفَّاهَا، لَكَ مَمَاتُهَا وَمَحْياهَا، إِنْ أَحْيَيْتَهَا فَاحْفَظْهَا، وَإِنْ أَمَتَّهَا فَاغْفِرْ لَهَا. اللَّهُمَّ إِنِّي أَسْأَلُكَ العَافِيَةَ",
-"hisn": 103
+"hisn": 103,
+"teile": [
+[
+6,
+7
+],
+[
+9,
+11
+],
+[
+12,
+14
+],
+[
+16,
+19
+],
+[
+20,
+23
+]
+]
 },
 {
 "id": "sc06",
@@ -1111,7 +2659,13 @@ window.DUAS = {
 "nutzen": "Der Prophet ﷺ legte dabei seine rechte Hand unter die Wange.",
 "wdh": "3× vor dem Schlafen",
 "arab": "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",
-"hisn": 104
+"hisn": 104,
+"teile": [
+[
+6,
+6
+]
+]
 },
 {
 "id": "sc07",
@@ -1121,7 +2675,13 @@ window.DUAS = {
 "quelle": "Sahih al-Buchari, Nr. 6312 und 6324",
 "nutzen": "Die kürzeste Schlaf-Duʿā. Beim Aufwachen folgt „Al-hamdu lillahi lladhi ahjana …“ (nächster Abschnitt).",
 "arab": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
-"hisn": 105
+"hisn": 105,
+"teile": [
+[
+4,
+5
+]
+]
 },
 {
 "id": "sc08",
@@ -1132,7 +2692,13 @@ window.DUAS = {
 "nutzen": "Der Prophet ﷺ lehrte es Fāṭima und ʿAlī, als sie um eine Dienerin baten: „Das ist besser für euch als ein Diener.“",
 "wdh": "33 / 33 / 34 vor dem Schlafen",
 "arab": "سُبْحَانَ اللَّهِ ثلاثاً وثلاثين وَالْحَمْدُ لِلَّهِ ثلاثاً وثلاثين وَاللَّهُ أَكْبَرُ أربعاً وثلاثينَ",
-"hisn": 106
+"hisn": 106,
+"teile": [
+[
+12,
+11
+]
+]
 },
 {
 "id": "sc09",
@@ -1142,7 +2708,41 @@ window.DUAS = {
 "quelle": "Sahih Muslim, Nr. 2713",
 "nutzen": "Auf der rechten Seite liegend zu sprechen. Eine Duʿā für alle, die Schulden drücken.",
 "arab": "اللَّهُمَّ رَبَّ السَّمَوَاتِ السَّبْعِ وَرَبَّ الأَرْضِ، وَرَبَّ الْعَرْشِ الْعَظِيمِ، رَبَّنَا وَرَبَّ كُلِّ شَيْءٍ، فَالِقَ الْحَبِّ وَالنَّوَى، وَمُنْزِلَ التَّوْرَاةِ وَالْإِنْجِيلِ، وَالْفُرْقَانِ، أَعُوذُ بِكَ مِنْ شَرِّ كُلِّ شَيْءٍ أَنْتَ آخِذٌ بِنَاصِيَتِهِ. اللَّهُمَّ أَنْتَ الأَوَّلُ فَلَيْسَ قَبْلَكَ شَيْءٌ، وَأَنْتَ الآخِرُ فَلَيسَ بَعْدَكَ شَيْءٌ، وَأَنْتَ الظَّاهِرُ فَلَيْسَ فَوْقَكَ شَيْءٌ، وَأَنْتَ الْبَاطِنُ فَلَيْسَ دُونَكَ شَيْءٌ، اقْضِ عَنَّا الدَّيْنَ وَأَغْنِنَا مِنَ الْفَقْرِ",
-"hisn": 107
+"hisn": 107,
+"teile": [
+[
+6,
+7
+],
+[
+13,
+16
+],
+[
+20,
+27
+],
+[
+29,
+36
+],
+[
+35,
+42
+],
+[
+45,
+54
+],
+[
+50,
+60
+],
+[
+56,
+67
+]
+]
 },
 {
 "id": "sc10",
@@ -1152,7 +2752,17 @@ window.DUAS = {
 "quelle": "Sahih Muslim, Nr. 2715",
 "nutzen": "Dank für die Selbstverständlichkeiten – passt zu Lektion 29 (Quraisch: Versorgung und Sicherheit).",
 "arab": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا، وَكَفَانَا، وَآوَانَا، فَكَمْ مِمَّنْ لاَ كَافِيَ لَهُ وَلاَ مُؤْوِيَ",
-"hisn": 108
+"hisn": 108,
+"teile": [
+[
+5,
+6
+],
+[
+14,
+18
+]
+]
 },
 {
 "id": "sc11",
@@ -1162,7 +2772,41 @@ window.DUAS = {
 "quelle": "Sahih al-Buchari, Nr. 247; Sahih Muslim, Nr. 2710",
 "nutzen": "Vorher Wuḍūʾ machen, sich auf die rechte Seite legen und dies als letzte Worte sprechen: Wer in dieser Nacht stirbt, stirbt auf der Fiṭra.",
 "arab": "اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لاَ مَلْجَأَ وَلاَ مَنْجَا مِنْكَ إِلاَّ إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ",
-"hisn": 111
+"hisn": 111,
+"teile": [
+[
+4,
+4
+],
+[
+7,
+8
+],
+[
+10,
+12
+],
+[
+13,
+16
+],
+[
+16,
+20
+],
+[
+23,
+28
+],
+[
+27,
+32
+],
+[
+30,
+36
+]
+]
 },
 {
 "id": "sc12",
@@ -1173,7 +2817,13 @@ window.DUAS = {
 "nutzen": "Der Schlaf ist der „kleine Tod“, jeder Morgen eine kleine Auferstehung (vgl. Lektion 42, 25:47). Wer nachts aufsteht, kann wie der Prophet ﷺ die Verse 3:190–200 rezitieren (Sahih al-Buchari, Nr. 4569).",
 "wdh": "beim Aufwachen",
 "arab": "الْحَمْدُ للَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا، وَإِلَيْهِ النُّشُورُ",
-"hisn": 1
+"hisn": 1,
+"teile": [
+[
+9,
+10
+]
+]
 },
 {
 "id": "sc13",
@@ -1184,7 +2834,37 @@ window.DUAS = {
 "nutzen": "Wer nachts aufwacht, dies spricht und dann um Vergebung bittet oder eine Duʿā macht, wird erhört; macht er Wuḍūʾ und betet, wird sein Gebet angenommen.",
 "wdh": "beim Aufwachen in der Nacht",
 "arab": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَريكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، سُبْحَانَ اللَّهِ، وَالْحَمْدُ للَّهِ، وَلاَ إِلَهَ إِلاَّ اللَّهُ، وَاللَّهُ أَكبَرُ، وَلاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ الْعَلِيِّ الْعَظِيمِ، رَبِّ اغْفرْ لِي",
-"hisn": 2
+"hisn": 2,
+"teile": [
+[
+8,
+8
+],
+[
+12,
+13
+],
+[
+17,
+19
+],
+[
+21,
+24
+],
+[
+25,
+29
+],
+[
+35,
+42
+],
+[
+38,
+45
+]
+]
 },
 {
 "id": "sc14",
@@ -1194,7 +2874,21 @@ window.DUAS = {
 "quelle": "at-Tirmidhī, Nr. 3401 (ḥasan)",
 "wdh": "beim Aufwachen",
 "arab": "الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي فِي جَسَدِي، وَرَدَّ عَلَيَّ رُوحِي، وَأَذِنَ لي بِذِكْرِهِ",
-"hisn": 3
+"hisn": 3,
+"teile": [
+[
+6,
+6
+],
+[
+9,
+10
+],
+[
+12,
+14
+]
+]
 },
 {
 "id": "sc15",
@@ -1204,7 +2898,17 @@ window.DUAS = {
 "quelle": "al-Ḥākim; an-Nasāʾī (ʿAmal al-yaum wa-l-laila); von al-Ḥākim als sahih eingestuft",
 "wdh": "beim Umdrehen in der Nacht",
 "arab": "لاَ إِلَهَ إِلاَّ اللَّهُ الْوَاحِدُ الْقَهّارُ، رَبُّ السَّمَوَاتِ وَالْأَرْضِ وَمَا بَيْنَهُمَا الْعَزيزُ الْغَفَّارُ",
-"hisn": 112
+"hisn": 112,
+"teile": [
+[
+6,
+6
+],
+[
+13,
+15
+]
+]
 },
 {
 "id": "sc16",
@@ -1214,7 +2918,17 @@ window.DUAS = {
 "quelle": "Abū Dāwūd, Nr. 3893; at-Tirmidhī, Nr. 3528 (ḥasan nach at-Tirmidhī; von manchen als schwach eingestuft)",
 "nutzen": "ʿAbdullāh ibn ʿAmr brachte diese Worte des Propheten ﷺ seinen Kindern bei – gut auch für Kinder, die nachts Angst haben.",
 "arab": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ غَضَبِهِ وَعِقَابِهِ، وَشَرِّ عِبَادِهِ، وَمِنْ هَمَزَاتِ الشَّياطِينِ وَأَنْ يَحْضُرُونِ",
-"hisn": 113
+"hisn": 113,
+"teile": [
+[
+7,
+8
+],
+[
+14,
+18
+]
+]
 },
 {
 "id": "sc17",
@@ -1224,7 +2938,13 @@ window.DUAS = {
 "quelle": "Anweisungen nach Sahih Muslim, Nr. 2261, 2262 und 2263 (Wortlaut hier in die Ich-Form gebracht, wie im Ḥiṣn al-Muslim beschrieben)",
 "nutzen": "Bei einem schlechten Traum: dreimal (trocken) nach links spucken, dreimal Zuflucht bei Allah nehmen, niemandem davon erzählen, sich auf die andere Seite drehen – und wer will, steht auf und betet. Ein schöner Traum ist dagegen von Allah: dafür danken und ihn nur Menschen erzählen, die man liebt.",
 "wdh": "3×",
-"arab": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ وَمِنْ شَرِّ مَا رَأَيْتُ"
+"arab": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ وَمِنْ شَرِّ مَا رَأَيْتُ",
+"teile": [
+[
+8,
+9
+]
+]
 }
 ]
 },
@@ -1242,7 +2962,13 @@ window.DUAS = {
 "nutzen": "Vor dem Betreten sprechen und mit dem linken Fuß hineingehen. Hanafitisch spricht man im WC selbst keinen Dhikr – darum vorher.",
 "arab": "[بِسْمِ اللَّهِ] اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبْثِ وَالْخَبائِث",
 "audio_voll": true,
-"hisn": 10
+"hisn": 10,
+"teile": [
+[
+9,
+9
+]
+]
 },
 {
 "id": "ha02",
@@ -1253,7 +2979,13 @@ window.DUAS = {
 "nutzen": "Mit dem rechten Fuß heraustreten.",
 "arab": "غُفْرَانَكَ",
 "audio_voll": true,
-"hisn": 11
+"hisn": 11,
+"teile": [
+[
+1,
+1
+]
+]
 },
 {
 "id": "ha03",
@@ -1264,7 +2996,13 @@ window.DUAS = {
 "nutzen": "Hanafitisch ist das Bismillah vor dem Wudu Sunna, keine Pflicht – wer es vergisst, dessen Wudu ist trotzdem gültig.",
 "arab": "بِسْمِ اللَّهِ",
 "audio_voll": true,
-"hisn": 12
+"hisn": 12,
+"teile": [
+[
+2,
+1
+]
+]
 },
 {
 "id": "ha04",
@@ -1275,7 +3013,17 @@ window.DUAS = {
 "nutzen": "Wer nach vollständigem Wudu so spricht, dem werden die acht Tore des Paradieses geöffnet – er tritt ein, durch welches er will.",
 "arab": "أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّداً عَبْدُهُ وَرَسُولُهُ",
 "audio_voll": true,
-"hisn": 13
+"hisn": 13,
+"teile": [
+[
+10,
+10
+],
+[
+15,
+17
+]
+]
 },
 {
 "id": "ha05",
@@ -1285,7 +3033,13 @@ window.DUAS = {
 "quelle": "Sunan at-Tirmidhi, Nr. 55",
 "nutzen": "Wird an das Bekenntnis nach dem Wudu angefügt.",
 "arab": "اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ",
-"hisn": 14
+"hisn": 14,
+"teile": [
+[
+7,
+8
+]
+]
 },
 {
 "id": "ha06",
@@ -1296,7 +3050,21 @@ window.DUAS = {
 "nutzen": "Nach dem Wudu gesprochen, wird sie nach der Überlieferung versiegelt und bis zum Tag der Auferstehung bewahrt.",
 "arab": "سُبْحانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ، أَسْتَغْفِرُكَ وَأَتوبُ إِلَيْكَ",
 "audio_voll": true,
-"hisn": 15
+"hisn": 15,
+"teile": [
+[
+3,
+4
+],
+[
+9,
+10
+],
+[
+12,
+14
+]
+]
 },
 {
 "id": "ha07",
@@ -1307,7 +3075,17 @@ window.DUAS = {
 "nutzen": "Wer das spricht, dem wird gesagt: Du bist rechtgeleitet, dir ist genügt, und du bist beschützt – und der Satan weicht von ihm.",
 "arab": "بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَاَ حَوْلَ وَلَا قُوَّةَ إِلاَّ بِاللَّهِ",
 "audio_voll": true,
-"hisn": 16
+"hisn": 16,
+"teile": [
+[
+5,
+4
+],
+[
+11,
+12
+]
+]
 },
 {
 "id": "ha08",
@@ -1318,7 +3096,25 @@ window.DUAS = {
 "nutzen": "Umm Salama berichtet: Der Prophet ﷺ verließ ihr Haus nie, ohne den Blick zum Himmel zu heben und dies zu sprechen.",
 "arab": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أَضِلَّ، أَوْ أُضَلَّ، أَوْ أَزِلَّ، أَوْ أُزَلَّ، أَوْ أَظْلِمَ، أَوْ أُظْلَمَ، أَوْ أَجْهَلَ، أَوْ يُجْهَلَ عَلَيَّ",
 "audio_voll": true,
-"hisn": 17
+"hisn": 17,
+"teile": [
+[
+8,
+8
+],
+[
+12,
+12
+],
+[
+16,
+16
+],
+[
+21,
+21
+]
+]
 },
 {
 "id": "ha09",
@@ -1329,7 +3125,21 @@ window.DUAS = {
 "nutzen": "Danach die Familie mit Salam grüßen. Wer beim Eintreten und beim Essen Allahs gedenkt, über den sagt der Satan zu seinen Gefährten: Hier gibt es für euch weder Nachtlager noch Abendessen (Muslim 2018).",
 "arab": "بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا",
 "audio_voll": true,
-"hisn": 18
+"hisn": 18,
+"teile": [
+[
+3,
+2
+],
+[
+6,
+5
+],
+[
+10,
+10
+]
+]
 },
 {
 "id": "ha10",
@@ -1340,7 +3150,41 @@ window.DUAS = {
 "nutzen": "Der Prophet ﷺ sprach es auf dem Weg zum Fadschr-Gebet. Hier gekürzt – die lange Fassung bittet zusätzlich um Licht in Nerven, Fleisch, Blut, Haar und Haut.",
 "arab": "اللَّهُمَّ اجْعَلْ فِي قَلْبِي نُوراً، وَفِي لِسَانِي نُوراً، وَفِي سَمْعِي نُوراً، وَفِي بَصَرِي نُوراً، وَمِنْ فَوْقِي نُوراً، وَمِنْ تَحْتِي نُوراً، وَعَنْ يَمِينِي نُوراً، وَعَنْ شِمَالِي نُوراً، وَمِنْ أَمَامِي نُوراً، وَمِنْ خَلْفِي نُوراً، وَاجْعَلْ فِي نَفْسِي نُوراً، وَأَعْظِمْ لِي نُوراً، وَعَظِّم لِي نُوراً، وَاجْعَلْ لِي نُوراً، وَاجْعَلْنِي نُوراً",
 "audio_voll": true,
-"hisn": 19
+"hisn": 19,
+"teile": [
+[
+5,
+5
+],
+[
+11,
+13
+],
+[
+17,
+21
+],
+[
+23,
+29
+],
+[
+29,
+37
+],
+[
+36,
+46
+],
+[
+42,
+54
+],
+[
+47,
+61
+]
+]
 },
 {
 "id": "ha11",
@@ -1351,7 +3195,25 @@ window.DUAS = {
 "nutzen": "Mit dem rechten Fuß eintreten. Über den, der die Zufluchtsformel spricht, sagt der Satan: Er ist den ganzen Tag vor mir geschützt (Abu Dawud 466). Hanafitisch empfohlen: danach zwei Rak‘a Tahijjat al-Masdschid, außer in den verpönten Zeiten.",
 "arab": "أَعُوذُ بِاللَّهِ العَظِيمِ، وَبِوَجْهِهِ الْكَرِيمِ، وَسُلْطَانِهِ الْقَدِيمِ، مِنَ الشَّيْطَانِ الرَّجِيمِ [بِسْمِ اللَّهِ، وَالصَّلَاةُ] [وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ] اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
 "audio_voll": true,
-"hisn": 20
+"hisn": 20,
+"teile": [
+[
+3,
+3
+],
+[
+7,
+9
+],
+[
+10,
+12
+],
+[
+22,
+25
+]
+]
 },
 {
 "id": "ha12",
@@ -1362,7 +3224,21 @@ window.DUAS = {
 "nutzen": "Mit dem linken Fuß hinausgehen. Hinein bittet man um Barmherzigkeit, hinaus um Huld (fadl) – die Versorgung für den Alltag draußen.",
 "arab": "بِسْمِ اللَّهِ وَالصّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِك، اللَّهُمَّ اعْصِمْنِي مِنَ الشَّيْطَانِ الرَّجِيمِ",
 "audio_voll": true,
-"hisn": 21
+"hisn": 21,
+"teile": [
+[
+7,
+8
+],
+[
+12,
+13
+],
+[
+17,
+18
+]
+]
 },
 {
 "id": "ha13",
@@ -1372,7 +3248,21 @@ window.DUAS = {
 "quelle": "Sunan Abu Dawud, Nr. 4020; Sunan at-Tirmidhi, Nr. 1767",
 "arab": "اللَّهُمَّ لَكَ الْحَمْدُ أَنْتَ كَسَوْتَنِيهِ، أَسْأَلُكَ مِنْ خَيْرِهِ وَخَيْرِ مَا صُنِعَ لَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّهِ وَشَرِّ مَا صُنِعَ لَهُ",
 "audio_voll": true,
-"hisn": 6
+"hisn": 6,
+"teile": [
+[
+3,
+3
+],
+[
+12,
+13
+],
+[
+20,
+23
+]
+]
 },
 {
 "id": "ha14",
@@ -1383,7 +3273,13 @@ window.DUAS = {
 "nutzen": "Nach der Überlieferung werden dem, der es spricht, seine vergangenen (kleinen) Sünden vergeben.",
 "arab": "الْحَمْدُ للَّهِ الَّذِي كَسَانِي هَذَا الثَّوْبَ وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلاَ قُوَّة",
 "audio_voll": true,
-"hisn": 5
+"hisn": 5,
+"teile": [
+[
+13,
+15
+]
+]
 }
 ]
 },
@@ -1401,7 +3297,13 @@ window.DUAS = {
 "nutzen": "Der Prophet ﷺ zu einem Jungen: „Sprich Allahs Namen, iss mit der rechten Hand und iss von dem, was vor dir liegt“ (Buchari 5376).",
 "arab": "بِسْمِ اللَّهِ",
 "audio_voll": true,
-"hisn": 178
+"hisn": 178,
+"teile": [
+[
+2,
+1
+]
+]
 },
 {
 "id": "es02",
@@ -1412,7 +3314,13 @@ window.DUAS = {
 "nutzen": "Wer es am Anfang des Essens vergessen hat, sagt es, sobald er sich erinnert.",
 "arab": "بسمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ",
 "audio_voll": true,
-"hisn": 178
+"hisn": 178,
+"teile": [
+[
+5,
+5
+]
+]
 },
 {
 "id": "es03",
@@ -1423,7 +3331,13 @@ window.DUAS = {
 "nutzen": "Bei Milch sagt man stattdessen: Allahumma barik lana fihi wa zidna minh – „und gib uns mehr davon“.",
 "arab": "اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَأَطْعِمْنَا خَيْراً مِنْهُ",
 "audio_voll": true,
-"hisn": 179
+"hisn": 179,
+"teile": [
+[
+7,
+8
+]
+]
 },
 {
 "id": "es04",
@@ -1434,7 +3348,17 @@ window.DUAS = {
 "nutzen": "Nach der Überlieferung werden dem, der es spricht, seine vorangegangenen (kleinen) Sünden vergeben.",
 "arab": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا، وَرَزَقَنِيهِ، مِنْ غَيْرِ حَوْلٍ مِنِّي وَلاَ قُوَّةٍ",
 "audio_voll": true,
-"hisn": 180
+"hisn": 180,
+"teile": [
+[
+5,
+5
+],
+[
+12,
+14
+]
+]
 },
 {
 "id": "es05",
@@ -1445,7 +3369,21 @@ window.DUAS = {
 "nutzen": "Der Prophet ﷺ sprach es, wenn das Essen abgeräumt wurde.",
 "arab": "الْحَمْدُ لِلَّهِ حَمْداً كَثِيراً طَيِّباً مُبَارَكاً فِيهِ، غَيْرَ [مَكْفِيٍّ وَلاَ ] مُوَدَّعٍ، وَلاَ مُسْتَغْنَىً عَنْهُ رَبَّنَا",
 "audio_voll": true,
-"hisn": 181
+"hisn": 181,
+"teile": [
+[
+7,
+7
+],
+[
+12,
+12
+],
+[
+16,
+17
+]
+]
 },
 {
 "id": "es06",
@@ -1455,7 +3393,17 @@ window.DUAS = {
 "quelle": "Sahih Muslim, Nr. 2042",
 "arab": "اللَّهُمَّ بَارِكْ لَهُمْ فِيمَا رَزَقْتَهُم، وَاغْفِرْ لَهُمْ وَارْحَمْهُمْ",
 "audio_voll": true,
-"hisn": 182
+"hisn": 182,
+"teile": [
+[
+5,
+5
+],
+[
+8,
+10
+]
+]
 },
 {
 "id": "es07",
@@ -1465,7 +3413,21 @@ window.DUAS = {
 "quelle": "Sunan Abu Dawud, Nr. 3854; Sunan Ibn Madscha, Nr. 1747",
 "arab": "أَفْطَرَ عِنْدَكُمُ الصَّائِمُونَ، وَأَكَلَ طَعَامَكُمُ الْأَبْرَارُ، وَصَلَّتْ عَلَيْكُمُ الْمَلاَئِكَةُ",
 "audio_voll": true,
-"hisn": 184
+"hisn": 184,
+"teile": [
+[
+3,
+3
+],
+[
+6,
+7
+],
+[
+9,
+11
+]
+]
 },
 {
 "id": "es08",
@@ -1476,7 +3438,17 @@ window.DUAS = {
 "nutzen": "Nach dem ersten Schluck beim Iftar. Das verbreitete „Allahumma laka sumtu …“ ist nur mursal (schwach) überliefert (Abu Dawud 2358) – diese Formel ist die besser belegte.",
 "arab": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ العُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ",
 "audio_voll": true,
-"hisn": 176
+"hisn": 176,
+"teile": [
+[
+4,
+5
+],
+[
+9,
+11
+]
+]
 },
 {
 "id": "es09",
@@ -1487,7 +3459,13 @@ window.DUAS = {
 "nutzen": "Statt zurückzuschimpfen: Das Fasten ist ein Schutzschild – auch für die Zunge.",
 "arab": "إِنِّي صَائِمٌ، إِنِّي صَائِمٌ",
 "audio_voll": true,
-"hisn": 186
+"hisn": 186,
+"teile": [
+[
+4,
+4
+]
+]
 }
 ]
 },
@@ -1505,7 +3483,37 @@ window.DUAS = {
 "nutzen": "Beim Einsteigen in Auto, Bus, Zug oder Flugzeug. ‘Ali sprach es und lachte – auch der Prophet ﷺ habe gelacht: Allah freut sich, wenn Sein Diener weiß, dass niemand außer Ihm Sünden vergibt. Der Mittelteil ist Koran 43:13–14.",
 "arab": "بِسْمِ اللَّهِ، وَالْحَمْدُ للَّهِ سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ، الْحَمْدُ لِلَّهِ، الْحَمْدُ لِلَّهِ، الْحَمْدُ لِلَّهِ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَكَ اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي؛ فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ",
 "audio_voll": true,
-"hisn": 206
+"hisn": 206,
+"teile": [
+[
+4,
+4
+],
+[
+17,
+19
+],
+[
+21,
+23
+],
+[
+25,
+27
+],
+[
+29,
+31
+],
+[
+36,
+38
+],
+[
+42,
+44
+]
+]
 },
 {
 "id": "re02",
@@ -1516,7 +3524,41 @@ window.DUAS = {
 "nutzen": "Zu Beginn jeder Reise. Bei der Rückkehr ergänzt man: Ayibuna, ta’ibuna, ‘abiduna, li-rabbina hamidun (siehe „Bei der Heimkehr“).",
 "arab": "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ ۝ وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ اللَّهُمَّ إِنّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا البِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَليفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ",
 "audio_voll": true,
-"hisn": 207
+"hisn": 207,
+"teile": [
+[
+4,
+4
+],
+[
+16,
+16
+],
+[
+28,
+30
+],
+[
+32,
+35
+],
+[
+40,
+44
+],
+[
+48,
+53
+],
+[
+55,
+60
+],
+[
+62,
+70
+]
+]
 },
 {
 "id": "re03",
@@ -1527,7 +3569,33 @@ window.DUAS = {
 "nutzen": "Auf jeder Anhöhe dreimal „Allahu akbar“, dann diese Worte. Die letzte Zeile erinnert an die Grabenschlacht (siehe Lektion zu Al-Ahzab).",
 "arab": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، آيِبُونَ، تَائِبُونَ، عَابِدُونَ، لِرَبِّنا حَامِدُونَ، صَدَقَ اللَّهُ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزابَ وَحْدَهُ",
 "audio_voll": true,
-"hisn": 217
+"hisn": 217,
+"teile": [
+[
+8,
+8
+],
+[
+12,
+13
+],
+[
+17,
+19
+],
+[
+20,
+22
+],
+[
+25,
+27
+],
+[
+30,
+34
+]
+]
 },
 {
 "id": "re04",
@@ -1537,7 +3605,41 @@ window.DUAS = {
 "quelle": "an-Nasa’i, as-Sunan al-kubra; al-Hakim, al-Mustadrak (als hasan eingestuft)",
 "arab": "اللَّهُمَّ رَبَّ السَّمَوَاتِ السَّبْعِ وَمَا أَظْلَلْنَ، وَرَبَّ الأَرَضِينَ السَّبْعِ وَمَا أَقْلَلْنَ، وَرَبَّ الشَّياطِينِ وَمَا أَضْلَلْنَ، وَرَبَّ الرِّيَاحِ وَمَا ذَرَيْنَ، أَسْأَلُكَ خَيْرَ هَذِهِ الْقَرْيَةِ، وَخَيْرَ أَهْلِهَا، وَخَيْرَ مَا فِيهَا، وَأَعُوذُ بِكَ مِنْ شَرِّهَا، وَشَرِّ أَهْلِهَا، وَشَرِّ مَا فِيهَا",
 "audio_voll": true,
-"hisn": 208
+"hisn": 208,
+"teile": [
+[
+6,
+7
+],
+[
+11,
+14
+],
+[
+15,
+20
+],
+[
+19,
+26
+],
+[
+23,
+30
+],
+[
+28,
+37
+],
+[
+32,
+42
+],
+[
+37,
+49
+]
+]
 },
 {
 "id": "re05",
@@ -1548,7 +3650,25 @@ window.DUAS = {
 "nutzen": "Beim Betreten eines Marktes oder Einkaufszentrums – dort, wo die meisten Menschen Allah vergessen. Überlieferter Lohn: eine Million gute Taten.",
 "arab": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ، وَهُوَ حَيٌّ لاِ يَمُوتُ، بِيَدِهِ الْخَيْرُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
 "audio_voll": true,
-"hisn": 209
+"hisn": 209,
+"teile": [
+[
+8,
+8
+],
+[
+12,
+13
+],
+[
+18,
+21
+],
+[
+25,
+29
+]
+]
 },
 {
 "id": "re06",
@@ -1558,7 +3678,17 @@ window.DUAS = {
 "quelle": "Sunan Abu Dawud, Nr. 2600; Sunan at-Tirmidhi, Nr. 3443",
 "arab": "أَسْتَوْدِعُ اللَّهَ دِينَكَ، وَأَمَانَتَكَ، وَخَوَاتِيمَ عَمَلِكَ",
 "audio_voll": true,
-"hisn": 212
+"hisn": 212,
+"teile": [
+[
+3,
+3
+],
+[
+6,
+8
+]
+]
 },
 {
 "id": "re07",
@@ -1568,7 +3698,17 @@ window.DUAS = {
 "quelle": "Sunan at-Tirmidhi, Nr. 3444 (hasan)",
 "arab": "زَوَّدَكَ اللَّهُ التَّقْوَى، وَغَفَرَ ذَنْبَكَ، وَيَسَّرَ لَكَ الخَيْرَ حَيْثُ ما كُنْتَ",
 "audio_voll": true,
-"hisn": 213
+"hisn": 213,
+"teile": [
+[
+3,
+3
+],
+[
+11,
+13
+]
+]
 },
 {
 "id": "re08",
@@ -1579,7 +3719,13 @@ window.DUAS = {
 "nutzen": "Wer an einem Ort absteigt (Hotel, Rastplatz, neue Wohnung) und dies spricht, dem schadet nichts, bis er von dort weiterzieht.",
 "arab": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
 "audio_voll": true,
-"hisn": 216
+"hisn": 216,
+"teile": [
+[
+8,
+8
+]
+]
 }
 ]
 },
@@ -1596,7 +3742,41 @@ window.DUAS = {
 "quelle": "Musnad Aḥmad, Nr. 3712; von al-Albānī als sahih eingestuft",
 "nutzen": "Der Prophet ﷺ sagte: Wer das in Sorge und Trauer spricht, dem nimmt Allah seine Sorge und setzt Freude an ihre Stelle – „es gebührt jedem, der sie hört, sie zu lernen“. Frauen sagen am Anfang: „Allahumma inni amatuk, bintu ‘abdik, bintu amatik …“",
 "arab": "اللَّهُمَّ إِنِّي عَبْدُكَ، ابْنُ عَبْدِكَ، ابْنُ أَمَتِكَ، نَاصِيَتِي بِيَدِكَ، مَاضٍ فِيَّ حُكْمُكَ، عَدْلٌ فِيَّ قَضَاؤُكَ، أَسْأَلُكَ بِكُلِّ اسْمٍ هُوَ لَكَ، سَمَّيْتَ بِهِ نَفْسَكَ، أَوْ أَنْزَلْتَهُ فِي كِتَابِكَ، أَوْ عَلَّمْتَهُ أَحَداً مِنْ خَلْقِكَ، أَوِ اسْتَأْثَرْتَ بِهِ فِي عِلْمِ الغَيْبِ عِنْدَكَ، أَنْ تَجْعَلَ القُرْآنَ رَبِيعَ قَلْبِي، وَنُورَ صَدْرِي، وَجَلاَءَ حُزْنِي، وَذَهَابَ هَمِّي",
-"hisn": 120
+"hisn": 120,
+"teile": [
+[
+7,
+7
+],
+[
+15,
+15
+],
+[
+20,
+20
+],
+[
+27,
+27
+],
+[
+32,
+32
+],
+[
+39,
+39
+],
+[
+44,
+44
+],
+[
+50,
+53
+]
+]
 },
 {
 "id": "so02",
@@ -1606,7 +3786,21 @@ window.DUAS = {
 "quelle": "Sahih al-Buchari, Nr. 6369",
 "nutzen": "Anas berichtet, dass der Prophet ﷺ diese Zuflucht oft sprach. Acht Übel in vier Paaren – eine komplette Checkliste für die Seele (vgl. Lektion 26 zur Tazkiya). Auch bei Schulden empfohlen.",
 "arab": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ",
-"hisn": 121
+"hisn": 121,
+"teile": [
+[
+7,
+7
+],
+[
+11,
+11
+],
+[
+15,
+17
+]
+]
 },
 {
 "id": "so03",
@@ -1616,7 +3810,21 @@ window.DUAS = {
 "quelle": "Sahih al-Buchari, Nr. 6346; Sahih Muslim, Nr. 2730",
 "nutzen": "Ibn ʿAbbās berichtet, dass der Prophet ﷺ dies in Bedrängnis sprach. Kein Wunsch, nur Lobpreis – wer Allahs Größe vor Augen hat, sieht die Not in ihrer wahren Größe.",
 "arab": "لاَ إِلَهَ إِلاَّ اللَّهُ الْعَظِيمُ الْحَلِيمُ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ السَّمَوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ",
-"hisn": 122
+"hisn": 122,
+"teile": [
+[
+6,
+6
+],
+[
+13,
+13
+],
+[
+24,
+26
+]
+]
 },
 {
 "id": "so04",
@@ -1626,7 +3834,25 @@ window.DUAS = {
 "quelle": "Sunan Abū Dāwūd, Nr. 5090; als hasan eingestuft",
 "nutzen": "Vom Propheten ﷺ als Duʿā des Bedrängten gelehrt. Der Kern: Das Schlimmste ist nicht die Not, sondern auf sich allein gestellt zu sein.",
 "arab": "اللَّهُمَّ رَحْمَتَكَ أَرْجُو، فَلاَ تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ، وَأَصْلِحْ لِي شَأْنِي كُلَّهُ، لاَ إِلَهَ إِلاَّ أَنْتَ",
-"hisn": 123
+"hisn": 123,
+"teile": [
+[
+3,
+3
+],
+[
+9,
+10
+],
+[
+13,
+15
+],
+[
+17,
+19
+]
+]
 },
 {
 "id": "so05",
@@ -1636,7 +3862,13 @@ window.DUAS = {
 "quelle": "Koran 21:87; Sunan at-Tirmidhī, Nr. 3505 (sahih)",
 "nutzen": "Koran 21:87. Der Prophet ﷺ sagte: Kein Muslim bittet damit um etwas, ohne dass Allah ihm antwortet. Tauḥīd, Lobpreis und Schuldbekenntnis – die drei Schlüssel aus der tiefsten Dunkelheit.",
 "arab": "لاَ إِلَهَ إِلاَّ أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظّالِمِينَ",
-"hisn": 124
+"hisn": 124,
+"teile": [
+[
+9,
+9
+]
+]
 },
 {
 "id": "so06",
@@ -1646,7 +3878,13 @@ window.DUAS = {
 "quelle": "Sunan Abū Dāwūd, Nr. 1525; Ibn Mādscha, Nr. 3882",
 "nutzen": "Der Prophet ﷺ lehrte Asmāʾ bint ʿUmais diese Worte für Kummer und Not. Kurz genug, um sie in jedem Schreckmoment parat zu haben.",
 "arab": "اللَّهُ اللَّهُ رَبِّي لاَ أُشْرِكُ بِهِ شَيْئاً",
-"hisn": 125
+"hisn": 125,
+"teile": [
+[
+7,
+7
+]
+]
 },
 {
 "id": "so07",
@@ -1656,7 +3894,13 @@ window.DUAS = {
 "quelle": "Sahih al-Buchari, Nr. 4563",
 "nutzen": "Ibn ʿAbbās: Ibrāhīm sprach es, als er ins Feuer geworfen wurde, und Muhammad ﷺ, als man ihm sagte, die Feinde hätten sich gegen ihn gesammelt (Koran 3:173). Für jede Lage, in der Menschen dir Angst machen.",
 "arab": "حَسْبُنا اللَّهُ وَنِعْمَ الْوَكِيلُ",
-"hisn": 128
+"hisn": 128,
+"teile": [
+[
+4,
+5
+]
+]
 },
 {
 "id": "so08",
@@ -1666,7 +3910,17 @@ window.DUAS = {
 "quelle": "Sunan Abū Dāwūd, Nr. 1537 (sahih)",
 "nutzen": "Der Prophet ﷺ sprach dies, wenn er eine Gruppe fürchtete. Allah steht zwischen dir und ihnen – nicht deine eigene Kraft.",
 "arab": "اللَّهُمَّ إِنَّا نَجْعَلُكَ فِي نُحُورِهِم، وَنَعُوذُ بِكَ مِنْ شُرُورِهِمْ",
-"hisn": 126
+"hisn": 126,
+"teile": [
+[
+5,
+5
+],
+[
+9,
+10
+]
+]
 },
 {
 "id": "so09",
@@ -1676,7 +3930,17 @@ window.DUAS = {
 "quelle": "Sunan Abū Dāwūd, Nr. 2632; at-Tirmidhī, Nr. 3584",
 "nutzen": "Duʿā des Propheten ﷺ vor dem Zusammentreffen mit Feinden. Im Alltag: vor jeder schweren Auseinandersetzung (Prüfung, Verhandlung, Konflikt) – die Kraft kommt von Ihm.",
 "arab": "اللَّهُمَّ أَنْتَ عَضُدِي، وَأَنْتَ نَصِيرِي، بِكَ أَحُولُ وَبِكَ أَصُولُ، وَبِكَ أُقاتِلُ",
-"hisn": 127
+"hisn": 127,
+"teile": [
+[
+3,
+3
+],
+[
+11,
+14
+]
+]
 },
 {
 "id": "so10",
@@ -1686,7 +3950,13 @@ window.DUAS = {
 "quelle": "Sahih Muslim, Nr. 3005",
 "nutzen": "Das Gebet des Jungen in der Geschichte vom König und den Leuten des Grabens – zweimal sprach er es, zweimal wurde er gerettet (vgl. Lektion 27, Al-Burūdsch).",
 "arab": "اللَّهُمَّ اكْفِنِيهِمْ بِمَا شِئْتَ",
-"hisn": 132
+"hisn": 132,
+"teile": [
+[
+4,
+4
+]
+]
 },
 {
 "id": "so11",
@@ -1696,7 +3966,37 @@ window.DUAS = {
 "quelle": "al-Buchari, al-Adab al-mufrad (Ibn Masʿūd); von al-Albānī als sahih eingestuft",
 "nutzen": "Anstelle von „fulan bni fulan“ nennst du den Namen der Person. Für Lagen, in denen dir jemand mit Macht schaden kann – Chef, Behörde, Gewalttäter.",
 "arab": "اللَّهُمَّ ربَّ السَّمَوَاتِ السَّبْعِ، وَرَبَّ الْعَرْشِ الْعَظِيمِ، كُنْ لِي جَاراً مِنْ فُلاَنِ بْنِ فُلاَنٍ، وَأَحْزَابِهِ مِنْ خَلاَئِقِكَ، أَنْ يَفْرُطَ عَلَيَّ أَحَدٌ مِنْهُمْ أَوْ يَطْغَى، عَزَّ جَارُكَ، وَجَلَّ ثَنَاؤُكَ، وَلاَ إِلَهَ إِلاَّ أَنْتَ",
-"hisn": 129
+"hisn": 129,
+"teile": [
+[
+4,
+4
+],
+[
+7,
+8
+],
+[
+14,
+15
+],
+[
+17,
+19
+],
+[
+24,
+26
+],
+[
+28,
+31
+],
+[
+32,
+36
+]
+]
 },
 {
 "id": "so12",
@@ -1706,7 +4006,17 @@ window.DUAS = {
 "quelle": "Sunan at-Tirmidhī, Nr. 3563 (hasan)",
 "nutzen": "ʿAlī lehrte es einem Sklaven, der sich freikaufen musste, und sagte: Hättest du Schulden so groß wie ein Berg, Allah würde sie für dich begleichen. Dazu passt die Zuflucht vor der Last der Schulden (so02).",
 "arab": "اللَّهُمَّ اكْفِنِي بِحَلاَلِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكِ عَمَّنْ سِوَاكَ",
-"hisn": 136
+"hisn": 136,
+"teile": [
+[
+5,
+5
+],
+[
+9,
+10
+]
+]
 },
 {
 "id": "so13",
@@ -1717,7 +4027,13 @@ window.DUAS = {
 "nutzen": "Wenn sich Gedanken aufdrängen wie „Wer hat Allah erschaffen?“: Zuflucht bei Allah nehmen, aufhören, dem Gedanken zu folgen, und diesen Satz sprechen. Dass dich solche Gedanken stören, ist laut dem Propheten ﷺ ein Zeichen klaren Glaubens (vgl. Lektion 21).",
 "arab": "آمَنْتُ بِاللَّهِ وَرُسُلِهِ",
 "audio_voll": true,
-"hisn": 134
+"hisn": 134,
+"teile": [
+[
+3,
+4
+]
+]
 },
 {
 "id": "so14",
@@ -1728,7 +4044,17 @@ window.DUAS = {
 "nutzen": "Koran 57:3. Ibn ʿAbbās riet einem, der von Zweifeln geplagt wurde, diesen Vers zu sprechen: Vor dem Ersten ist nichts – damit endet jede „Und wer davor?“-Schleife.",
 "arab": "هُوَ الْأوَّلُ وَالْآخِرُ وَالظّاهِرُ وَالْباطِنُ وَهُوَ بِكُلِّ شَيْءٍ عَلِيمٌ",
 "audio_voll": true,
-"hisn": 135
+"hisn": 135,
+"teile": [
+[
+5,
+5
+],
+[
+9,
+10
+]
+]
 },
 {
 "id": "so15",
@@ -1740,7 +4066,13 @@ window.DUAS = {
 "wdh": "3×, dabei leicht nach links pusten",
 "arab": "أَعُوذُ بِاللَّهِ مِنَ الشَّيطَانِ الرَّجِيمِ",
 "audio_voll": true,
-"hisn": 138
+"hisn": 138,
+"teile": [
+[
+5,
+5
+]
+]
 },
 {
 "id": "so16",
@@ -1750,7 +4082,17 @@ window.DUAS = {
 "quelle": "Ibn Ḥibbān, Ṣaḥīḥ; von al-Albānī als sahih eingestuft",
 "nutzen": "Vor Prüfungen, schwierigen Gesprächen und allem, was dir wie ein Berg vorkommt (vgl. Lektion 12: „Mit der Erschwernis ist Erleichterung“).",
 "arab": "اللَّهُمَّ لاَ سَهْلَ إِلاَّ مَا جَعَلْتَهُ سَهْلاً، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلاً",
-"hisn": 139
+"hisn": 139,
+"teile": [
+[
+7,
+7
+],
+[
+13,
+14
+]
+]
 },
 {
 "id": "so17",
@@ -1760,7 +4102,21 @@ window.DUAS = {
 "quelle": "Sunan Abū Dāwūd, Nr. 1521; at-Tirmidhī, Nr. 406 (Abū Bakr)",
 "nutzen": "Kein Gebetstext, sondern eine Anleitung des Propheten ﷺ: Wuḍūʾ, zwei Rakʿa (ṣalāt at-tauba), Istighfār. Danach rezitierte er Koran 3:135. Nach der Sünde nicht verzweifeln – handeln.",
 "arab": "مَا مِنْ عَبْدٍ يُذنِبُ ذَنْباً فَيُحْسِنُ الطُّهُورَ، ثُمَّ يَقُومُ فَيُصَلِّي رَكْعَتَيْنِ، ثُمَّ يَسْتَغْفِرُ اللَّهَ إِلاَّ غَفَرَ اللَّهُ لَهُ",
-"hisn": 140
+"hisn": 140,
+"teile": [
+[
+7,
+7
+],
+[
+11,
+11
+],
+[
+18,
+18
+]
+]
 },
 {
 "id": "so18",
@@ -1770,7 +4126,13 @@ window.DUAS = {
 "quelle": "Sahih Muslim, Nr. 2664",
 "nutzen": "Der Prophet ﷺ sagte: Sag nicht „Hätte ich doch …“, denn „hätte“ öffnet das Werk des Satans – sondern sprich diese Worte. Aus dem Hadith „Der starke Gläubige ist besser …“.",
 "arab": "قَدَرُ اللَّهُ وَمَا شَاءَ فَعَلَ",
-"hisn": 144
+"hisn": 144,
+"teile": [
+[
+5,
+6
+]
+]
 },
 {
 "id": "so19",
@@ -1781,7 +4143,17 @@ window.DUAS = {
 "nutzen": "So sprach der Prophet ﷺ über seine Enkel al-Ḥasan und al-Ḥusain und sagte: So schützte euer Vater Ibrāhīm Ismāʿīl und Isḥāq. Für ein Kind: „U‘idhuka“ (Junge) bzw. „U‘idhuki“ (Mädchen).",
 "arab": "أُعِيذُكُمَا بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لاَمَّةٍ",
 "audio_voll": true,
-"hisn": 146
+"hisn": 146,
+"teile": [
+[
+8,
+9
+],
+[
+12,
+14
+]
+]
 },
 {
 "id": "so20",
@@ -1791,7 +4163,13 @@ window.DUAS = {
 "quelle": "Sahih al-Buchari, Nr. 3282; Sahih Muslim, Nr. 2610",
 "nutzen": "Zwei Männer stritten sich, einer lief rot an. Der Prophet ﷺ sagte: Ich kenne ein Wort – sagte er es, würde von ihm weichen, was er empfindet. Dazu die Sunna: Wer im Stehen zornig wird, setze sich; wer sitzt, lege sich hin (Abū Dāwūd, Nr. 4782).",
 "arab": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
-"hisn": 193
+"hisn": 193,
+"teile": [
+[
+5,
+5
+]
+]
 },
 {
 "id": "so21",
@@ -1801,7 +4179,21 @@ window.DUAS = {
 "quelle": "Musnad Aḥmad, Nr. 7045; von al-Albānī als sahih eingestuft",
 "nutzen": "Wer sich von etwas als „böses Omen“ (schwarze Katze, Zahl, Tag) von seinem Vorhaben abhalten lässt, hat laut Hadith Schirk begangen – diese Worte sind die Sühne dafür (vgl. 36:19 in Lektion 41: „Euer Unheil ist bei euch selbst“).",
 "arab": "اللَّهُمَّ لاَ طَيْرَ إِلاَّ طَيْرُكَ، وَلاَ خَيْرَ إِلاَّ خَيْرُكَ، وَلاَ إِلَهَ غَيْرُكَ",
-"hisn": 205
+"hisn": 205,
+"teile": [
+[
+5,
+5
+],
+[
+9,
+10
+],
+[
+12,
+14
+]
+]
 },
 {
 "id": "so22",
@@ -1811,7 +4203,21 @@ window.DUAS = {
 "quelle": "Sunan Ibn Mādscha, Nr. 3509 (sahih)",
 "nutzen": "Praktisch heißt das: Sprich „Barakallahu fih“ (Allah segne es) oder „Allahumma barik ‘alaih“ – und gerne „Ma scha’a llah, la quwwata illa billah“ (Koran 18:39). So schützt du andere vor deinem Blick und dich vor Neid (vgl. Lektion 20).",
 "arab": "إِذَا رَأَى أَحَدُكُم مِنْ أَخِيهِ، أَوْ مِنْ نَفْسِهِ، أَوْ مِنْ مَالِهِ مَا يُعْجِبُهُ [فَلْيَدْعُ لَهُ بِالْبَرَكَةِ] فَإِنَّ الْعَيْنَ حَقٌّ",
-"hisn": 244
+"hisn": 244,
+"teile": [
+[
+5,
+5
+],
+[
+8,
+8
+],
+[
+19,
+19
+]
+]
 },
 {
 "id": "so23",
@@ -1821,7 +4227,13 @@ window.DUAS = {
 "quelle": "Sahih al-Buchari, Nr. 3346; Sahih Muslim, Nr. 2880",
 "nutzen": "So rief der Prophet ﷺ, als er erschrocken aus dem Schlaf erwachte. Mache es zum Reflex: Das erste Wort im Schreck soll das Bekenntnis sein.",
 "arab": "لاَ إِلَهَ إِلاَّ اللَّهُ!",
-"hisn": 245
+"hisn": 245,
+"teile": [
+[
+4,
+4
+]
+]
 },
 {
 "id": "so24",
@@ -1831,7 +4243,41 @@ window.DUAS = {
 "quelle": "Musnad Aḥmad (ʿAbd ar-Raḥmān ibn Chanbasch); von al-Albānī als sahih eingestuft",
 "nutzen": "Dschibrīl lehrte sie dem Propheten ﷺ in einer Nacht, in der Satane mit Feuer gegen ihn anrückten – da erlosch ihr Feuer.",
 "arab": "أَعُوذُ بكَلِمَاتِ اللَّهِ التَّامَّاتِ الَّتِي لاَ يُجَاوِزُهُنَّ بَرٌّ وَلاَ فَاجِرٌ: مِنْ شَرِّ مَا خَلَقَ، وَبَرَأَ وَذَرَأَ، وَمِنْ شَرِّ مَا يَنْزِلُ مِنَ السَّمَاءِ، وَمِنْ شَرِّ مَا يَعْرُجُ فيهَا، وَمِنْ شَرِّ مَا ذَرَأَ فِي الْأَرْضِ، وَمِنْ شَرِّ مَا يَخْرُجُ مِنْهَا، وَمِنْ شَرِّ فِتَنِ اللَّيْلِ وَالنَّهَارِ، وَمِنْ شَرِّ كُلِّ طَارِقٍ إِلاَّ طَارِقاً يَطْرُقُ بِخَيْرٍ يَا رَحْمَنُ",
-"hisn": 247
+"hisn": 247,
+"teile": [
+[
+10,
+11
+],
+[
+16,
+19
+],
+[
+22,
+26
+],
+[
+27,
+32
+],
+[
+33,
+38
+],
+[
+38,
+44
+],
+[
+43,
+50
+],
+[
+53,
+61
+]
+]
 }
 ]
 },
@@ -1848,7 +4294,13 @@ window.DUAS = {
 "quelle": "Sahih al-Buchari, Nr. 3616",
 "nutzen": "So sprach der Prophet ﷺ beim Besuch eines kranken Beduinen. Adab des Krankenbesuchs: Hoffnung schenken, nicht lange bleiben, für ihn bitten. Der Prophet ﷺ besuchte sogar einen kranken jüdischen Jungen (Buchari, Nr. 1356).",
 "arab": "لاَ بأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ",
-"hisn": 147
+"hisn": 147,
+"teile": [
+[
+6,
+6
+]
+]
 },
 {
 "id": "kr02",
@@ -1860,7 +4312,13 @@ window.DUAS = {
 "wdh": "7×",
 "arab": "أَسْأَلُ اللَّهَ الْعَظيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفيَكَ",
 "audio_voll": true,
-"hisn": 148
+"hisn": 148,
+"teile": [
+[
+8,
+8
+]
+]
 },
 {
 "id": "kr03",
@@ -1872,7 +4330,13 @@ window.DUAS = {
 "wdh": "Zuerst 3× „Bismillah“, dann 7×",
 "arab": "أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ",
 "audio_voll": true,
-"hisn": 243
+"hisn": 243,
+"teile": [
+[
+8,
+10
+]
+]
 },
 {
 "id": "kr04",
@@ -1882,7 +4346,17 @@ window.DUAS = {
 "quelle": "Sahih al-Buchari, Nr. 4440; Sahih Muslim, Nr. 2444",
 "nutzen": "ʿĀʾischa hörte diese Worte vom Propheten ﷺ in seinen letzten Augenblicken, an sie gelehnt.",
 "arab": "اللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَأَلْحِقْنِي بِالرَّفِيقِ الْأَعْلَى",
-"hisn": 150
+"hisn": 150,
+"teile": [
+[
+3,
+3
+],
+[
+7,
+8
+]
+]
 },
 {
 "id": "kr05",
@@ -1893,7 +4367,17 @@ window.DUAS = {
 "nutzen": "Der Prophet ﷺ tauchte in seinem Sterben die Hände in Wasser, strich sich übers Gesicht und sprach diese Worte (vgl. 50:19 in Lektion 34). Auch der Beste der Geschöpfe erlebte den Todeskampf – Trost für jeden, der einen Sterbenden begleitet.",
 "arab": "لاَ إِلَهَ إِلاَّ اللَّهُ إِنَّ لِلْمَوْتِ سَكَرَاتٍ",
 "audio_voll": true,
-"hisn": 151
+"hisn": 151,
+"teile": [
+[
+4,
+4
+],
+[
+7,
+7
+]
+]
 },
 {
 "id": "kr06",
@@ -1903,7 +4387,29 @@ window.DUAS = {
 "quelle": "Sunan at-Tirmidhī, Nr. 3430; Ibn Mādscha, Nr. 3794; von al-Albānī als sahih eingestuft",
 "nutzen": "Der Prophet ﷺ sagte: Wer dies in seiner Krankheit spricht und daran stirbt, den wird das Feuer nicht verzehren.",
 "arab": "لاَ إِلَهَ إِلاَّ اللَّهُ وَاللَّهُ أَكْبَرُ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لاَ إِلَهَ إِلاَّ اللَّهُ لَهُ المُلْكُ وَلَهُ الْحَمْدُ، لاَ إِلَهَ إِلاَّ اللَّهُ وَلاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ",
-"hisn": 152
+"hisn": 152,
+"teile": [
+[
+6,
+6
+],
+[
+11,
+11
+],
+[
+19,
+19
+],
+[
+27,
+28
+],
+[
+37,
+40
+]
+]
 },
 {
 "id": "kr07",
@@ -1913,7 +4419,13 @@ window.DUAS = {
 "quelle": "Sunan Abū Dāwūd, Nr. 3116 (sahih)",
 "nutzen": "Der Prophet ﷺ sagte auch: „Erinnert eure Sterbenden an ‚la ilaha illa llah‘“ (Sahih Muslim, Nr. 916). Hanafitisch: Man spricht das Bekenntnis sanft vor, ohne den Sterbenden aufzufordern; hat er es gesagt, wiederholt man es nur, wenn er danach noch anderes spricht.",
 "arab": "مَنْ كَانَ آخِرُ كَلاَمِهِ لاَ إِلَهَ إِلاَّ اللَّهُ دَخَلَ الْجَنَّةَ",
-"hisn": 153
+"hisn": 153,
+"teile": [
+[
+10,
+10
+]
+]
 },
 {
 "id": "kr08",
@@ -1923,7 +4435,17 @@ window.DUAS = {
 "quelle": "Sahih Muslim, Nr. 918",
 "nutzen": "Umm Salama sprach es nach dem Tod ihres Mannes Abū Salama und dachte: Wer könnte besser sein als er? Allah gab ihr den Propheten ﷺ zum Ehemann.",
 "arab": "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ، اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي، وَأَخْلِفْ لِي خَيْرَاً مِنْهَا",
-"hisn": 154
+"hisn": 154,
+"teile": [
+[
+5,
+6
+],
+[
+13,
+14
+]
+]
 },
 {
 "id": "kr09",
@@ -1933,7 +4455,33 @@ window.DUAS = {
 "quelle": "Sahih Muslim, Nr. 920",
 "nutzen": "So betete der Prophet ﷺ, als er die Augen Abū Salamas schloss, und sagte: Wenn die Seele genommen wird, folgt ihr der Blick.",
 "arab": "اللَّهُمَّ اغْفِرْ لِفُلاَنٍ بِاسْمِهِ وَارْفَعْ دَرَجَتَهُ فِي الْمَهْدِيِّينَ، وَاخْلُفْهُ فِي عَقِبِهِ فِي الْغَابِرِينَ، وَاغْفِرْ لَنَا وَلَهُ يَا رَبَّ الْعَالَمِينَ، وَافْسَحْ لَهُ فِي قَبْرِهِ، وَنَوِّرْ لَهُ فِيهِ",
-"hisn": 155
+"hisn": 155,
+"teile": [
+[
+4,
+6
+],
+[
+8,
+9
+],
+[
+13,
+13
+],
+[
+19,
+20
+],
+[
+23,
+24
+],
+[
+26,
+28
+]
+]
 },
 {
 "id": "kr10",
@@ -1943,7 +4491,41 @@ window.DUAS = {
 "quelle": "Sahih Muslim, Nr. 963",
 "nutzen": "ʿAuf ibn Mālik wünschte sich, er wäre dieser Verstorbene gewesen – so schön war die Duʿā. Hanafitisch: Die Duʿā für den Verstorbenen kommt nach dem dritten Takbīr (nach dem ersten das Thanāʾ, nach dem zweiten die Ṣalawāt); eine bestimmte Formel ist nicht Pflicht. Für eine Frau: „laha, warhamha …“.",
 "arab": "اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ، وَعَافِهِ، وَاعْفُ عَنْهُ، وَأَكْرِمْ نُزُلَهُ، وَوَسِّعْ مُدْخَلَهُ، وَاغْسِلْهُ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ، وَنَقِّهِ مِنَ الْخَطَايَا كَمَا نَقَّيْتَ الثَّوْبَ الأَبْيَضَ مِنَ الدَّنَسِ، وَأَبْدِلْهُ دَاراً خَيْراً مِنْ دَارِهِ، وَأَهْلاً خَيْراً مِنْ أَهْلِهِ، وَزَوْجَاً خَيْراً مِنْ زَوْجِهِ، وَأَدْخِلْهُ الْجَنَّةَ، وَأَعِذْهُ مِنْ عَذَابِ القَبْرِ [وَعَذَابِ النَّارِ]",
-"hisn": 156
+"hisn": 156,
+"teile": [
+[
+7,
+8
+],
+[
+11,
+14
+],
+[
+15,
+18
+],
+[
+24,
+28
+],
+[
+29,
+34
+],
+[
+33,
+39
+],
+[
+37,
+44
+],
+[
+45,
+55
+]
+]
 },
 {
 "id": "kr11",
@@ -1953,7 +4535,29 @@ window.DUAS = {
 "quelle": "Sunan Abū Dāwūd, Nr. 3201; Ibn Mādscha, Nr. 1498 (sahih)",
 "nutzen": "Diese Duʿā ist in den hanafitischen Lehrbüchern die Standardformel nach dem dritten Takbīr für einen Erwachsenen – gut zum Auswendiglernen.",
 "arab": "اللَّهُمَّ اغْفِرْ لِحَيِّنَا وَمَيِّتِنَا، وَشَاهِدِنَا وَغَائِبِنَا، وَصَغِيرِنَا وَكَبيرِنَا، وَذَكَرِنَا وَأُنْثَانَا. اللَّهُمَّ مَنْ أَحْيَيْتَهُ مِنَّا فَأَحْيِهِ عَلَى الْإِسْلاَمِ، وَمَنْ تَوَفَّيْتَهُ مِنَّا فَتَوَفَّهُ عَلَى الإِيمَانِ، اللَّهُمَّ لاَ تَحْرِمْنَا أَجْرَهُ، وَلاَ تُضِلَّنَا بَعْدَهُ",
-"hisn": 157
+"hisn": 157,
+"teile": [
+[
+4,
+5
+],
+[
+8,
+13
+],
+[
+17,
+24
+],
+[
+23,
+31
+],
+[
+30,
+39
+]
+]
 },
 {
 "id": "kr12",
@@ -1963,7 +4567,13 @@ window.DUAS = {
 "quelle": "Sahih al-Buchari, Kitāb al-Dschanāʾiz (muʿallaq, als Wort al-Ḥasan al-Baṣrīs)",
 "nutzen": "Ein Kind braucht keine Vergebung – man bittet, dass es für seine Eltern ein Vorausgehender und Fürsprecher wird. Hanafitisch üblich: „Allahumma dsch‘alhu lana faratan, wadsch‘alhu lana adschran wa dhuchran, wadsch‘alhu lana schafi‘an wa muschaffa‘a.“",
 "arab": "اللَّهُمَّ اجْعَلْهُ لَنَا فَرَطاً، وَسَلَفاً، وَأَجْراً",
-"hisn": 161
+"hisn": 161,
+"teile": [
+[
+6,
+8
+]
+]
 },
 {
 "id": "kr13",
@@ -1974,7 +4584,21 @@ window.DUAS = {
 "nutzen": "Diese Worte ließ der Prophet ﷺ seiner Tochter Zainab ausrichten, als ihr Kind im Sterben lag. Üblich ist auch (von Gelehrten überliefert, nicht als Prophetenwort): „A‘zama llahu adschrak, wa ahsana ‘aza’ak, wa ghafara li-majjitik.“",
 "arab": "إِنَّ للَّهِ مَا أَخَذَ، وَلَهُ مَا أَعْطَى، وَكُلُّ شَيْءٍ عِنْدَهُ بِأَجَلٍ مُسَمَّى... فَلْتَصْبِرْ وَلْتَحْتَسِبْ",
 "audio_voll": true,
-"hisn": 162
+"hisn": 162,
+"teile": [
+[
+4,
+4
+],
+[
+7,
+8
+],
+[
+14,
+17
+]
+]
 },
 {
 "id": "kr14",
@@ -1984,7 +4608,13 @@ window.DUAS = {
 "quelle": "Sunan Abū Dāwūd, Nr. 3221 (sahih)",
 "nutzen": "Nach dem Begräbnis blieb der Prophet ﷺ stehen und sagte: Bittet für euren Bruder um Vergebung und um Festigkeit, denn jetzt wird er befragt.",
 "arab": "اللَّهُمَّ اغْفِرْ لَهُ، اللَّهُمَّ ثَبِّتْهُ",
-"hisn": 164
+"hisn": 164,
+"teile": [
+[
+5,
+5
+]
+]
 },
 {
 "id": "kr15",
@@ -1994,7 +4624,29 @@ window.DUAS = {
 "quelle": "Sahih Muslim, Nr. 975 (Teil in Klammern: Sahih Muslim, Nr. 974)",
 "nutzen": "Gräberbesuch erinnert an das Jenseits (vgl. Lektion 16). Man bittet FÜR die Toten – nicht die Toten um etwas (vgl. Lektion 40 zu 72:18).",
 "arab": "السَّلاَمُ عَلَيْكُمْ أَهْلَ الدِّيَارِ، مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ، وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لاَحِقُونَ، [وَيَرْحَمُ اللَّهُ الْمُسْتَقدِمِينَ مِنَّا وَالْمُسْتأْخِرِينَ] أَسْاَلُ اللَّهَ لَنَا وَلَكُمُ الْعَافِيَةَ",
-"hisn": 165
+"hisn": 165,
+"teile": [
+[
+4,
+4
+],
+[
+7,
+7
+],
+[
+13,
+14
+],
+[
+18,
+20
+],
+[
+23,
+26
+]
+]
 }
 ]
 },
@@ -2010,7 +4662,13 @@ window.DUAS = {
 "de": "Friede sei mit euch, und die Barmherzigkeit Allahs und Sein Segen.",
 "quelle": "Sunan Abu Dawud, Nr. 5195; Sunan at-Tirmidhi, Nr. 2689; Sahih Muslim, Nr. 54",
 "nutzen": "Für den vollständigen Gruß gibt es nach dem Hadith dreißig gute Taten. Antwort: Wa ‘alaikumu s-salamu wa rahmatu llahi wa barakatuh. Der Prophet ﷺ: „Soll ich euch etwas zeigen, wodurch ihr einander liebt? Verbreitet den Salam unter euch.“",
-"arab": "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ"
+"arab": "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ",
+"teile": [
+[
+5,
+7
+]
+]
 },
 {
 "id": "me02",
@@ -2020,7 +4678,13 @@ window.DUAS = {
 "quelle": "Sahih al-Buchari, Nr. 6224",
 "arab": "الْحَمْدُ لِلَّهِ",
 "audio_voll": true,
-"hisn": 188
+"hisn": 188,
+"teile": [
+[
+2,
+2
+]
+]
 },
 {
 "id": "me03",
@@ -2031,7 +4695,13 @@ window.DUAS = {
 "nutzen": "Nur, wenn der Niesende „Al-hamdu lillah“ gesagt hat. Einem Nichtmuslim, der niest und Allah lobt, sagt man: Jahdikumu llahu wa juslihu balakum (Abu Dawud 5038).",
 "arab": "يَرْحَمُكَ اللَّهُ",
 "audio_voll": true,
-"hisn": 188
+"hisn": 188,
+"teile": [
+[
+2,
+2
+]
+]
 },
 {
 "id": "me04",
@@ -2042,7 +4712,13 @@ window.DUAS = {
 "nutzen": "Die Antwort auf „Jarhamuka llah“.",
 "arab": "يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ",
 "audio_voll": true,
-"hisn": 188
+"hisn": 188,
+"teile": [
+[
+4,
+5
+]
+]
 },
 {
 "id": "me05",
@@ -2053,7 +4729,17 @@ window.DUAS = {
 "nutzen": "Statt des vorislamischen Wunsches „Mit Eintracht und Söhnen!“.",
 "arab": "بَارَكَ اللَّهُ لَكَ، وَبَارَكَ عَلَيْكَ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
 "audio_voll": true,
-"hisn": 190
+"hisn": 190,
+"teile": [
+[
+3,
+3
+],
+[
+9,
+11
+]
+]
 },
 {
 "id": "me06",
@@ -2064,7 +4750,17 @@ window.DUAS = {
 "nutzen": "Wird den Eheleuten daraus ein Kind bestimmt, schadet ihm der Satan niemals. Der Islam stellt auch die vertrautesten Momente unter das Gedenken Allahs.",
 "arab": "بِسْمِ اللَّهِ، اللَّهُمَّ جَنِّبْنَا الشَّيْطَانَ، وَجَنِّبِ الشَّيْطَانَ مَا رَزَقْتَنَا",
 "audio_voll": true,
-"hisn": 192
+"hisn": 192,
+"teile": [
+[
+5,
+4
+],
+[
+9,
+9
+]
+]
 },
 {
 "id": "me07",
@@ -2075,7 +4771,17 @@ window.DUAS = {
 "nutzen": "Die Eltern antworten: Baraka llahu laka wa baraka ‘alaik, wa dschazaka llahu chairan, wa razaqaka llahu mithlah, wa adschzala thawabak.",
 "arab": "بَارَكَ اللَّهُ لَكَ فِي الْمَوْهُوبِ لَكَ، وَشَكَرْتَ الْوَاهِبَ، وَبَلَغَ أَشُدَّهُ، وَرُزِقْتَ بِرَّهُ",
 "audio_voll": true,
-"hisn": 145
+"hisn": 145,
+"teile": [
+[
+6,
+6
+],
+[
+12,
+15
+]
+]
 },
 {
 "id": "me08",
@@ -2086,7 +4792,17 @@ window.DUAS = {
 "nutzen": "Leise sprechen, nicht hörbar für den Betroffenen – um ihn nicht zu kränken. Nach der Überlieferung trifft den, der es spricht, diese Prüfung nicht.",
 "arab": "الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي مِمَّا ابْتَلاَكَ بِهِ، وَفَضَّلَنِي عَلَى كَثِيرٍ مِمَّنْ خَلَقَ تَفْضِيلاً",
 "audio_voll": true,
-"hisn": 194
+"hisn": 194,
+"teile": [
+[
+7,
+7
+],
+[
+13,
+14
+]
+]
 },
 {
 "id": "me09",
@@ -2097,7 +4813,21 @@ window.DUAS = {
 "nutzen": "Was in der Runde an unnützem Gerede war, wird dadurch gesühnt – ideal zum Abschluss von Unterricht, Treffen und Gesprächen.",
 "arab": "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ",
 "audio_voll": true,
-"hisn": 196
+"hisn": 196,
+"teile": [
+[
+3,
+4
+],
+[
+9,
+10
+],
+[
+12,
+14
+]
+]
 },
 {
 "id": "me10",
@@ -2108,7 +4838,13 @@ window.DUAS = {
 "nutzen": "Wer das zu seinem Wohltäter sagt, hat ihn vollkommen gelobt.",
 "arab": "جَزَاكَ اللَّهُ خَيْراً",
 "audio_voll": true,
-"hisn": 198
+"hisn": 198,
+"teile": [
+[
+3,
+3
+]
+]
 },
 {
 "id": "me11",
@@ -2119,7 +4855,13 @@ window.DUAS = {
 "nutzen": "Antwort, wenn jemand sagt: „Inni uhibbuka fi llah.“ Der Prophet ﷺ empfahl, dem Bruder die Liebe um Allahs willen auch zu sagen.",
 "arab": "أَحَبَّكَ الَّذِي أَحْبَبْتَنِي لَهُ",
 "audio_voll": true,
-"hisn": 200
+"hisn": 200,
+"teile": [
+[
+4,
+4
+]
+]
 },
 {
 "id": "me12",
@@ -2130,7 +4872,13 @@ window.DUAS = {
 "nutzen": "Bei Erfolg, bestandener Prüfung, Geburt, guten Nachrichten.",
 "arab": "الْحَمْدُ لِلَّهِ الَّذِي بِنِعْمَتِهِ تَتِمُّ الصَّالِحَاتُ",
 "audio_voll": true,
-"hisn": 218
+"hisn": 218,
+"teile": [
+[
+6,
+6
+]
+]
 },
 {
 "id": "me13",
@@ -2141,7 +4889,13 @@ window.DUAS = {
 "nutzen": "Auch das Schwere ist Prüfung, nicht Verlassenheit (vgl. Lektion zu Ad-Duha).",
 "arab": "الْحَمْدُ لِلَّهِ عَلَى كُلِّ حَالٍ",
 "audio_voll": true,
-"hisn": 218
+"hisn": 218,
+"teile": [
+[
+5,
+5
+]
+]
 },
 {
 "id": "me14",
@@ -2152,7 +4906,17 @@ window.DUAS = {
 "nutzen": "Schutz vor Übertreibung beim Loben (vgl. 53:32: „Erklärt euch nicht selbst für rein“).",
 "arab": "أَحْسِبُ فُلاَناً وَاللَّهُ حَسِيبُهُ، وَلاَ أُزَكِّي عَلَى اللَّهِ أَحَداً",
 "audio_voll": true,
-"hisn": 231
+"hisn": 231,
+"teile": [
+[
+4,
+5
+],
+[
+9,
+11
+]
+]
 },
 {
 "id": "me15",
@@ -2163,7 +4927,13 @@ window.DUAS = {
 "nutzen": "Bei Staunen und Verwunderung – statt leerer Ausrufe. Bei Freude über etwas sagt man „Allahu akbar!“.",
 "arab": "سُبْحَانَ اللَّهِ",
 "audio_voll": true,
-"hisn": 240
+"hisn": 240,
+"teile": [
+[
+2,
+2
+]
+]
 }
 ]
 },
@@ -2181,7 +4951,33 @@ window.DUAS = {
 "nutzen": "Den Wind nicht verfluchen – er handelt auf Allahs Befehl.",
 "arab": "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا، وَخَيْرَ مَا فِيهَا، وَخَيْرَ مَا أُرْسِلَتْ بِهِ، وَأَعُوذُ بِكَ مِنْ شَرِّهَا، وَشَرِّ مَا فِيهَا، وَشَرِّ مَا أُرْسِلَتْ بِهِ",
 "audio_voll": true,
-"hisn": 167
+"hisn": 167,
+"teile": [
+[
+4,
+4
+],
+[
+7,
+8
+],
+[
+11,
+13
+],
+[
+15,
+18
+],
+[
+18,
+22
+],
+[
+22,
+27
+]
+]
 },
 {
 "id": "na02",
@@ -2192,7 +4988,13 @@ window.DUAS = {
 "nutzen": "Angelehnt an Koran 13:13.",
 "arab": "سُبْحَانَ الَّذِي يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ وَالْمَلاَئِكةُ مِنْ خِيفَتِهِ",
 "audio_voll": true,
-"hisn": 168
+"hisn": 168,
+"teile": [
+[
+8,
+9
+]
+]
 },
 {
 "id": "na03",
@@ -2203,7 +5005,21 @@ window.DUAS = {
 "nutzen": "Bei Dürre. Hanafitisch besteht das Istisqa’ nach Abu Hanifa vor allem aus Duʿā und Istighfar; ein gemeinsames Gebet ist erlaubt (nach Abu Yusuf und Muhammad Sunna).",
 "arab": "اللَّهُمَّ اسْقِنَا غَيْثاً مُغِيثاً مَرِيئاً مَرِيعاً، نَافِعاً غَيْرَ ضَارٍّ، عَاجِلاً غَيْرَ آجِلٍ",
 "audio_voll": true,
-"hisn": 169
+"hisn": 169,
+"teile": [
+[
+6,
+6
+],
+[
+9,
+9
+],
+[
+12,
+12
+]
+]
 },
 {
 "id": "na04",
@@ -2214,7 +5030,13 @@ window.DUAS = {
 "nutzen": "Der Prophet ﷺ ließ den Regen auf sich fallen und sagte: Er kommt frisch von seinem Herrn (Muslim 898).",
 "arab": "اللَّهُمَّ صَيِّباً نَافِعاً",
 "audio_voll": true,
-"hisn": 172
+"hisn": 172,
+"teile": [
+[
+3,
+3
+]
+]
 },
 {
 "id": "na05",
@@ -2225,7 +5047,13 @@ window.DUAS = {
 "nutzen": "Wer den Regen den Sternen zuschreibt statt Allah, von dem sagt Allah im Hadith Qudsi: Er verleugnet Mich und glaubt an die Sterne.",
 "arab": "مُطِرْنَا بِفَضْلِ اللَّهِ وَرَحْمَتِهِ",
 "audio_voll": true,
-"hisn": 173
+"hisn": 173,
+"teile": [
+[
+4,
+5
+]
+]
 },
 {
 "id": "na06",
@@ -2236,7 +5064,21 @@ window.DUAS = {
 "nutzen": "Bei jedem Neumond – besonders zu Beginn von Ramadan und Schawwal.",
 "arab": "اللَّهُ أَكْبَرُ، اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْأَمْنِ وَالْإِيمَانِ، وَالسَّلاَمَةِ وَالْإِسْلاَمِ، وَالتَّوْفِيقِ لِمَا تُحِبُّ رَبَّنَا وَتَرْضَى، رَبُّنَا وَرَبُّكَ اللَّهُ",
 "audio_voll": true,
-"hisn": 175
+"hisn": 175,
+"teile": [
+[
+7,
+8
+],
+[
+14,
+19
+],
+[
+17,
+23
+]
+]
 },
 {
 "id": "na07",
@@ -2247,7 +5089,25 @@ window.DUAS = {
 "nutzen": "Der Prophet ﷺ gab die ersten Früchte danach dem jüngsten anwesenden Kind.",
 "arab": "اللَّهُمَّ بَارِكْ لَنَا فِي ثَمَرِنَا، وَبَارِكْ لَنَا فِي مَدِينَتِنَا، وَبَارِكْ لَنَا فِي صَاعِنَا، وَبَارِكْ لَنَا فِي مُدِّنَا",
 "audio_voll": true,
-"hisn": 187
+"hisn": 187,
+"teile": [
+[
+5,
+5
+],
+[
+9,
+10
+],
+[
+13,
+15
+],
+[
+17,
+20
+]
+]
 },
 {
 "id": "na08",
@@ -2258,7 +5118,25 @@ window.DUAS = {
 "nutzen": "Im Ihram für Hadsch und ‘Umra. Hanafitisch wird der Ihram durch die Absicht zusammen mit der Talbiya (oder gleichwertigem Dhikr) gültig; Männer sprechen sie laut.",
 "arab": "لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لاَ شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ، وَالنِّعْمَةَ، لَكَ وَالْمُلْكَ، لاَ شَرِيكَ لَكَ",
 "audio_voll": true,
-"hisn": 233
+"hisn": 233,
+"teile": [
+[
+3,
+3
+],
+[
+8,
+8
+],
+[
+13,
+15
+],
+[
+16,
+18
+]
+]
 },
 {
 "id": "na09",
@@ -2269,7 +5147,17 @@ window.DUAS = {
 "nutzen": "„Die beste Duʿā ist die Duʿā des Tages von ‘Arafa, und das Beste, was ich und die Propheten vor mir gesagt haben, ist …“ – auch für Nicht-Pilger am 9. Dhu l-Hiddscha; das Fasten an diesem Tag sühnt zwei Jahre (Muslim 1162).",
 "arab": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
 "audio_voll": true,
-"hisn": 237
+"hisn": 237,
+"teile": [
+[
+8,
+8
+],
+[
+17,
+19
+]
+]
 },
 {
 "id": "na10",
@@ -2280,15 +5168,57 @@ window.DUAS = {
 "nutzen": "Hanafitisch ist das Kurban-Opfer für den Sesshaften mit Nisab-Vermögen wadschib (vgl. Lektion zu Al-Kauthar). Das Bismillah beim Schlachten ist Pflicht – wird es absichtlich ausgelassen, ist das Fleisch nach hanafitischer Schule nicht halal; bei Vergessen schon.",
 "arab": "بِسْمِ اللَّهِ وَاللَّهُ أَكْبَرُ [اللَّهُمَّ مِنْكَ وَلَكَ] اللَّهُمَّ تَقَبَّلْ مِنِّي",
 "audio_voll": true,
-"hisn": 246
+"hisn": 246,
+"teile": [
+[
+4,
+4
+],
+[
+10,
+11
+]
+]
 }
 ]
 },
 {
 "id": "vergebung",
-"titel": "Vergebung & Lobpreis",
+"titel": "Vergebung, Lobpreis & Liebe zu Allah",
 "intro": "Istighfār, Tasbīḥ und Ṣalawāt – die leichtesten Worte mit dem schwersten Gewicht.",
 "items": [
+{
+"id": "ve11",
+"titel": "Bitte um Allahs Liebe – die Duʿā Dāwūds",
+"arab": "اللَّهُمَّ إِنِّي أَسْأَلُكَ حُبَّكَ، وَحُبَّ مَنْ يُحِبُّكَ، وَالْعَمَلَ الَّذِي يُبَلِّغُنِي حُبَّكَ، اللَّهُمَّ اجْعَلْ حُبَّكَ أَحَبَّ إِلَيَّ مِنْ نَفْسِي وَأَهْلِي، وَمِنَ الْمَاءِ الْبَارِدِ",
+"laut": "Allahumma inni as’aluka hubbak, wa hubba man juhibbuk, wal-‘amala lladhi juballighuni hubbak. Allahumma dsch‘al hubbaka ahabba ilajja min nafsi wa ahli, wa mina l-ma’i l-barid.",
+"de": "O Allah, ich bitte Dich um Deine Liebe, um die Liebe derer, die Dich lieben, und um die Tat, die mich zu Deiner Liebe führt. O Allah, mach mir Deine Liebe lieber als mich selbst, meine Familie und kaltes Wasser.",
+"nutzen": "Abū d-Dardāʾ überliefert, dass Dāwūd so zu bitten pflegte. „Kaltes Wasser“ steht für das, wonach man sich in der Hitze am meisten sehnt: So sehr soll das Herz nach Allah verlangen.",
+"quelle": "at-Tirmidhī, Nr. 3490. Einstufung umstritten: ḥasan gharīb nach at-Tirmidhī selbst, ḥasan nach Baschār ʿAwwād; schwach nach al-Albānī und Aḥmad Schākir",
+"aufnahme_folgt": true,
+"teile": [
+[
+4,
+4
+],
+[
+7,
+8
+],
+[
+11,
+12
+],
+[
+19,
+21
+],
+[
+22,
+25
+]
+]
+},
 {
 "id": "ve01",
 "titel": "Astaghfiru llāh – hundertmal am Tag",
@@ -2299,7 +5229,13 @@ window.DUAS = {
 "wdh": "100× am Tag",
 "arab": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
 "audio_voll": true,
-"hisn": 96
+"hisn": 96,
+"teile": [
+[
+4,
+5
+]
+]
 },
 {
 "id": "ve02",
@@ -2310,7 +5246,13 @@ window.DUAS = {
 "nutzen": "Wer es spricht, dem vergibt Allah – selbst wenn er aus der Schlachtreihe geflohen wäre, was zu den großen Sünden gehört.",
 "arab": "أَسْتَغْفِرُ اللَّهَ الْعَظيمَ الَّذِي لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ القَيّوُمُ وَأَتُوبُ إِلَيهِ",
 "audio_voll": true,
-"hisn": 250
+"hisn": 250,
+"teile": [
+[
+12,
+13
+]
+]
 },
 {
 "id": "ve03",
@@ -2320,7 +5262,17 @@ window.DUAS = {
 "quelle": "Abū Dāwūd, Nr. 1516 (sahih); at-Tirmidhī, Nr. 3434 (dort mit „at-tawwabu l-ghafur“)",
 "nutzen": "Ibn ʿUmar: Wir zählten beim Gesandten Allahs ﷺ in einer einzigen Sitzung hundertmal diesen Satz.",
 "wdh": "100× in einer Sitzung",
-"arab": "رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ"
+"arab": "رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ",
+"teile": [
+[
+5,
+6
+],
+[
+9,
+10
+]
+]
 },
 {
 "id": "ve04",
@@ -2331,7 +5283,17 @@ window.DUAS = {
 "nutzen": "„Zwei Worte, leicht auf der Zunge, schwer auf der Waage, geliebt beim Allerbarmer.“ (vgl. Lektion 30)",
 "arab": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحانَ اللَّهِ الْعَظِيمِ",
 "audio_voll": true,
-"hisn": 256
+"hisn": 256,
+"teile": [
+[
+3,
+4
+],
+[
+6,
+7
+]
+]
 },
 {
 "id": "ve05",
@@ -2342,7 +5304,17 @@ window.DUAS = {
 "nutzen": "„Das zu sagen ist mir lieber als alles, worüber die Sonne aufgeht.“ Es sind die vier liebsten Worte bei Allah, egal mit welchem man beginnt (Muslim 2137). Hundertmal Tasbīḥ am Tag bringt tausend gute Taten (Muslim 2698).",
 "arab": "سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلاَ إِلَهَ إِلاَّ اللَّهُ، وَاللَّهُ أَكْبَرُ",
 "audio_voll": true,
-"hisn": 257
+"hisn": 257,
+"teile": [
+[
+4,
+5
+],
+[
+10,
+13
+]
+]
 },
 {
 "id": "ve06",
@@ -2353,7 +5325,13 @@ window.DUAS = {
 "nutzen": "Für jedes Mal wird dem Sprecher eine Dattelpalme im Paradies gepflanzt.",
 "arab": "سُبْحَانَ اللَّهِ الْعَظِيمِ وَبِحَمْدِهِ",
 "audio_voll": true,
-"hisn": 259
+"hisn": 259,
+"teile": [
+[
+4,
+5
+]
+]
 },
 {
 "id": "ve07",
@@ -2364,7 +5342,13 @@ window.DUAS = {
 "nutzen": "„Ein Schatz von den Schätzen des Paradieses.“ Gut bei Überforderung, schweren Aufgaben und vor jeder Anstrengung.",
 "arab": "لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ",
 "audio_voll": true,
-"hisn": 260
+"hisn": 260,
+"teile": [
+[
+6,
+7
+]
+]
 },
 {
 "id": "ve08",
@@ -2375,7 +5359,29 @@ window.DUAS = {
 "nutzen": "Der Beduine fragte danach: „Das ist für meinen Herrn – und was ist für mich?“ Die Antwort steht im nächsten Eintrag.",
 "arab": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، اللَّهُ أَكْبَرُ كَبِيراً، وَالْحَمْدُ لِلَّهِ كَثِيراً، سُبْحَانَ اللَّهِ رَبِّ العَالَمِينَ، لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ الْعَزِيزِ الْحَكِيمِ",
 "audio_voll": true,
-"hisn": 262
+"hisn": 262,
+"teile": [
+[
+8,
+8
+],
+[
+11,
+11
+],
+[
+14,
+15
+],
+[
+18,
+19
+],
+[
+26,
+28
+]
+]
 },
 {
 "id": "ve09",
@@ -2386,7 +5392,17 @@ window.DUAS = {
 "nutzen": "Diese Bitten lehrte der Prophet ﷺ jedem, der den Islam annahm – „sie vereinen dir dein Diesseits und dein Jenseits“. Sie passen auch in die Sitzung zwischen den beiden Niederwerfungen.",
 "arab": "اللَّهُمَّ اغْفِرِ لِي، وَارْحَمْنِي، وَاهْدِنِي، وَعَافِنِي وَارْزُقْنِي",
 "audio_voll": true,
-"hisn": 263
+"hisn": 263,
+"teile": [
+[
+3,
+3
+],
+[
+7,
+11
+]
+]
 },
 {
 "id": "ve10",
@@ -2397,7 +5413,13 @@ window.DUAS = {
 "nutzen": "„Das beste Gedenken ist lā ilāha illa llāh, und die beste Duʿā ist al-ḥamdu lillāh.“ Das Wort des Tauḥīd ist die schwerste Karte auf der Waage (vgl. Lektion 30).",
 "arab": "لاَ إِلَهَ إِلاَّ اللَّهُ",
 "audio_voll": true,
-"hisn": 264
+"hisn": 264,
+"teile": [
+[
+4,
+4
+]
+]
 }
 ]
 }
