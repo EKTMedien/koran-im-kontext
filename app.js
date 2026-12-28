@@ -8,7 +8,7 @@ const LEKTIONEN_ALLE = ["LEKTIONEN","LEKTIONEN2","LEKTIONEN3","LEKTIONEN4","LEKT
 LEKTIONEN_ALLE.forEach(l => { const s = window.SUREN.find(x => x.n === l.sure); if (s) s.name = l.name; });
 const AUD = window.KIK_AUDIO, LERN = window.KIK_LERNEN, QIB = window.KIK_QIBLA, FORT = window.KIK_FORTSCHRITT, I = window.ICON;
 
-const state = {view: "start", lesson: null, sure: null, ueben: null, wieder: false, dua: null, dkat: null, sort: "buch", ort: "alle", q: "", gq: "", dq: "", dliste: "lernen"};
+const state = {view: "start", lesson: null, sure: null, ueben: null, wieder: false, dua: null, dkat: null, sort: "buch", ort: "alle", q: "", gq: "", dq: "", dliste: "alle"};
 window.state = state;
 const MENUE = [
   {id: "start", label: "Start", icon: "start", views: ["start"]},
@@ -176,11 +176,12 @@ function fertigLeiste(id){
 // Aufbau: Liste (Noch zu lernen / Alle) → Thema → Duʿā → ein Satz pro Bildschirm (lernen.js)
 function duaZeile(d, ziel, unter){
   const g = LERN.gelernt().includes(d.id), auf = LERN.liste().includes(d.id);
-  return `<button type="button" class="l-zeile" data-geh="${ziel || "dua-"}${d.id}"><span class="l-text"><span class="l-name">${esc(d.titel)}</span>${unter || auf ? `<span class="l-unter">${unter || "Auf deiner Liste"}</span>` : ""}</span>${g ? `<span class="dua-stand">${I("haken")}<span class="nur-vorlesen">Gelernt</span></span>` : ""}${I("weiter")}</button>`;
+  return `<button type="button" class="l-zeile" data-geh="${ziel || "dua-"}${d.id}"><span class="l-text"><span class="l-name">${esc(d.titel)}</span>${(unter || (auf ? "Auf deiner Liste" : "")).trim() ? `<span class="l-unter">${unter || "Auf deiner Liste"}</span>` : ""}</span>${g ? `<span class="dua-stand">${I("haken")}<span class="nur-vorlesen">Gelernt</span></span>` : ""}${I("weiter")}</button>`;
 }
 function duaSuche(){
   const q = state.dq.trim().toLowerCase();
-  if (!q) return `<div class="l-liste">${window.DUAS.kategorien.map(k => `<button type="button" class="l-zeile" data-geh="duas-${k.id}"><span class="l-text"><span class="l-name">${esc(k.titel)}</span></span><span class="l-zahl">${k.items.length}</span>${I("weiter")}</button>`).join("")}</div>`;
+  const meine = [...LERN.liste(), ...LERN.gelernt()].filter((id, x, l) => LERN.finde(id) && l.indexOf(id) === x);
+  if (!q) return `${meine.length ? `<h2 class="oben">Deine Duʿās</h2><div class="l-liste">${meine.map(id => duaZeile(LERN.finde(id), "", " ")).join("")}</div><h2>Alle Themen</h2>` : ""}<div class="l-liste">${window.DUAS.kategorien.map(k => `<button type="button" class="l-zeile" data-geh="duas-${k.id}"><span class="l-text"><span class="l-name">${esc(k.titel)}</span></span><span class="l-zahl">${k.items.length}</span>${I("weiter")}</button>`).join("")}</div>`;
   const t = LERN.alle().filter(d => [d.titel, d.de, d.laut, d.nutzen || "", d.quelle].join(" ").toLowerCase().includes(q));
   return t.length ? `<div class="l-liste">${t.map(d => duaZeile(d)).join("")}</div>` : `<p class="lead">Keine Duʿā gefunden. Versuch ein anderes Wort, zum Beispiel „Schlaf“ oder „Reise“.</p>`;
 }
@@ -189,30 +190,37 @@ function viewDua(){
   const k = state.dkat && window.DUAS.kategorien.find(x => x.id === state.dkat);
   if (k) return `<div class="view">${zurueckLeiste("Duʿā", "dua")}<h1>${esc(k.titel)}</h1>${k.intro ? `<p class="lead">${esc(k.intro)}</p>` : ""}<div class="l-liste">${k.items.map(d => duaZeile(d)).join("")}</div></div>`;
   const offen = LERN.liste(), g = LERN.gelernt().filter(LERN.finde);
-  const kopf = `<div class="view"><h1>Duʿā</h1>${reiter([["lernen", "Auswendig lernen"], ["alle", "Alle Duʿās"]], state.dliste, "data-dliste")}`;
+  const kopf = `<div class="view"><h1>Duʿā</h1>${reiter([["alle", "Lesen"], ["lernen", "Auswendig lernen"]], state.dliste, "data-dliste")}`;
   if (state.dliste === "lernen") {
     const heute = LERN.faellig(), [jetzt, ...danach] = offen, f = jetzt && LERN.fortschritt(jetzt), d = jetzt && LERN.finde(jetzt);
     return `${kopf}
       ${heute.length ? `<h2 class="oben">Heute wiederholen</h2><div class="l-liste">${heute.map(id => duaZeile(LERN.finde(id), "wieder-", "Kannst du sie noch?")).join("")}</div>` : ""}
       ${d ? `<section class="jetzt-lernen"><p class="z-klein">${f.i || f.j ? "Hier geht es weiter" : "Hier geht es los"}</p><h2>${esc(d.titel)}</h2>
         ${f.n > 1 ? `<div class="abschnitte" aria-hidden="true">${d.teile.map((_, k) => `<span><span style="width:${k < f.i ? 100 : k === f.i && f.j ? 50 : 0}%"></span></span>`).join("")}</div>` : ""}<p class="audio-note">${f.text}</p>
-        <button type="button" class="audio-btn" data-geh="ueben-${d.id}">${f.i || f.j ? "Weiterlernen" : "Anfangen"}</button>${d.eigen && !AUD.hatTon(d) ? `<div class="ton-fehlt">${AUD.tonFehlt(d)}</div>` : ""}</section>`
-        : `<p class="lead">Du hast gerade keine Duʿā zum Lernen. Such dir unter „Alle Duʿās“ eine aus und tippe auf „Auswendig lernen“.</p>`}
+        <button type="button" class="audio-btn" data-geh="ueben-${d.id}">${f.i || f.j ? "Weiterlernen" : "Anfangen"}</button><button type="button" class="audio-btn ghost" data-geh="dua-${d.id}">Nur lesen</button>${d.eigen && !AUD.hatTon(d) ? `<div class="ton-fehlt">${AUD.tonFehlt(d)}</div>` : ""}</section>`
+        : `<p class="lead">Du hast gerade keine Duʿā zum Lernen. Such dir unter „Lesen“ eine aus und tippe oben auf „Lernen“.</p>`}
       ${danach.length ? `<h2>Danach</h2><div class="l-liste">${danach.map(id => duaZeile(LERN.finde(id), "ueben-", LERN.fortschritt(id).text)).join("")}</div>` : ""}
       ${g.length ? `<h2>Kann ich auswendig</h2><div class="l-liste">${g.map(id => duaZeile(LERN.finde(id), "", LERN.wann(id))).join("")}</div>` : ""}</div>`;
   }
   return `${kopf}${suchfeld("d-q", "Duʿā suchen", state.dq)}<div id="dua-list">${duaSuche()}</div>
     <details class="seite-mehr"><summary>So liest du die Lautschrift${I("plus")}</summary><p>${esc(window.DUAS.intro[1].replace("Lese-Hilfe zur Lautschrift: ", ""))}</p></details></div>`;
 }
+// Leseseite: die ganze Duʿā an einem Stück, getrennt vom Auswendiglernen
 function viewEineDua(d){
   const g = LERN.gelernt().includes(d.id), auf = LERN.liste().includes(d.id), kat = window.DUAS.kategorien.find(k => k.items.includes(d));
-  return `<div class="view">${zurueckLeiste(kat.titel, "duas-" + kat.id)}<h1>${esc(d.titel)}</h1>
-    <div class="knoepfe"><button type="button" class="audio-btn" data-lernen="${d.id}">Auswendig lernen</button>${AUD.duaActions(d)}</div>
-    ${LERN.satzliste(d)}
-    ${d.wdh ? `<p class="dua-wdh">${esc(d.wdh)}</p>` : ""}${d.nutzen ? `<p class="dua-nutzen">${esc(d.nutzen)}</p>` : ""}<p class="audio-note">${esc(d.quelle)}</p>
-    <div class="knoepfe">${auf ? `<button type="button" class="textknopf" data-liste-weg="${d.id}">Nicht mehr lernen</button>` : ""}<button type="button" class="textknopf" data-learn="${d.id}">${g ? "Nicht mehr als gelernt markieren" : "Kann ich schon"}</button></div></div>`;
+  const s = LERN.saetze(d), ganz = f => esc(s.map(x => x[f]).join(" ")), arab = lies("kik-lese-art", "deutsch") === "arabisch", x = kat.items.indexOf(d), vor = kat.items[x - 1], nach = kat.items[x + 1];
+  return `<div class="view dua-lesen${d.laut.length < 170 ? " kurz" : ""}"><div class="leiste"><button type="button" class="rund" data-zurueck="duas-${kat.id}" aria-label="Zurück">${I("zurueck")}</button><span class="leiste-titel">${esc(kat.titel)}</span><button type="button" class="leiste-knopf" data-lernen="${d.id}">Lernen</button></div>
+    <h1>${esc(d.titel)}</h1>
+    ${reiter([["deutsch", "Mit Übersetzung"], ["arabisch", "Nur Arabisch"]], arab ? "arabisch" : "deutsch", "data-lese-art")}
+    <p class="dua-ar" lang="ar">${esc(d.arab).replace(/\s*۝/g, '\u00a0<span class="verszahl">۝</span>')}</p>${arab ? "" : `<p class="dua-laut">${ganz("laut")}</p><p class="dua-de">${ganz("de")}</p>`}
+    ${d.wdh ? `<p class="dua-wdh">${esc(d.wdh)}</p>` : ""}<div class="knoepfe">${AUD.duaActions(d)}</div>
+    ${d.nutzen ? `<p class="dua-nutzen">${esc(d.nutzen)}</p>` : ""}<p class="audio-note">${esc(d.quelle)}</p>
+    ${s.length > 1 ? `<details class="seite-mehr"><summary>Satz für Satz${I("plus")}</summary>${LERN.satzliste(d)}</details>` : ""}
+    <div class="knoepfe">${auf ? `<button type="button" class="textknopf" data-liste-weg="${d.id}">Nicht mehr lernen</button>` : ""}<button type="button" class="textknopf" data-learn="${d.id}">${g ? "Nicht mehr als gelernt markieren" : "Kann ich schon"}</button></div>
+    <div class="blaettern">${vor ? `<button type="button" data-geh="dua-${vor.id}">${I("zurueck")}${esc(vor.titel)}</button>` : "<span></span>"}${nach ? `<button type="button" data-geh="dua-${nach.id}">${esc(nach.titel)}${I("weiter")}</button>` : "<span></span>"}</div></div>`;
 }
 function bindDua(root){
+  root.querySelectorAll("[data-lese-art]").forEach(b => { b.onclick = () => { merke("kik-lese-art", b.dataset.leseArt); neuZeichnen(); }; });
   const neu = f => b => { b.onclick = () => { f(b); neuZeichnen(); }; };
   root.querySelectorAll("[data-dliste]").forEach(b => { b.onclick = () => { state.dliste = b.dataset.dliste; render(); scrollTo(0, 0); }; });
   root.querySelectorAll("[data-lernen]").forEach(b => { b.onclick = () => { LERN.aufListe(b.dataset.lernen); geh("ueben-" + b.dataset.lernen); }; });

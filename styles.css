@@ -177,6 +177,13 @@ details[open]>summary>.i:last-child{transform:rotate(45deg)}
 .dua-wdh{font-weight:600}
 .dua-nutzen{color:var(--muted)}
 .knoepfe{margin-top:16px}
+.dua-lesen .dua-ar{font-size:clamp(1.9rem,7.8vw,2.5rem);line-height:2.05;margin:26px 0 20px}
+.dua-lesen .dua-laut{font-size:1.14rem;line-height:1.65;margin-bottom:16px}
+.dua-lesen .dua-nutzen{margin-top:24px}
+.dua-lesen.kurz :is(.dua-ar,.dua-laut,.dua-de,.dua-wdh){text-align:center;text-wrap:balance}.dua-lesen.kurz .knoepfe{justify-content:center}
+.dua-lesen .satzliste .dua-ar{text-align:right;font-size:1.7rem;margin:0 0 12px}.dua-lesen .satzliste :is(.dua-laut,.dua-de){text-align:left;font-size:1.06rem}
+.jetzt-lernen>.ghost{margin-top:10px}
+#dua-list>.oben{margin-top:22px}.dua-lesen .leiste-titel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .satzliste{list-style:none;margin:14px 0 26px;padding:0}
 .satz-zeile{display:flex;gap:14px;padding:20px 0 6px;border-bottom:1px solid var(--line)}
 .satz-zeile>div{flex:1;min-width:0}

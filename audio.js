@@ -233,7 +233,7 @@ audio.addEventListener("error", () => {
     : "Die Aufnahme konnte nicht geladen werden. Prüfe deine Internetverbindung.");
   playing = false; updateUI(false);
 });
-audio.addEventListener("pause", () => { if (laedt) return; playing = false; updateUI(false); });
+audio.addEventListener("pause", () => { if (laedt || !audio.paused) return; playing = false; updateUI(false); });
 audio.addEventListener("play", () => { if (laedt) return; playing = true; updateUI(false); });
 
 function playVerses(list, start){ queue = list; playIndex(start || 0); }
@@ -429,7 +429,7 @@ function verseActions(s, v){
 }
 function duaActions(d){
   if (!hatTon(d)) return tonFehlt(d);
-  return `<button type="button" class="audio-btn ghost" data-play-dua="${d.id}">${I("spielen")}${d.teile.length > 1 ? "Alles anhören" : "Anhören"}</button>${istEigen(d) ? `<button type="button" class="textknopf" data-eigen-weg="${d.id}">Aufnahme entfernen</button>` : ""}`;
+  return `<button type="button" class="audio-btn ghost" data-play-dua="${d.id}">${I("spielen")}Anhören</button>${istEigen(d) ? `<button type="button" class="textknopf" data-eigen-weg="${d.id}">Aufnahme entfernen</button>` : ""}`;
 }
 function banner(){
   if (AUDIO_OK) return "";

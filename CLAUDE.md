@@ -41,7 +41,7 @@ Ohne `bauen.py` bleibt die Versionsnummer gleich und installierte Apps bekommen 
 
 - Nichts von fremden Servern nachladen, was die App zum Starten braucht. Nur Ton kommt von außen (everyayah.com, hisnmuslim.com).
 - Diese Speicher-Namen nie umbenennen, daran hängen Fortschritt und bis zu 900 MB gespeicherter Ton: `kik-done`, `kik-dua-learned`, `kik-dua-liste`, `kik-dua-satz`, `kik-dua-stufe`, `kik-dua-wdh`, `kik-koran-seite`, `kik-lesestelle`, `kik-lese-art`, `kik-letzte`, `kik-qibla-ort`, Cache `kik-audio-alafasy64-v1`, Cache `kik-eigene-ton-v1`. Neue Lernstände auch in `fortschritt.js` (`sammle`, `einspielen`) aufnehmen.
-- Hash-Ziele bleiben gültig: `#sure-2` (nur Verse lesen, Vorbild quran.com), `#l-112` (Lektion mit Erklärung), `#dua-ko22`, `#ueben-ve11`, `#wieder-ve11`, `#duas-koran`, `#suren`, `#qibla`, `#kompass`, `#offline`, `#sichern`.
+- Hash-Ziele bleiben gültig: `#sure-2` (nur Verse lesen, Vorbild quran.com), `#l-112` (Lektion mit Erklärung), `#dua-ko22` (ganze Duʿā lesen), `#ueben-ve11`, `#wieder-ve11`, `#duas-koran`, `#suren`, `#qibla`, `#kompass`, `#offline`, `#sichern`.
 - Koranverse nie abtippen, sondern aus `suratext.js` nehmen. Hadithe mit Werk und Nummer; umstrittene oder schwache Überlieferungen offen kennzeichnen.
 - Gestaltung: tiefgrüner Grund, Gold als einzige Akzentfarbe, Listen auf runden Flächen, keine Kästen in Kästen. Lesetext ruhig und groß. Keine Emojis, Symbole aus `icons.js`.
 
