@@ -56,7 +56,7 @@ function bind(root, neu){
 const LISTEN = ["kik-done", "kik-dua-learned", "kik-dua-liste"], VORSATZ = "KORANSTAND1.";
 function sammle(){
   const o = {art: "koran-lernstand", version: 1, zeit: Date.now(), daten: {}};
-  [...LISTEN, "kik-dua-satz", "kik-koran-seite", "kik-letzte"].forEach(k => { const v = lies(k, null); if (v !== null) o.daten[k] = v; });
+  [...LISTEN, "kik-dua-satz", "kik-dua-stufe", "kik-dua-wdh", "kik-koran-seite", "kik-lesestelle", "kik-letzte"].forEach(k => { const v = lies(k, null); if (v !== null) o.daten[k] = v; });
   return o;
 }
 const code = () => VORSATZ + btoa(unescape(encodeURIComponent(JSON.stringify(sammle()))));
@@ -76,7 +76,11 @@ function einspielen(text){
   merke("kik-done", vereint("kik-done")); merke("kik-dua-learned", gel);
   if (Array.isArray(d["kik-dua-liste"])) merke("kik-dua-liste", (hatListe ? vereint("kik-dua-liste") : liste("kik-dua-liste")).filter(x => !gel.includes(x)));
   const satz = d["kik-dua-satz"], hier = lies("kik-dua-satz", {});
-  if (satz && typeof satz === "object") { Object.keys(satz).filter(id).forEach(k => { if (Number.isInteger(satz[k]) && satz[k] > (hier[k] || 0)) hier[k] = satz[k]; }); merke("kik-dua-satz", hier); }
+  if (satz && typeof satz === "object") { Object.keys(satz).filter(id).forEach(k => { if (Number.isInteger(satz[k]) && satz[k] > (hier[k] || 0)) { hier[k] = satz[k]; const j = (d["kik-dua-stufe"] || {})[k], st = lies("kik-dua-stufe", {}); if (Number.isInteger(j) && j > 0) st[k] = j; else delete st[k]; merke("kik-dua-stufe", st); } }); merke("kik-dua-satz", hier); }
+  const w = d["kik-dua-wdh"], wh = lies("kik-dua-wdh", {});
+  if (w && typeof w === "object") { Object.keys(w).filter(id).forEach(k => { const x = w[k]; if (x && Number.isInteger(x.stufe) && /^\d{4}-\d\d-\d\d$/.test(x.faellig) && (!wh[k] || x.stufe > wh[k].stufe)) wh[k] = {stufe: x.stufe, faellig: x.faellig}; }); merke("kik-dua-wdh", wh); }
+  const lese = d["kik-lesestelle"], da = lies("kik-lesestelle", {});
+  if (lese && typeof lese === "object") { Object.keys(lese).forEach(k => { if (/^\d{1,3}$/.test(k) && Number.isInteger(lese[k]) && !da[k]) da[k] = lese[k]; }); merke("kik-lesestelle", da); }
   const s = d["kik-koran-seite"], h = stand();
   if (s && gueltig(s.seite) && (!h || (+s.zeit || 0) > h.zeit)) merke("kik-koran-seite", {seite: s.seite, zeit: +s.zeit || 0, khatm: Number.isInteger(s.khatm) ? s.khatm : 0});
   if (id(d["kik-letzte"]) && !lies("kik-letzte", null)) merke("kik-letzte", d["kik-letzte"]);

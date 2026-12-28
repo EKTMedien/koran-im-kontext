@@ -8,7 +8,7 @@ const LEKTIONEN_ALLE = ["LEKTIONEN","LEKTIONEN2","LEKTIONEN3","LEKTIONEN4","LEKT
 LEKTIONEN_ALLE.forEach(l => { const s = window.SUREN.find(x => x.n === l.sure); if (s) s.name = l.name; });
 const AUD = window.KIK_AUDIO, LERN = window.KIK_LERNEN, QIB = window.KIK_QIBLA, BUCH = window.KIK_BUCH, FORT = window.KIK_FORTSCHRITT, I = window.ICON;
 
-const state = {view: "start", lesson: null, ueben: null, dua: null, dkat: null, sort: "buch", ort: "alle", q: "", gq: "", dq: "", dliste: "lernen"};
+const state = {view: "start", lesson: null, sure: null, ueben: null, wieder: false, dua: null, dkat: null, sort: "buch", ort: "alle", q: "", gq: "", dq: "", dliste: "lernen"};
 window.state = state;
 const MENUE = [
   {id: "start", label: "Start", icon: "start", views: ["start"]},
@@ -46,7 +46,7 @@ function kompassZeile(){
   return `<button type="button" class="zeile" data-kompass><span class="z-text"><span class="z-klein">Gebetsrichtung</span><span class="z-gross">Kompass öffnen</span>${r ? `<span class="z-unter">${esc(r)}</span>` : ""}</span>${I("kompass")}</button>`;
 }
 function viewStart(){
-  const offen = LERN.liste(), dua = offen.length ? LERN.finde(offen[0]) : null;
+  const offen = LERN.liste(), dua = offen.length ? LERN.finde(offen[0]) : null, heute = LERN.faellig();
   return `<div class="view start"><h1 class="s-titel">${APP_NAME}</h1>
     <div class="buch" id="buch" role="button" tabindex="0" aria-label="Koran aufschlagen">
       <div class="buch-ersatz" aria-hidden="true"><span>القرآن<br>الكريم</span></div></div>
@@ -54,7 +54,7 @@ function viewStart(){
       <div id="s-koran">${koranZeile()}</div>
       <div id="s-gebet">${gebetZeile()}</div>
       ${kompassZeile()}
-      ${dua ? zeile("ueben-" + dua.id, "Duʿā auswendig lernen", esc(dua.titel), LERN.fortschritt(dua.id).text) : zeile("dua", "Duʿā", "Duʿā aussuchen", "Und Satz für Satz auswendig lernen")}
+      ${dua ? zeile("ueben-" + dua.id, "Duʿā auswendig lernen", esc(dua.titel), LERN.fortschritt(dua.id).text) : heute.length ? zeile("wieder-" + heute[0], "Heute wiederholen", esc(LERN.finde(heute[0]).titel), "Kannst du sie noch?") : zeile("dua", "Duʿā", "Duʿā aussuchen", "Und Satz für Satz auswendig lernen")}
     </div></div>`;
 }
 let startUhr = null;
@@ -92,8 +92,8 @@ function surenListe(){
   const l = window.SUREN.filter(s => (state.ort === "alle" || s.ort === state.ort) && (!q || s.name.toLowerCase().includes(q) || s.de.toLowerCase().includes(q) || String(s.n) === q));
   l.sort(state.sort === "offb" ? (a, b) => a.o - b.o : (a, b) => a.n - b.n);
   if (!l.length) return `<p class="lead">Keine Sure gefunden. Such nach dem Namen oder der Nummer.</p>`;
-  return l.map(s => `<button type="button" class="l-zeile hoch" data-geh="l${s.n}"><span class="l-nr">${state.sort === "offb" ? s.o : s.n}</span>
-    <span class="l-text"><span class="l-name">${esc(s.name)}</span><span class="l-unter">${esc(s.de)} · ${s.v} Verse · ${s.ort} · ${state.sort === "offb" ? "Sure " + s.n : s.o + ". Offenbarung"}</span><span class="l-thema">${esc(s.t)}</span></span><span class="l-ar">${esc(s.arab)}</span></button>`).join("");
+  return l.map(s => `<button type="button" class="l-zeile" data-geh="sure-${s.n}"><span class="l-nr">${state.sort === "offb" ? s.o : s.n}</span>
+    <span class="l-text"><span class="l-name">${esc(s.name)}</span><span class="l-unter">${esc(s.de)} · ${s.v} Verse</span></span><span class="l-ar">${esc(s.arab)}</span></button>`).join("");
 }
 function viewSuren(){
   const wahl = (id, werte, an) => `<select id="${id}" aria-label="${id === "s-sort" ? "Reihenfolge" : "Offenbarungsort"}">${werte.map(([v, t]) => `<option value="${v}" ${an === v ? "selected" : ""}>${t}</option>`).join("")}</select>`;
@@ -119,10 +119,10 @@ function viewLektion(l){
   return `<div class="view lesen">${zurueckLeiste(l.name, "suren")}
     <header class="l-kopf"><p class="l-kopf-ar">${esc(l.arab)}</p><h1>${esc(l.name)}</h1><p class="lead">${esc(l.de)}</p>
       <p class="audio-note">Lektion ${l.offb} · Sure ${l.sure} · ${l.verse} Verse · ${l.ort}</p></header>
-    <nav class="sprung" aria-label="Abschnitte">${abschnitte.map(([id, t]) => `<button type="button" data-sprung="a-${id}">${t}</button>`).join("")}</nav>
+    <nav class="sprung" aria-label="Abschnitte">${abschnitte.map(([id, t]) => `<button type="button" ${id === "sure" ? `data-geh="sure-${l.sure}"` : `data-sprung="a-${id}"`}>${t}</button>`).join("")}</nav>
     <p class="einstieg">${esc(l.kurz)}</p>
     <figure class="leitvers"><p class="ar">${esc(l.schluessel.arab)}</p><figcaption>„${esc(l.schluessel.ueb)}“<cite>Koran ${esc(l.schluessel.ref)}</cite></figcaption></figure>
-    <section id="a-sure"><h2>Die ganze Sure</h2>${suraText(l)}</section>
+    <button type="button" class="audio-btn sure-lesen" data-geh="sure-${l.sure}">${I("koran")}Sure lesen</button>
     <section id="a-kontext"><h2>Kontext und Zeit</h2><p class="lead">${esc(l.zeit)}</p>${l.kontext.map(p => `<p>${esc(p)}</p>`).join("")}
       <h3>Offenbarungsanlässe</h3>${l.asbab.map(a => typeof a === "string" ? `<p>${esc(a)}</p>` : zitat(a.text, a.quelle)).join("")}</section>
     <section id="a-begriffe"><h2>Arabische Schlüsselbegriffe</h2><dl class="begriffe">${l.begriffe.map(b => `<div><dt><span>${esc(b.tr)}</span><span class="ar">${esc(b.arab)}</span></dt><dd>${esc(b.erkl)}<span class="wurzel">Wurzel ${esc(b.wurzel)}</span></dd></div>`).join("")}</dl></section>
@@ -134,13 +134,44 @@ function viewLektion(l){
     <div class="blaettern">${vor ? `<button type="button" data-geh="l${vor.sure}">${I("zurueck")}${esc(vor.name)}</button>` : `<button type="button" data-geh="grundlagen">${I("zurueck")}Grundlagen</button>`}
       ${nach ? `<button type="button" data-geh="l${nach.sure}">${esc(nach.name)}${I("weiter")}</button>` : "<span></span>"}</div></div>`;
 }
-function suraText(l){
-  const v = (window.SURATEXT || {})[l.sure]; if (!v) return "";
-  return `${AUD.suraToolbar(l.sure)}<details class="sura-text" data-sura="${l.sure}"${v.length <= 22 ? " open" : ""}><summary>Alle ${v.length} Verse${I("plus")}</summary>
-    ${l.sure !== 1 && l.sure !== 9 ? `<p class="sura-basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>` : ""}
-    ${v.map(x => `<div class="verse-item" data-vk="${l.sure}:${x.n}"><p class="ar">${esc(x.a)}</p><p class="de"><span class="nr">${x.n}</span>${esc(x.d)}</p>${AUD.verseActions(l.sure, x.n)}</div>`).join("")}
-    <p class="audio-note">Übersetzung: Bubenheim und Elyas</p></details>`;
+/* ───────── Sure lesen: nur die Verse, eigene Seite ───────── */
+const ZIFFERN = "٠١٢٣٤٥٦٧٨٩";
+const lesestelle = n => { const v = lies("kik-lesestelle", {})[n], s = window.SUREN.find(x => x.n === n); return Number.isInteger(v) && v > 1 && v < s.v ? v : 0; };
+function viewSure(n){
+  const s = window.SUREN.find(x => x.n === n), v = (window.SURATEXT || {})[n] || [], arab = lies("kik-lese-art", "deutsch") === "arabisch", ab = lesestelle(n);
+  const nachbar = (x, seite) => x ? `<button type="button" data-geh="sure-${x.n}">${seite < 0 ? I("zurueck") : ""}${esc(x.name)}${seite > 0 ? I("weiter") : ""}</button>` : "<span></span>";
+  return `<div class="view lesesure"><div class="leiste"><button type="button" class="rund" data-zurueck="suren" aria-label="Zurück">${I("zurueck")}</button><span class="leiste-titel">${n}. ${esc(s.name)}</span><button type="button" class="leiste-knopf" data-geh="l${n}">Erklärung</button></div>
+    <header class="l-kopf"><h1><span class="l-kopf-ar" lang="ar">سورة ${esc(s.arab)}</span><span class="nur-vorlesen">${esc(s.name)}</span></h1><p class="lead">${esc(s.de)} · ${s.v} Verse</p></header>
+    ${reiter([["deutsch", "Mit Übersetzung"], ["arabisch", "Nur Arabisch"]], arab ? "arabisch" : "deutsch", "data-lese-art")}
+    ${AUD.suraToolbar(n)}
+    ${ab ? `<button type="button" class="zeile" data-weiter-vers="${ab}"><span class="z-text"><span class="z-klein">Hier warst du zuletzt</span><span class="z-gross">Weiter bei Vers ${ab}</span></span>${I("weiter")}</button>` : ""}
+    ${n !== 1 && n !== 9 ? `<p class="sura-basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>` : ""}
+    ${arab ? `<p class="fliesstext" lang="ar">${v.map(x => `<span data-vk="${n}:${x.n}">${esc(x.a)}\u00a0<span class="verszahl" aria-label="Vers ${x.n}">﴿${String(x.n).replace(/\d/g, z => ZIFFERN[z])}﴾</span></span>`).join(" ")}</p>`
+      : `${v.map(x => `<div class="verse-item" data-vk="${n}:${x.n}"><div class="vers-kopf"><span class="nr">${n}:${x.n}</span>${AUD.verseActions(n, x.n)}</div><p class="ar" lang="ar">${esc(x.a)}</p><p class="de">${esc(x.d)}</p></div>`).join("")}<p class="audio-note">Übersetzung: Bubenheim und Elyas</p>`}
+    <div class="blaettern">${nachbar(window.SUREN.find(x => x.n === n - 1), -1)}${nachbar(window.SUREN.find(x => x.n === n + 1), 1)}</div></div>`;
 }
+function bindSure(root, n){
+  root.querySelectorAll("[data-lese-art]").forEach(b => { b.onclick = () => { const v = obersterVers(); merke("kik-lese-art", b.dataset.leseArt); render(); if (v > 1) zuVers(n, v); else scrollTo(0, 0); }; });
+  root.querySelectorAll("[data-weiter-vers]").forEach(b => { b.onclick = () => zuVers(n, +b.dataset.weiterVers); });
+}
+const leisteUnten = () => { const l = document.querySelector(".lesesure .leiste"); return l ? l.getBoundingClientRect().bottom : 0; };
+function zuVers(n, v){ const x = document.querySelector(`[data-vk="${n}:${v}"]`); if (x) scrollTo(0, scrollY + x.getClientRects()[0].top - leisteUnten() - 12); }
+function obersterVers(){
+  const x = document.querySelectorAll(".lesesure [data-vk]"), oben = leisteUnten() + 20; let a = 0, b = x.length - 1;
+  while (a < b) { const m = (a + b) >> 1; if (x[m].getBoundingClientRect().bottom > oben) b = m; else a = m + 1; }
+  return a + 1;
+}
+// Merkt sich beim Lesen den obersten Vers. Ganz am Anfang nicht, sonst ginge die alte Stelle beim Öffnen verloren.
+let leseUhr = null;
+addEventListener("scroll", () => {
+  if (!state.sure || leseUhr) return;
+  leseUhr = setTimeout(() => {
+    leseUhr = null; if (!state.sure || !document.querySelector(".lesesure")) return;
+    const v = obersterVers(), l = lies("kik-lesestelle", {}), ende = innerHeight + scrollY >= document.documentElement.scrollHeight - 60;
+    if (ende) delete l[state.sure]; else if (v > 1) l[state.sure] = v; else return;
+    merke("kik-lesestelle", l);
+  }, 300);
+}, {passive: true});
 function fertigLeiste(id){
   const f = erledigt().includes(id);
   return `<div class="fertig-leiste"><p>${f ? "Geschafft. Kannst du sie jemandem in drei Sätzen erklären?" : "Kannst du das jemandem in drei Sätzen erklären? Dann hak es ab."}</p>
@@ -164,11 +195,18 @@ function viewDua(){
   const k = state.dkat && window.DUAS.kategorien.find(x => x.id === state.dkat);
   if (k) return `<div class="view">${zurueckLeiste("Duʿā", "dua")}<h1>${esc(k.titel)}</h1>${k.intro ? `<p class="lead">${esc(k.intro)}</p>` : ""}<div class="l-liste">${k.items.map(d => duaZeile(d)).join("")}</div></div>`;
   const offen = LERN.liste(), g = LERN.gelernt().filter(LERN.finde);
-  const kopf = `<div class="view"><h1>Duʿā</h1>${reiter([["lernen", "Noch zu lernen"], ["alle", "Alle Duʿās"]], state.dliste, "data-dliste")}`;
-  if (state.dliste === "lernen") return `${kopf}
-    ${offen.length ? `<div class="l-liste">${offen.map(id => duaZeile(LERN.finde(id), "ueben-", LERN.fortschritt(id).text)).join("")}</div>`
-      : `<p class="lead">Deine Liste ist leer. Such dir unter „Alle Duʿās“ eine aus und tippe auf „Auswendig lernen“.</p>`}
-    ${g.length ? `<h2>Gelernt</h2><div class="l-liste">${g.map(id => duaZeile(LERN.finde(id))).join("")}</div>` : ""}</div>`;
+  const kopf = `<div class="view"><h1>Duʿā</h1>${reiter([["lernen", "Auswendig lernen"], ["alle", "Alle Duʿās"]], state.dliste, "data-dliste")}`;
+  if (state.dliste === "lernen") {
+    const heute = LERN.faellig(), [jetzt, ...danach] = offen, f = jetzt && LERN.fortschritt(jetzt), d = jetzt && LERN.finde(jetzt);
+    return `${kopf}
+      ${heute.length ? `<h2 class="oben">Heute wiederholen</h2><div class="l-liste">${heute.map(id => duaZeile(LERN.finde(id), "wieder-", "Kannst du sie noch?")).join("")}</div>` : ""}
+      ${d ? `<section class="jetzt-lernen"><p class="z-klein">${f.i || f.j ? "Hier geht es weiter" : "Hier geht es los"}</p><h2>${esc(d.titel)}</h2>
+        ${f.n > 1 ? `<div class="abschnitte" aria-hidden="true">${d.teile.map((_, k) => `<span><span style="width:${k < f.i ? 100 : k === f.i && f.j ? 50 : 0}%"></span></span>`).join("")}</div>` : ""}<p class="audio-note">${f.text}</p>
+        <button type="button" class="audio-btn" data-geh="ueben-${d.id}">${f.i || f.j ? "Weiterlernen" : "Anfangen"}</button></section>`
+        : `<p class="lead">Du hast gerade keine Duʿā zum Lernen. Such dir unter „Alle Duʿās“ eine aus und tippe auf „Auswendig lernen“.</p>`}
+      ${danach.length ? `<h2>Danach</h2><div class="l-liste">${danach.map(id => duaZeile(LERN.finde(id), "ueben-", LERN.fortschritt(id).text)).join("")}</div>` : ""}
+      ${g.length ? `<h2>Kann ich auswendig</h2><div class="l-liste">${g.map(id => duaZeile(LERN.finde(id), "", LERN.wann(id))).join("")}</div>` : ""}</div>`;
+  }
   return `${kopf}${suchfeld("d-q", "Duʿā suchen", state.dq)}<div id="dua-list">${duaSuche()}</div>
     <details class="seite-mehr"><summary>So liest du die Lautschrift${I("plus")}</summary><p>${esc(window.DUAS.intro[1].replace("Lese-Hilfe zur Lautschrift: ", ""))}</p></details></div>`;
 }
@@ -178,7 +216,7 @@ function viewEineDua(d){
     <div class="knoepfe"><button type="button" class="audio-btn" data-lernen="${d.id}">Auswendig lernen</button>${AUD.duaActions(d)}</div>
     ${LERN.satzliste(d)}
     ${d.wdh ? `<p class="dua-wdh">${esc(d.wdh)}</p>` : ""}${d.nutzen ? `<p class="dua-nutzen">${esc(d.nutzen)}</p>` : ""}<p class="audio-note">${esc(d.quelle)}</p>
-    <div class="knoepfe">${auf ? `<button type="button" class="textknopf" data-liste-weg="${d.id}">Von „Noch zu lernen“ nehmen</button>` : ""}<button type="button" class="textknopf" data-learn="${d.id}">${g ? "Nicht mehr als gelernt markieren" : "Kann ich schon"}</button></div></div>`;
+    <div class="knoepfe">${auf ? `<button type="button" class="textknopf" data-liste-weg="${d.id}">Nicht mehr lernen</button>` : ""}<button type="button" class="textknopf" data-learn="${d.id}">${g ? "Nicht mehr als gelernt markieren" : "Kann ich schon"}</button></div></div>`;
 }
 function bindDua(root){
   const neu = f => b => { b.onclick = () => { f(b); neuZeichnen(); }; };
@@ -228,12 +266,13 @@ const viewOffline = () => AUD.viewOffline().replace('<div class="view">', `<div 
 /* ───────── Navigation ───────── */
 const VIEWS = {start: viewStart, pfad: viewPfad, suren: viewSuren, dua: viewDua, qibla: () => QIB.view(), kompass: viewKompass, sichern: viewSichern, mehr: viewMehr, brenn: viewBrenn, glossar: viewGlossar, quellen: viewQuellen, offline: viewOffline};
 function setzeZiel(h){
-  h = h === "gebet" ? "qibla" : h; state.lesson = null; state.ueben = null; state.dua = null; state.dkat = null;
-  const u = /^ueben-([a-z]+\d+)$/.exec(h), d = /^dua-([a-z]+\d+)$/.exec(h), l = /^l-?(\d+)$/.exec(h), k = /^duas-([a-z-]+)$/.exec(h);
-  if (u && LERN.finde(u[1])) { state.view = "dua"; state.ueben = u[1]; }
+  h = h === "gebet" ? "qibla" : h; state.lesson = null; state.sure = null; state.ueben = null; state.dua = null; state.dkat = null;
+  const u = /^(ueben|wieder)-([a-z]+\d+)$/.exec(h), d = /^dua-([a-z]+\d+)$/.exec(h), l = /^l-?(\d+)$/.exec(h), k = /^duas-([a-z-]+)$/.exec(h), s = /^sure-(\d+)$/.exec(h);
+  if (u && LERN.finde(u[2])) { state.view = "dua"; state.ueben = u[2]; state.wieder = u[1] === "wieder"; }
   else if (d && LERN.finde(d[1])) { state.view = "dua"; state.dua = d[1]; }
   else if (k && window.DUAS.kategorien.some(x => x.id === k[1])) { state.view = "dua"; state.dkat = k[1]; state.dliste = "alle"; }
   else if (l && lektionVon("l" + l[1])) { state.view = "suren"; state.lesson = "l" + l[1]; }
+  else if (s && window.SUREN.some(x => x.n === +s[1])) { state.view = "suren"; state.sure = +s[1]; }
   else if (h === "grundlagen") { state.view = "mehr"; state.lesson = h; }
   else state.view = VIEWS[h] ? h : "start";
   if (state.lesson) merke("kik-letzte", state.lesson);
@@ -262,12 +301,13 @@ function menue(){
 function render(){
   clearInterval(startUhr); BUCH.verlasse(); QIB.leave();
   document.body.classList.toggle("im-ueben", !!state.ueben);
-  const main = el("main"), l = state.lesson && lektionVon(state.lesson), rein = !state.lesson && !state.ueben;
-  main.innerHTML = state.ueben ? LERN.view(state.ueben) : state.lesson === "grundlagen" ? viewGrundlagen() : l ? viewLektion(l) : VIEWS[state.view]();
+  const main = el("main"), l = state.lesson && lektionVon(state.lesson), rein = !state.lesson && !state.ueben && !state.sure;
+  main.innerHTML = state.ueben ? LERN.view(state.ueben, state.wieder) : state.lesson === "grundlagen" ? viewGrundlagen() : l ? viewLektion(l) : state.sure ? viewSure(state.sure) : VIEWS[state.view]();
   menue(); bindGeh(main); AUD.bind(main);
-  if (state.ueben) { LERN.bind(main, state.ueben, () => { state.dliste = "lernen"; zurueck("dua"); }); return; }
+  if (state.ueben) { LERN.bind(main, state.ueben, () => { state.dliste = "lernen"; zurueck("dua"); }, state.wieder); return; }
   main.querySelectorAll("[data-done]").forEach(b => { b.onclick = () => { toggleErledigt(b.dataset.done); neuZeichnen(); }; });
   main.querySelectorAll("[data-sprung]").forEach(b => { b.onclick = () => el(b.dataset.sprung).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); });
+  if (state.sure) bindSure(main, state.sure);
   if (rein && state.view === "start") bindStart(main);
   if (rein && state.view === "dua") bindDua(main);
   if (rein && state.view === "suren") { const k = () => FORT.bind(el("k-stand"), () => { el("k-stand").innerHTML = FORT.block(); bindGeh(el("k-stand")); k(); }); k(); }

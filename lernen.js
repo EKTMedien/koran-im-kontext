@@ -1,4 +1,5 @@
-// Duʿā lernen, immer ein Satz auf einmal. Jeder Satz lässt sich einzeln anhören, wiederholen und verdecken.
+// Duʿā auswendig lernen, eine Aufgabe pro Bildschirm. Je Satz: hören, Lücken, Wörter ordnen, aus dem Kopf, mit den
+// Sätzen davor verbinden. Die Hilfen werden dabei immer weniger. Danach kommt jede Duʿā nach 1, 3, 7, 14, 30 und 60 Tagen wieder.
 // d.teile enthält je Satz [Wortende arabisch, Wortende Lautschrift, Wortende deutsch], d.ton die Stelle auf der Aufnahme.
 (function(){
 "use strict";
@@ -13,14 +14,32 @@ const finde = id => alle().find(d => d.id === id);
 const gelernt = () => lies("kik-dua-learned", []);
 const liste = () => lies("kik-dua-liste", VORGABE).filter(id => !gelernt().includes(id) && finde(id));
 const setzeListe = l => merke("kik-dua-liste", l);
-const stelle = id => { const n = lies("kik-dua-satz", {})[id]; return Number.isInteger(n) && n > 0 ? Math.min(n, letzte(finde(id))) : 0; };
-function setzeStelle(id, n){ const s = lies("kik-dua-satz", {}); if (n > 0) s[id] = n; else delete s[id]; merke("kik-dua-satz", s); }
+// Stand: Satz i (i = Anzahl heißt „alles zusammen“) und darin die Aufgabe j
+function stelle(id){
+  const d = finde(id), i0 = lies("kik-dua-satz", {})[id], j0 = lies("kik-dua-stufe", {})[id];
+  const i = Number.isInteger(i0) && i0 > 0 ? Math.min(i0, letzte(d)) : 0;
+  return {i, j: Number.isInteger(j0) && j0 > 0 ? Math.min(j0, aufgaben(d, i).length - 1) : 0};
+}
+function setzeStelle(id, i, j){
+  [["kik-dua-satz", i], ["kik-dua-stufe", j || 0]].forEach(([k, n]) => { const s = lies(k, {}); if (n > 0) s[id] = n; else delete s[id]; merke(k, s); });
+}
+const TAGE = [1, 3, 7, 14, 30, 60];
+const tag = plus => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + plus); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+function plane(id, stufe){ const w = lies("kik-dua-wdh", {}); if (stufe === null) delete w[id]; else w[id] = {stufe, faellig: tag(TAGE[Math.min(stufe, TAGE.length - 1)])}; merke("kik-dua-wdh", w); }
+const termin = id => { const w = lies("kik-dua-wdh", {})[id]; return w && /^\d{4}-\d\d-\d\d$/.test(w.faellig) ? {stufe: Number.isInteger(w.stufe) ? w.stufe : 0, faellig: w.faellig} : {stufe: -1, faellig: ""}; };
+// Höchstens drei am Tag, damit es machbar bleibt
+const faellig = () => gelernt().filter(finde).filter(id => termin(id).faellig <= tag(0)).sort((x, y) => termin(x).faellig < termin(y).faellig ? -1 : 1).slice(0, 3);
+function wann(id){
+  const f = termin(id).faellig; if (f <= tag(0)) return "Heute wiederholen";
+  const t = Math.round((new Date(f + "T12:00:00") - new Date(tag(0) + "T12:00:00")) / 864e5); return t === 1 ? "Morgen wiederholen" : `Wiederholen in ${t} Tagen`;
+}
 function aufListe(id){ if (!liste().includes(id)) setzeListe([...liste(), id]); if (gelernt().includes(id)) merke("kik-dua-learned", gelernt().filter(x => x !== id)); }
 function vonListe(id){ setzeListe(liste().filter(x => x !== id)); }
 function setzeGelernt(id, ja){
   const g = gelernt().filter(x => x !== id);
   merke("kik-dua-learned", ja ? [...g, id] : g);
-  if (ja) { vonListe(id); setzeStelle(id, 0); }
+  plane(id, ja ? 0 : null);
+  if (ja) { vonListe(id); setzeStelle(id, 0, 0); }
 }
 function saetze(d){
   const klar = t => t.replace(/\s*۝\s*/g, " ").trim(); // Verszeichen ohne Nummer weglassen
@@ -30,29 +49,53 @@ function saetze(d){
 }
 // Bei mehreren Sätzen kommt am Ende noch „Alles zusammen“ als eigener Schritt.
 const letzte = d => d.teile.length > 1 ? d.teile.length : 0;
-function fortschritt(id){ const d = finde(id), n = d.teile.length, i = stelle(id); return {i, n, text: n === 1 ? "Ein Satz" : i >= n ? "Alles zusammen" : `Satz ${i + 1} von ${n}`}; }
+function fortschritt(id){ const d = finde(id), n = d.teile.length, {i, j} = stelle(id); return {i, j, n, text: n === 1 ? "Ein Satz" : i >= n ? "Alles zusammen" : `Satz ${i + 1} von ${n}`}; }
 
-/* ───────── Ein Satz pro Bildschirm ───────── */
-let verdeckt = false, wdh = false;
-const satzHtml = s => `<p class="dua-ar">${esc(s.ar)}</p><p class="dua-laut">${esc(s.laut)}</p>`;
-function view(id){
+/* ───────── Aufgaben ───────── */
+const istWort = w => /[\u0621-\u064a\u0671]/.test(w);
+// Wörter für „Reihenfolge“: höchstens sechs Kacheln, bei langen Sätzen mehrere Wörter je Kachel
+function kacheln(ar){
+  const w = []; ar.split(/\s+/).forEach(x => { if (istWort(x) || !w.length) w.push(x); else w[w.length - 1] += " " + x; });
+  const g = Math.ceil(w.length / 6), k = []; for (let i = 0; i < w.length; i += g) k.push(w.slice(i, i + g).join(" "));
+  return k;
+}
+function aufgaben(d, i){
+  if (i >= d.teile.length) return ["alles"];
+  const a = ["hoeren", "luecken"]; if (kacheln(saetze(d)[i].ar).length > 2) a.push("ordnen");
+  a.push("frei"); if (i > 0 && i < d.teile.length - 1) a.push("kette");
+  return a;
+}
+const TITEL = {hoeren: "Hör zu und sprich nach", luecken: "Sprich mit und ergänze die Lücken", ordnen: "Tippe die Wörter in der richtigen Reihenfolge an", frei: "Jetzt aus dem Kopf", alles: "Die ganze Duʿā aus dem Kopf", wieder: "Kannst du sie noch?"};
+let wdh = true, versatz = 1, gemischt = null;
+const satzHtml = s => `<p class="dua-ar" lang="ar">${esc(s.ar)}</p><p class="dua-laut">${esc(s.laut)}</p>`;
+function luecken(t){
+  let n = versatz;
+  return t.split(/\s+/).map(x => /[\u0621-\u064a\u0671a-zA-Z]/.test(x) && n++ % 2 === 1 ? `<button type="button" class="luecke" aria-label="Verdecktes Wort zeigen">${esc(x)}</button>` : esc(x)).join(" ");
+}
+function bereich(d, i, art){ const n = d.teile.length; return art === "alles" || art === "wieder" ? [0, n - 1] : art === "kette" ? [Math.max(0, i - 2), i] : [i, i]; }
+function view(id, wieder){
   const d = finde(id); if (!d) return "";
-  const s = saetze(d), n = s.length, i = stelle(id), ende = i >= letzte(d), ganz = n > 1 && i === n;
-  const pct = Math.round(100 * (i + 1) / (letzte(d) + 1)), ton = TON().hatTon(d), z = !ganz && TON().zusammen(d, i);
-  const hinweis = z ? (z[0] === 0 && z[1] === n - 1 ? "Hier hörst du die ganze Duʿā, die Sätze sind auf der Aufnahme nicht getrennt." : `Auf der Aufnahme werden Satz ${z[0] + 1} bis ${z[1] + 1} in einem Atemzug gesprochen.`) : "";
-  return `<div class="view uebung"><div class="ueb-kopf"><button type="button" class="rund" data-ueb="zu" aria-label="Schließen">${I("schliessen")}</button>
-      <div class="progress" aria-hidden="true"><div style="width:${pct}%"></div></div><span class="ueb-nr">${ganz ? "Alles" : `${i + 1} von ${n}`}</span></div>
-    <div class="ueb-mitte${ganz ? " ganz" : ""}"><h1 class="ueb-titel">${ganz ? "Jetzt alles zusammen" : esc(d.titel)}</h1>
-      ${ganz ? `<ol class="satzliste">${s.map((x, k) => satzZeile(d, x, k)).join("")}</ol>`
-             : `<div class="satz${verdeckt ? " verdeckt" : ""}" id="satz"><div class="satz-text">${satzHtml(s[i])}</div>${verdeckt ? `<button type="button" class="satz-zeigen" data-ueb="blick">Zeigen</button>` : ""}<p class="dua-de">${esc(s[i].de)}</p></div>`}
-    </div>
-    <div class="ueb-ton">${ton ? `<button type="button" class="ton-neben${wdh ? " an" : ""}" data-ueb="wdh" aria-pressed="${wdh}">${I("wiederholen")}<span>Wiederholen</span></button>
-        <button type="button" class="ton-haupt" data-ueb="ton" aria-label="${ganz ? "Ganze Duʿā" : "Satz"} abspielen">${I("spielen")}</button>
-        ${ganz ? "<span class=\"ton-neben\"></span>" : `<button type="button" class="ton-neben${verdeckt ? " an" : ""}" data-ueb="decken" aria-pressed="${verdeckt}">${I("auge")}<span>Verdecken</span></button>`}`
-      : `<div class="ton-fehlt">${TON().tonFehlt(d)}</div>`}</div>
-    ${hinweis && ton ? `<p class="audio-note ueb-hinweis">${hinweis}</p>` : ""}
-    <div class="ueb-fuss">${i ? `<button type="button" class="audio-btn ghost" data-ueb="zurueck">Zurück</button>` : ""}
-      <button type="button" class="audio-btn" data-ueb="${ende ? "kann" : "weiter"}">${ende ? "Kann ich auswendig" : i === n - 1 ? "Alles zusammen" : "Nächster Satz"}</button></div></div>`;
+  const s = saetze(d), n = s.length, {i, j} = stelle(id), liste = aufgaben(d, i), art = wieder ? "wieder" : liste[j], [von, bis] = bereich(d, i, art);
+  const ton = TON().hatTon(d), z = bis === von && TON().zusammen(d, i), frei = ["frei", "kette", "alles", "wieder"].includes(art);
+  const titel = art === "kette" ? `Satz ${von + 1} bis ${bis + 1} hintereinander` : TITEL[art];
+  const hinweis = art !== "hoeren" || !ton || !z ? "" : z[0] === 0 && z[1] === n - 1 ? "Hier hörst du die ganze Duʿā, die Sätze sind auf der Aufnahme nicht getrennt." : `Auf der Aufnahme werden Satz ${z[0] + 1} bis ${z[1] + 1} in einem Atemzug gesprochen.`;
+  const balken = wieder ? `<span class="leiste-titel">Wiederholen</span>` : `<div class="abschnitte">${s.map((_, k) => `<button type="button" data-satz-ziel="${k}" aria-label="Zu Satz ${k + 1}"${k === i ? ' aria-current="step"' : ""}><span style="width:${k < i ? 100 : k === i ? Math.round(100 * (j + .35) / liste.length) : 0}%"></span></button>`).join("")}</div><span class="ueb-nr">${i >= n ? "Alles" : `${i + 1} von ${n}`}</span>`;
+  let mitte;
+  if (art === "hoeren") mitte = `${satzHtml(s[i])}<p class="dua-de">${esc(s[i].de)}</p>`;
+  else if (art === "luecken") mitte = `<p class="dua-ar" lang="ar">${luecken(s[i].ar)}</p><p class="dua-laut">${luecken(s[i].laut)}</p><p class="dua-de">${esc(s[i].de)}</p>`;
+  else if (art === "ordnen") {
+    const k = kacheln(s[i].ar), key = `${id}:${i}`;
+    if (!gemischt || gemischt.key !== key) { const m = k.map((_, x) => x); for (let x = m.length - 1; x > 0; x--) { const y = Math.floor(Math.random() * (x + 1)); [m[x], m[y]] = [m[y], m[x]]; } if (m.every((x, y) => x === y)) m.reverse(); gemischt = {key, m}; }
+    mitte = `<p class="dua-ar ord-ziel" lang="ar" id="ord-ziel" aria-live="polite"></p><p class="dua-de">${esc(s[i].de)}</p><div class="ord-kacheln" lang="ar">${gemischt.m.map(x => `<button type="button" data-kachel="${esc(k[x])}">${esc(k[x])}</button>`).join("")}</div>`;
+  } else mitte = `<p class="ueb-bedeutung">${s.slice(von, bis + 1).map(x => esc(x.de)).join(" ")}</p><div id="loesung" hidden>${s.slice(von, bis + 1).map(x => `<div class="loesung">${satzHtml(x)}</div>`).join("")}</div>`;
+  const tonKnopf = !ton ? (art === "hoeren" ? `<div class="ton-fehlt">${TON().tonFehlt(d)}</div>` : "")
+    : art === "hoeren" ? `<button type="button" class="ton-neben${wdh ? " an" : ""}" data-ueb="wdh" aria-pressed="${wdh}">${I("wiederholen")}<span>Wiederholen</span></button><button type="button" class="ton-haupt" data-ueb="ton">${I("spielen")}</button><span class="ton-neben"></span>`
+    : art === "kette" ? "" : `<button type="button" class="ton-klein" data-ueb="ton"${frei ? " hidden" : ""}>${I("spielen")}</button>`;
+  const fuss = frei ? `<button type="button" class="audio-btn" data-ueb="zeigen">Zeigen</button><button type="button" class="audio-btn ghost" data-ueb="nochmal" hidden>${wieder ? "Vergessen" : "Nochmal"}</button><button type="button" class="audio-btn" data-ueb="gewusst" hidden>Gewusst</button>`
+    : `${i || j ? `<button type="button" class="audio-btn ghost" data-ueb="zurueck">Zurück</button>` : ""}<button type="button" class="audio-btn" data-ueb="weiter">${art === "ordnen" ? "Überspringen" : "Weiter"}</button>`;
+  return `<div class="view uebung"><div class="ueb-kopf"><button type="button" class="rund" data-ueb="zu" aria-label="Schließen">${I("schliessen")}</button>${balken}</div>
+    <div class="ueb-mitte"><h1 class="ueb-titel">${titel}</h1>${frei ? `<p class="ueb-tipp">Sprich laut. Als Hilfe siehst du nur die Bedeutung.</p>` : ""}<div class="satz">${mitte}</div></div>
+    <div class="ueb-ton">${tonKnopf}</div>${hinweis ? `<p class="audio-note ueb-hinweis">${hinweis}</p>` : ""}<div class="ueb-fuss">${fuss}</div></div>`;
 }
 // Eine Zeile mit eigenem Abspielknopf, auch für die Duʿā-Seite
 function satzZeile(d, s, k){
@@ -60,22 +103,39 @@ function satzZeile(d, s, k){
 }
 function satzliste(d){ return `<ol class="satzliste">${saetze(d).map((s, k) => satzZeile(d, s, k)).join("")}</ol>`; }
 
-function bind(root, id, zu){
-  const d = finde(id), i = stelle(id), ganz = d.teile.length > 1 && i === d.teile.length;
-  const neu = () => { const y = scrollY; window.render(); scrollTo(0, y); };
-  const gehe = n => { TON().stop(); setzeStelle(id, n); window.render(); scrollTo(0, 0); };
-  const spiele = () => TON().spieleSatz(d, ganz ? null : i, wdh);
+function bind(root, id, zu, wieder){
+  const d = finde(id), n = d.teile.length, {i, j} = stelle(id), liste = aufgaben(d, i), art = wieder ? "wieder" : liste[j], ganz = art === "alles" || art === "wieder";
+  const q = x => root.querySelector(`[data-ueb="${x}"]`);
+  const gehe = (a, b) => { TON().stop(); setzeStelle(id, a, b); window.render(); scrollTo(0, 0); };
+  const weiter = () => {
+    if (j < liste.length - 1) gehe(i, j + 1);
+    else if (i < letzte(d)) gehe(i + 1, 0);
+    else { TON().stop(); setzeGelernt(id, true); TON().toast("Māschāʾ Allāh, du kannst sie auswendig. Morgen frage ich sie noch einmal ab."); zu(); }
+  };
+  const spiele = () => TON().spieleSatz(d, ganz ? null : i, art === "hoeren" && wdh);
   TON().vorbereiten(d);
+  root.querySelectorAll("[data-satz-ziel]").forEach(b => { b.onclick = () => gehe(+b.dataset.satzZiel, 0); });
+  root.querySelectorAll(".luecke").forEach(b => { b.onclick = () => b.classList.add("offen"); });
+  const k = art === "ordnen" ? kacheln(saetze(d)[i].ar) : []; let dran = 0;
+  root.querySelectorAll("[data-kachel]").forEach(b => { b.onclick = () => {
+    if (b.dataset.kachel !== k[dran]) { b.classList.remove("falsch"); void b.offsetWidth; b.classList.add("falsch"); return; }
+    dran++; b.disabled = true; b.classList.remove("falsch"); root.querySelector("#ord-ziel").textContent = k.slice(0, dran).join(" ");
+    if (dran === k.length) { q("weiter").textContent = "Weiter"; root.querySelector(".ord-kacheln").classList.add("fertig"); }
+  }; });
   root.querySelectorAll("[data-ueb]").forEach(b => { b.onclick = () => {
-    const k = b.dataset.ueb, st = TON().stand();
-    if (k === "zu") { TON().stop(); zu(); }
-    else if (k === "weiter") gehe(i + 1);
-    else if (k === "zurueck") gehe(i - 1);
-    else if (k === "kann") { TON().stop(); setzeGelernt(id, true); TON().toast("Māschāʾ Allāh. Sie steht jetzt bei „Gelernt“."); zu(); }
-    else if (k === "ton") { if (st.spielt) TON().stop(); else spiele(); }
-    else if (k === "wdh") { wdh = !wdh; const lief = st.spielt; neu(); if (lief) spiele(); }
-    else if (k === "decken") { verdeckt = !verdeckt; neu(); }
-    else if (k === "blick") { root.querySelector("#satz").classList.remove("verdeckt"); b.remove(); }
+    const x = b.dataset.ueb, st = TON().stand();
+    if (x === "zu") { TON().stop(); zu(); }
+    else if (x === "weiter") weiter();
+    else if (x === "zurueck") { if (j) gehe(i, j - 1); else gehe(i - 1, 0); }
+    else if (x === "ton") { if (st.spielt) TON().stop(); else spiele(); }
+    else if (x === "wdh") { wdh = !wdh; b.classList.toggle("an", wdh); b.setAttribute("aria-pressed", wdh); if (st.spielt) spiele(); }
+    else if (x === "zeigen") { root.querySelector("#loesung").hidden = false; b.hidden = true; q("nochmal").hidden = q("gewusst").hidden = false; if (q("ton")) q("ton").hidden = false; }
+    else if (x === "gewusst") { if (!wieder) { weiter(); return; } TON().stop(); plane(id, Math.min(termin(id).stufe + 1, TAGE.length - 1)); TON().toast(wann(id) + "."); zu(); }
+    else if (x === "nochmal") {
+      if (wieder) { TON().stop(); setzeGelernt(id, false); aufListe(id); setzeStelle(id, 0, 0); TON().toast("Kein Problem. Sie steht wieder bei „Lernen“."); zu(); return; }
+      versatz = 1 - versatz;
+      if (art === "alles") gehe(0, 0); else if (art === "kette") gehe(Math.max(0, i - 2), 1); else gehe(i, 1);
+    }
   }; });
   zeigeStand();
 }
@@ -90,5 +150,5 @@ function zeigeStand(){
 }
 addEventListener("kik-ton", zeigeStand);
 
-window.KIK_LERNEN = {alle, finde, liste, gelernt, aufListe, vonListe, setzeGelernt, fortschritt, saetze, satzliste, view, bind};
+window.KIK_LERNEN = {alle, finde, liste, gelernt, faellig, wann, aufListe, vonListe, setzeGelernt, fortschritt, saetze, satzliste, view, bind};
 })();

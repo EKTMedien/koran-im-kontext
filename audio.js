@@ -224,8 +224,6 @@ function playSura(s, fromV){
   const list = [];
   if (fromV === 1 && s !== 1 && s !== 9) list.push({s: 1, v: 1, basmalaFor: s});
   for (let v = fromV; v <= sure(s).v; v++) list.push({s, v});
-  const d = document.querySelector(`details.sura-text[data-sura="${s}"]`);
-  if (d) d.open = true;
   playVerses(list, 0);
 }
 function playOne(s, v){ queue = [{s, v}]; playIndex(0); }
@@ -281,7 +279,7 @@ function toast(msg){
 }
 function updateUI(scroll){
   ensurePlayer();
-  document.querySelectorAll(".verse-item.playing").forEach(x => x.classList.remove("playing"));
+  document.querySelectorAll("[data-vk].playing").forEach(x => x.classList.remove("playing"));
   const it = queue[qi];
   dispatchEvent(new Event("kik-ton"));
   if (!it) { player.hidden = true; document.body.classList.remove("kp-open"); return; }
@@ -400,7 +398,7 @@ function offlineWidget(kind){
 function offlineStand(){ return OFFLINE_OK && cacheLoaded ? {suren: savedSuraCount(), laeuft: !!job} : null; }
 function suraToolbar(s){
   if (!AUDIO_OK) {
-    return `<div class="audio-bar"><a class="audio-btn" href="${PAGES_URL}#l-${s}" target="_blank" rel="noopener">${I("spielen")}In der App anhören</a></div>`;
+    return `<div class="audio-bar"><a class="audio-btn" href="${PAGES_URL}#sure-${s}" target="_blank" rel="noopener">${I("spielen")}In der App anhören</a></div>`;
   }
   return `<div class="audio-bar">
     <button type="button" class="audio-btn" data-play-sura="${s}">${I("spielen")}Ganze Sure anhören</button>
