@@ -34,6 +34,8 @@ button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
 .audio-note{color:var(--muted);font-size:.88rem;margin:0 0 10px}
 label:has(>input.nur-vorlesen){position:relative;cursor:pointer}label:focus-within:has(>input.nur-vorlesen){outline:2px solid var(--accent);outline-offset:3px}
 .nur-vorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* Dateifelder liegen unsichtbar über dem ganzen Knopf, damit der Tipp auf dem iPhone sicher ankommt */
+label>input.nur-vorlesen{inset:0;width:100%;height:100%;opacity:0;clip-path:none;cursor:pointer;font-size:0}
 .progress{height:3px;background:var(--line);border-radius:3px;overflow:hidden;margin:14px 0 8px}
 .progress>div{height:100%;background:var(--accent);border-radius:3px;transition:width .3s}
 
@@ -211,7 +213,7 @@ details[open]>summary>.i:last-child{transform:rotate(45deg)}
 .ton-neben.an{color:var(--accent);font-weight:650}
 .ton-fehlt,.ton-klein{grid-column:1/-1}
 .ton-klein{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--accent)}
-.jetzt-lernen{background:linear-gradient(150deg,#175040,#0b271d 75%);border:1px solid rgba(230,192,122,.28);border-radius:24px;padding:22px 20px;margin:0 0 10px}.jetzt-lernen p{margin:0}.jetzt-lernen h2{margin:2px 0 16px}.jetzt-lernen .audio-note{margin:10px 0 18px}.jetzt-lernen .audio-btn{width:100%}
+.jetzt-lernen{background:linear-gradient(150deg,#175040,#0b271d 75%);border:1px solid rgba(230,192,122,.28);border-radius:24px;padding:22px 20px;margin:0 0 10px}.jetzt-lernen p{margin:0}.jetzt-lernen h2{margin:2px 0 16px}.jetzt-lernen .audio-note{margin:10px 0 18px}.jetzt-lernen .audio-btn{width:100%}.jetzt-lernen .ton-fehlt{margin-top:10px}.jetzt-lernen .ton-tipp{margin:10px 0 0}
 .oben{margin-top:0}.l-liste+.jetzt-lernen{margin-top:30px}
 .ueb-hinweis{text-align:center}
 .ton-fehlt{text-align:center}.ton-tipp{margin:10px 0 0;text-wrap:balance}

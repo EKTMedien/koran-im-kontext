@@ -196,7 +196,7 @@ function viewDua(){
       ${heute.length ? `<h2 class="oben">Heute wiederholen</h2><div class="l-liste">${heute.map(id => duaZeile(LERN.finde(id), "wieder-", "Kannst du sie noch?")).join("")}</div>` : ""}
       ${d ? `<section class="jetzt-lernen"><p class="z-klein">${f.i || f.j ? "Hier geht es weiter" : "Hier geht es los"}</p><h2>${esc(d.titel)}</h2>
         ${f.n > 1 ? `<div class="abschnitte" aria-hidden="true">${d.teile.map((_, k) => `<span><span style="width:${k < f.i ? 100 : k === f.i && f.j ? 50 : 0}%"></span></span>`).join("")}</div>` : ""}<p class="audio-note">${f.text}</p>
-        <button type="button" class="audio-btn" data-geh="ueben-${d.id}">${f.i || f.j ? "Weiterlernen" : "Anfangen"}</button></section>`
+        <button type="button" class="audio-btn" data-geh="ueben-${d.id}">${f.i || f.j ? "Weiterlernen" : "Anfangen"}</button>${d.eigen && !AUD.hatTon(d) ? `<div class="ton-fehlt">${AUD.tonFehlt(d)}</div>` : ""}</section>`
         : `<p class="lead">Du hast gerade keine Duʿā zum Lernen. Such dir unter „Alle Duʿās“ eine aus und tippe auf „Auswendig lernen“.</p>`}
       ${danach.length ? `<h2>Danach</h2><div class="l-liste">${danach.map(id => duaZeile(LERN.finde(id), "ueben-", LERN.fortschritt(id).text)).join("")}</div>` : ""}
       ${g.length ? `<h2>Kann ich auswendig</h2><div class="l-liste">${g.map(id => duaZeile(LERN.finde(id), "", LERN.wann(id))).join("")}</div>` : ""}</div>`;

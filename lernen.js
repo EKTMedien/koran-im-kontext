@@ -88,7 +88,7 @@ function view(id, wieder){
     if (!gemischt || gemischt.key !== key) { const m = k.map((_, x) => x); for (let x = m.length - 1; x > 0; x--) { const y = Math.floor(Math.random() * (x + 1)); [m[x], m[y]] = [m[y], m[x]]; } if (m.every((x, y) => x === y)) m.reverse(); gemischt = {key, m}; }
     mitte = `<p class="dua-ar ord-ziel" lang="ar" id="ord-ziel" aria-live="polite"></p><p class="dua-de">${esc(s[i].de)}</p><div class="ord-kacheln" lang="ar">${gemischt.m.map(x => `<button type="button" data-kachel="${esc(k[x])}">${esc(k[x])}</button>`).join("")}</div>`;
   } else mitte = `<p class="ueb-bedeutung">${s.slice(von, bis + 1).map(x => esc(x.de)).join(" ")}</p><div id="loesung" hidden>${s.slice(von, bis + 1).map(x => `<div class="loesung">${satzHtml(x)}</div>`).join("")}</div>`;
-  const tonKnopf = !ton ? (art === "hoeren" ? `<div class="ton-fehlt">${TON().tonFehlt(d)}</div>` : "")
+  const tonKnopf = !ton ? (art === "hoeren" || d.eigen ? `<div class="ton-fehlt">${TON().tonFehlt(d)}</div>` : "")
     : art === "hoeren" ? `<button type="button" class="ton-neben${wdh ? " an" : ""}" data-ueb="wdh" aria-pressed="${wdh}">${I("wiederholen")}<span>Wiederholen</span></button><button type="button" class="ton-haupt" data-ueb="ton">${I("spielen")}</button><span class="ton-neben"></span>`
     : art === "kette" ? "" : `<button type="button" class="ton-klein" data-ueb="ton"${frei ? " hidden" : ""}>${I("spielen")}</button>`;
   const fuss = frei ? `<button type="button" class="audio-btn" data-ueb="zeigen">Zeigen</button><button type="button" class="audio-btn ghost" data-ueb="nochmal" hidden>${wieder ? "Vergessen" : "Nochmal"}</button><button type="button" class="audio-btn" data-ueb="gewusst" hidden>Gewusst</button>`
