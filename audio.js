@@ -76,7 +76,8 @@ let queue = [], qi = -1, blobUrl = null, repeatOne = false, playing = false, lae
 /* ───────── Einzelne Sätze ─────────
    Ein Satz wird aus der Aufnahme geschnitten und als eigene kleine Datei abgespielt. So startet und endet er genau,
    und er läuft über das normale Audio-Element, das auf dem iPhone auch bei stummgeschaltetem Klingelton zu hören ist. */
-const eigenUrl = id => new URL("eigener-ton/" + id, location.href.split("#")[0]).href;
+// Der Zwischenspeicher nimmt nur https-Adressen an, in der iPhone-App dient deshalb die Web-Adresse als Name
+const eigenUrl = id => new URL("eigener-ton/" + id, APP ? PAGES_URL : location.href.split("#")[0]).href;
 const istEigen = d => eigenSet.has(d.id);
 const hatTon = d => AUDIO_OK && !!(istEigen(d) || d.hisn || parseRef(d.ref));
 function zusammen(d, i){
@@ -168,7 +169,7 @@ async function loescheEigene(id){ await (await caches.open(EIGEN)).delete(eigenU
 function tonFehlt(d){
   if (!AUDIO_OK) return d.hisn || d.ref || d.eigen ? `<a class="audio-btn ghost" href="${PAGES_URL}#ueben-${d.id}" target="_blank" rel="noopener">${I("spielen")}In der App anhören</a>` : `<span class="audio-note">Ohne Aufnahme</span>`;
   if (!OFFLINE_OK) return `<span class="audio-note">Ohne Aufnahme</span>`;
-  return `<label class="audio-btn ghost">${I("laden")}Aufnahme laden<input type="file" accept="audio/*,.mp3,.m4a" class="nur-vorlesen" data-eigen="${d.id}"></label>`;
+  return `<label class="audio-btn ghost">${I("laden")}Aufnahme laden<input type="file" accept="audio/*,.mp3,.m4a" class="nur-vorlesen" data-eigen="${d.id}"></label>${d.eigen ? `<p class="audio-note ton-tipp">Wähle einmal die Datei „dua-allahs-liebe“ aus. Danach spielt sie immer, auch ohne Internet.</p>` : ""}`;
 }
 
 async function srcFor(url){

@@ -23,8 +23,7 @@ Ohne `bauen.py` bleibt die Versionsnummer gleich und installierte Apps bekommen 
 |---|---|
 | `app.js` | Ansichten, Navigation (Hash-Ziele, Zurück-Geste), Fortschritt |
 | `styles.css` | Gestaltung, Farben als Variablen, Dunkelmodus über das System |
-| `buch3d.js` | 3D-Koran der Startseite im Stil des Medina-Mushafs, alle Texturen im Browser gezeichnet. Nur Schmuck: kein Koran zum Blättern in der App |
-| `mushaf.js` | Seitenanfänge des Medina-Mushafs (604 Seiten, Suren, Dschuzʾ), Text der zwei Schmuckseiten |
+| `mushaf.js` | Seitenanfänge des Medina-Mushafs (604 Seiten, Suren, Dschuzʾ) |
 | `fortschritt.js` | Koran-Seite merken, Fortschritt sichern und zurückholen |
 | `lernen.js` | Liste „Noch zu lernen“, Auswendiglernen mit einer Aufgabe pro Bildschirm (hören, Lücken, ordnen, aus dem Kopf, verbinden) und Wiederholung nach 1 bis 60 Tagen |
 | `audio.js` | Rezitation, einzelne Sätze aus Duʿā-Aufnahmen schneiden, eigene Aufnahmen, Offline-Speicher, Abspielleiste |
@@ -32,11 +31,11 @@ Ohne `bauen.py` bleibt die Versionsnummer gleich und installierte Apps bekommen 
 | `update.js`, `sw.js` | Service Worker (`sw.js` wird erzeugt, Vorlage: `werkzeuge/sw.vorlage.js`) |
 | `lektionen1–13.js` | 114 Lektionen, sortiert über `offb` (Kairoer Chronologie) |
 | `duas.js` | 220 Duʿās in 12 Kategorien, mit `teile` (Sätze) und `ton` (Schnittzeiten) |
-| `styles.css` | ein Look für alles: tiefes Grün und Gold, Zeilen auf runden Flächen, schwebendes Menü. Keine Sternpunkte hinter arabischem Text |
+| `styles.css` | ein Look für alles: tiefes Grün und Gold, Zeilen auf runden Flächen, schwebendes Menü. Kein 3D-Buch, keine Sterne, keine Schmuck-Animationen (ausdrücklich nicht gewünscht) |
 | `ios/` | iPhone-App für Xcode: zeigt dieselben Dateien aus dem Paket (`tadabbur://app`), keine Internetseite. `bauen.py` füllt `ios/web` neu, danach in Xcode bauen |
 | `suratext.js`, `data-suren.js` | alle 6236 Verse (Uthmani + Bubenheim/Elyas); Suren-Übersicht |
 | `brennpunkte.js`, `glossar.js`, `icons.js` | umstrittene Verse; Begriffe und Quellen; Symbole |
-| `three.min.js`, `fonts/` | three.js r160 (MIT), Reddit Sans und Amiri (OFL), `mushaf1/2` (König-Fahd-Komplex), lokal wegen offline |
+| `fonts/` | Reddit Sans und Amiri (OFL), lokal wegen offline |
 
 ## Regeln
 
@@ -45,7 +44,6 @@ Ohne `bauen.py` bleibt die Versionsnummer gleich und installierte Apps bekommen 
 - Hash-Ziele bleiben gültig: `#sure-2` (nur Verse lesen, Vorbild quran.com), `#l-112` (Lektion mit Erklärung), `#dua-ko22`, `#ueben-ve11`, `#wieder-ve11`, `#duas-koran`, `#suren`, `#qibla`, `#kompass`, `#offline`, `#sichern`.
 - Koranverse nie abtippen, sondern aus `suratext.js` nehmen. Hadithe mit Werk und Nummer; umstrittene oder schwache Überlieferungen offen kennzeichnen.
 - Gestaltung: tiefgrüner Grund, Gold als einzige Akzentfarbe, Listen auf runden Flächen, keine Kästen in Kästen. Lesetext ruhig und groß. Keine Emojis, Symbole aus `icons.js`.
-- Arabische Bindung: Der Buchrücken liegt rechts, der Deckel klappt nach rechts auf, die rechte Seite wird zuerst gelesen.
 
 ## Häufige Aufgaben
 

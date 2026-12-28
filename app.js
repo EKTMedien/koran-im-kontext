@@ -6,7 +6,7 @@ const LEKTIONEN_ALLE = ["LEKTIONEN","LEKTIONEN2","LEKTIONEN3","LEKTIONEN4","LEKT
   .sort((a, b) => a.offb - b.offb);
 // Überall dieselbe Schreibweise der Surennamen wie in den Lektionen
 LEKTIONEN_ALLE.forEach(l => { const s = window.SUREN.find(x => x.n === l.sure); if (s) s.name = l.name; });
-const AUD = window.KIK_AUDIO, LERN = window.KIK_LERNEN, QIB = window.KIK_QIBLA, BUCH = window.KIK_BUCH, FORT = window.KIK_FORTSCHRITT, I = window.ICON;
+const AUD = window.KIK_AUDIO, LERN = window.KIK_LERNEN, QIB = window.KIK_QIBLA, FORT = window.KIK_FORTSCHRITT, I = window.ICON;
 
 const state = {view: "start", lesson: null, sure: null, ueben: null, wieder: false, dua: null, dkat: null, sort: "buch", ort: "alle", q: "", gq: "", dq: "", dliste: "lernen"};
 window.state = state;
@@ -47,9 +47,7 @@ function kompassZeile(){
 }
 function viewStart(){
   const offen = LERN.liste(), dua = offen.length ? LERN.finde(offen[0]) : null, heute = LERN.faellig();
-  return `<div class="view start"><h1 class="s-titel">${APP_NAME}</h1>
-    <div class="buch" id="buch" role="button" tabindex="0" aria-label="Koran aufschlagen">
-      <div class="buch-ersatz" aria-hidden="true"><span>القرآن<br>الكريم</span></div></div>
+  return `<div class="view start"><h1>${APP_NAME}</h1>
     <div class="zeilen">
       <div id="s-koran">${koranZeile()}</div>
       <div id="s-gebet">${gebetZeile()}</div>
@@ -59,12 +57,8 @@ function viewStart(){
 }
 let startUhr = null;
 function bindStart(root){
-  const b = el("buch"), auf = () => { root.querySelector(".start").classList.add("oeffnet"); BUCH.klappeAuf(() => geh("suren")); };
-  BUCH.zeige(b, auf);
   const koran = () => { const k = el("s-koran"); FORT.bind(k, () => { k.innerHTML = koranZeile(); bindGeh(k); koran(); }); };
   koran();
-  b.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); auf(); } };
-  b.onclick = () => { if (!b.classList.contains("bereit")) geh("suren"); };
   startUhr = setInterval(() => { const g = el("s-gebet"); if (g) { g.innerHTML = gebetZeile(); bindGeh(g); } }, 30000);
 }
 
@@ -299,7 +293,7 @@ function menue(){
   el("menue").querySelectorAll("button").forEach(b => { b.onclick = () => geh(b.dataset.geh); });
 }
 function render(){
-  clearInterval(startUhr); BUCH.verlasse(); QIB.leave();
+  clearInterval(startUhr); QIB.leave();
   document.body.classList.toggle("im-ueben", !!state.ueben);
   const main = el("main"), l = state.lesson && lektionVon(state.lesson), rein = !state.lesson && !state.ueben && !state.sure;
   main.innerHTML = state.ueben ? LERN.view(state.ueben, state.wieder) : state.lesson === "grundlagen" ? viewGrundlagen() : l ? viewLektion(l) : state.sure ? viewSure(state.sure) : VIEWS[state.view]();
