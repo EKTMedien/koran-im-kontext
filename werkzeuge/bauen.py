@@ -17,7 +17,7 @@ def ersetze(datei, muster, neu):
 ersetze("index.html", r'(<title>|apple-mobile-web-app-title" content=")[^"<]*(</title>|">)', 2)
 ersetze("manifest.webmanifest", r'("(?:short_)?name": ")[^"]*(")', 2)
 ersetze("app.js", r'(const APP_NAME = ")[^"]*(")', 1)
-endungen = (".js", ".css", ".png", ".webmanifest", ".woff2", ".m4a", ".mp3")
+endungen = (".js", ".css", ".png", ".webmanifest", ".woff2", ".m4a", ".mp3", ".bin")
 dateien = ["index.html"]
 for ordner in (".", "fonts", "audio"):
     if os.path.isdir(ordner):

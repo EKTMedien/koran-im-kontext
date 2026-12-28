@@ -160,16 +160,32 @@ async function ladeEigene(id, datei){
     const passt = !d.eigen || Math.abs(sek - 35.2) < 1.5 || Math.abs(sek - 492.96) < 3;
     if (!passt) { toast("Das ist eine andere Aufnahme als erwartet. Nimm bitte die Datei „dua-allahs-liebe“."); return; }
     const b = wav([d.eigen ? t.daten.subarray(0, Math.round(35.2 * t.rate)) : t.daten], t.rate, false);
-    await askPersist();
+    askPersist();
     await (await caches.open(EIGEN)).put(eigenUrl(id), new Response(b, {headers: {"Content-Type": "audio/wav"}}));
     eigenSet.add(id); dekodiert.delete(eigenUrl(id)); rerender(); toast("Aufnahme gespeichert. Sie liegt nur auf diesem Gerät.");
   } catch (e) { toast("Diese Datei konnte nicht gelesen werden. Nimm eine MP3- oder M4A-Datei."); }
+}
+/* Private Aufnahme: liegt verschlüsselt in audio/<id>.bin (16 Byte Salz, 12 Byte Nonce, AES-GCM) und spielt nur mit dem Code. */
+async function schalteFrei(id, code, form){
+  code = code.replace(/\D/g, ""); if (!code) return;
+  const knopf = form.querySelector("[type=submit]"); knopf.disabled = true; knopf.textContent = "Moment …";
+  const fertig = t => { knopf.disabled = false; knopf.textContent = "Fertig"; toast(t); };
+  let b;
+  try { const r = await fetch(`audio/${id}.bin`); if (!r.ok) throw 0; b = await r.arrayBuffer(); } catch (e) { fertig("Die Aufnahme konnte nicht geladen werden. Prüf deine Verbindung."); return; }
+  try {
+    const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveKey"]);
+    const s = await crypto.subtle.deriveKey({name: "PBKDF2", hash: "SHA-256", salt: b.slice(0, 16), iterations: 1000000}, k, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
+    b = await crypto.subtle.decrypt({name: "AES-GCM", iv: b.slice(16, 28)}, s, b.slice(28));
+  } catch (e) { fertig("Der Code stimmt nicht."); return; }
+  await ladeEigene(id, new Blob([b])); knopf.disabled = false; knopf.textContent = "Fertig";
 }
 async function loescheEigene(id){ await (await caches.open(EIGEN)).delete(eigenUrl(id)); eigenSet.delete(id); dekodiert.delete(eigenUrl(id)); stop(); rerender(); toast("Aufnahme von diesem Gerät entfernt."); }
 function tonFehlt(d){
   if (!AUDIO_OK) return d.hisn || d.ref || d.eigen ? `<a class="audio-btn ghost" href="${PAGES_URL}#ueben-${d.id}" target="_blank" rel="noopener">${I("spielen")}In der App anhören</a>` : `<span class="audio-note">Ohne Aufnahme</span>`;
   if (!OFFLINE_OK) return `<span class="audio-note">Ohne Aufnahme</span>`;
-  return `<label class="audio-btn ghost">${I("laden")}Aufnahme laden<input type="file" accept="audio/*,.mp3,.m4a" class="nur-vorlesen" data-eigen="${d.id}"></label>${d.eigen ? `<p class="audio-note ton-tipp">Wähle einmal die Datei „dua-allahs-liebe“ aus. Danach spielt sie immer, auch ohne Internet.</p>` : ""}`;
+  if (d.eigen) return `<div class="code-box"><button type="button" class="audio-btn ghost" data-code-auf>${I("spielen")}Anhören</button>
+    <form data-code="${d.id}" hidden><label><span>Einmal den Code eingeben, danach spielt sie immer.</span><input type="text" inputmode="numeric" autocomplete="off" maxlength="14" aria-label="Code"></label><button type="submit" class="audio-btn">Fertig</button></form></div>`;
+  return `<label class="audio-btn ghost">${I("laden")}Aufnahme laden<input type="file" accept="audio/*,.mp3,.m4a" class="nur-vorlesen" data-eigen="${d.id}"></label>`;
 }
 
 async function srcFor(url){
@@ -430,10 +446,12 @@ function bind(root){
     if (st.dua === id && st.satz === +k) toggle(); else spieleSatz(findDua(id), +k, false);
   });
   root.querySelectorAll("[data-eigen]").forEach(x => x.onchange = () => ladeEigene(x.dataset.eigen, x.files[0]));
+  root.querySelectorAll("[data-code-auf]").forEach(b => b.onclick = () => { const f = b.nextElementSibling; b.hidden = true; f.hidden = false; f.querySelector("input").focus(); });
+  root.querySelectorAll("[data-code]").forEach(f => f.onsubmit = e => { e.preventDefault(); schalteFrei(f.dataset.code, f.querySelector("input").value, f); });
   root.querySelectorAll("[data-eigen-weg]").forEach(b => b.onclick = () => loescheEigene(b.dataset.eigenWeg));
   root.querySelectorAll("[data-save-sura]").forEach(b => b.onclick = () => saveSura(+b.dataset.saveSura));
   const after = () => root.querySelectorAll("[data-sura-state]").forEach(x => setSuraState(+x.dataset.suraState, job && job.s === +x.dataset.suraState ? "Speichert …" : ""));
-  if (cacheLoaded) after(); else loadCached().then(() => { after(); if (root.querySelector(".off-widget, [data-eigen]")) rerender(); });
+  if (cacheLoaded) after(); else loadCached().then(() => { after(); if (root.querySelector(".off-widget, [data-eigen], [data-code]")) rerender(); });
   updateUI(false);
   root.querySelectorAll("[data-off]").forEach(b => b.onclick = () => {
     const k = b.dataset.off;

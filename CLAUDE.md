@@ -51,6 +51,6 @@ Ohne `bauen.py` bleibt die Versionsnummer gleich und installierte Apps bekommen 
 
 **Schnittzeiten (`ton`):** je Satz `[von, bis]` in Sekunden der Ḥiṣn-Aufnahme, `[von, bis, i, j]` wenn die Sätze i bis j ohne Pause gesprochen sind, bei Koran-Duʿās `[Vers, von, bis, …]`. Fehlt `ton`, spielt jeder Satz die ganze Aufnahme und die App sagt das dazu. Die Zeiten stammen aus einem Abgleich mit einer Computerstimme, geprüft mit zwei Verfahren; nur wo beide dieselbe Sprechpause trafen, ist getrennt.
 
-**Eigene Aufnahmen:** lädt jeder selbst in der App (Knopf „Aufnahme laden“ bei Duʿās ohne Ton), gespeichert nur auf dem Gerät. Fremde Aufnahmen ohne Erlaubnis nie ins Repo legen. Für `ve11` passen die Schnittzeiten zu einer bestimmten Aufnahme (`eigen`, 35,2 s).
+**Eigene Aufnahmen:** lädt jeder selbst in der App (Knopf „Aufnahme laden“ bei Duʿās ohne Ton), gespeichert nur auf dem Gerät. Fremde Aufnahmen ohne Erlaubnis nie offen ins Repo legen. `ve11` liegt nur verschlüsselt in `audio/ve11.bin`, der Code dazu nie im Repo (lokal in `privat/code.txt`). Für `ve11` passen die Schnittzeiten zu einer bestimmten Aufnahme (`eigen`, 35,2 s).
 
 **Gebetszeiten verlängern:** gespeichert bis 31.12.2027. Anleitung oben in `werkzeuge/gebetszeiten_holen.py`.

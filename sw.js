@@ -1,6 +1,6 @@
 // Erzeugt von werkzeuge/bauen.py aus werkzeuge/sw.vorlage.js. Rezitationen verwaltet audio.js in einem eigenen Speicher.
-const VERSION = "kik-shell-bd3dff01edf1";
-const DATEIEN = ["./", "index.html", "app.js", "audio.js", "brennpunkte.js", "data-suren.js", "duas.js", "fortschritt.js", "gebetszeiten.js", "glossar.js", "icon-180.png", "icon-192.png", "icon-512.png", "icons.js", "lektionen1.js", "lektionen10.js", "lektionen11.js", "lektionen12.js", "lektionen13.js", "lektionen2.js", "lektionen3.js", "lektionen4.js", "lektionen5.js", "lektionen6.js", "lektionen7.js", "lektionen8.js", "lektionen9.js", "lernen.js", "manifest.webmanifest", "mushaf.js", "qibla.js", "styles.css", "suratext.js", "update.js", "fonts/amiri-bold.woff2", "fonts/amiri.woff2", "fonts/reddit-sans.woff2"];
+const VERSION = "kik-shell-b99dfbec3362";
+const DATEIEN = ["./", "index.html", "app.js", "audio.js", "brennpunkte.js", "data-suren.js", "duas.js", "fortschritt.js", "gebetszeiten.js", "glossar.js", "icon-180.png", "icon-192.png", "icon-512.png", "icons.js", "lektionen1.js", "lektionen10.js", "lektionen11.js", "lektionen12.js", "lektionen13.js", "lektionen2.js", "lektionen3.js", "lektionen4.js", "lektionen5.js", "lektionen6.js", "lektionen7.js", "lektionen8.js", "lektionen9.js", "lernen.js", "manifest.webmanifest", "mushaf.js", "qibla.js", "styles.css", "suratext.js", "update.js", "fonts/amiri-bold.woff2", "fonts/amiri.woff2", "fonts/reddit-sans.woff2", "audio/ve11.bin"];
 
 // cache: "reload" umgeht den HTTP-Zwischenspeicher, sonst könnte eine neue Version alte Dateien einsammeln.
 self.addEventListener("install", e => {
