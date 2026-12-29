@@ -27,7 +27,7 @@ function starte(el, d){
 
   function baum(s){
     return `<div class="eb-baum"><p class="kopf">${s.frage}</p>${s.baum.map((a, i) => { const zu = T.findIndex(t => t.schluessel === a.zu), n = zu < 0 ? "div" : "button";
-      return `<${n}${zu < 0 ? "" : ` type="button" data-zu="${zu}"`} class="ast" style="animation-delay:${.4 + i * .65}s"><span class="z" lang="ar">${a.z}</span><span><b>${a.b}</b><small>${a.k}</small></span><span class="l">${a.l}</span></${n}>`; }).join("")}</div>`;
+      return `<${n}${zu < 0 ? "" : ` type="button" data-zu="${zu}"`} class="ast" style="animation-delay:${.4 + i * .65}s"><span class="z${a.z.startsWith("ـ") ? " hoch" : ""}" lang="ar">${a.z}</span><span><b>${a.b}</b><small>${a.k}</small></span><span class="l">${a.l}</span></${n}>`; }).join("")}</div>`;
   }
   function zeigeWort(s){
     const basis = S + "|" + (s.wie || s.w);
