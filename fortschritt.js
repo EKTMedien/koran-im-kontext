@@ -107,7 +107,7 @@ function cloudBlock(){
   if (!cloud) return "";
   const s = cloud.stand();
   return `<h2>${s.an ? "Auf allen Geräten" : "Anmelden"}</h2>` + (s.an
-    ? `<p>Angemeldet als ${esc(s.mail)}. <span id="cloud-lage" role="status">${esc(lage())}</span></p><div class="knoepfe"><button type="button" class="audio-btn ghost" data-cloud="ab">Auf diesem Gerät abmelden</button></div>`
+    ? `<p>Angemeldet als ${esc(s.mail)}. <span id="cloud-lage" role="status">${esc(lage())}</span></p><div id="cloud-ab"><div class="knoepfe"><button type="button" class="audio-btn ghost" data-cloud="ab">Auf diesem Gerät abmelden</button></div></div>`
     : `<p>Melde dich auf iPhone, iPad und Mac einmal an, dann ist dein Fortschritt überall gleich. Es ist dieselbe Anmeldung wie in „Meine Ziele“.</p>
     <form id="cloud-form"><label class="feld">E-Mail<input type="email" id="cloud-mail" name="username" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
     <label class="feld">Passwort<input type="password" id="cloud-wort" name="password" autocomplete="current-password"></label>
@@ -116,7 +116,14 @@ function cloudBlock(){
 function bindCloud(root, neu){
   if (!cloud) return;
   const t = window.KIK_AUDIO.toast, f = root.querySelector("#cloud-form"), ab = root.querySelector('[data-cloud="ab"]');
-  if (ab) ab.onclick = () => { cloud.abmelden(); neu(); t("Abgemeldet. Dein Fortschritt bleibt auf dem Gerät."); };
+  // Erst fragen. Die Knöpfe sitzen tiefer als „abmelden“ eben, damit ein Doppeltipp nichts auslöst.
+  if (ab) ab.onclick = () => {
+    const k = root.querySelector("#cloud-ab");
+    k.innerHTML = `<p role="alert"><b>Bist du sicher, dass du dich abmelden willst?</b></p><div class="knoepfe" style="margin-top:26px"><button type="button" class="audio-btn" data-ab="nein">Nein</button><button type="button" class="audio-btn ghost" data-ab="ja">Ja, abmelden</button></div>`;
+    k.querySelector('[data-ab="nein"]').onclick = neu;
+    k.querySelector('[data-ab="ja"]').onclick = () => { cloud.abmelden(); neu(); t("Abgemeldet. Dein Fortschritt bleibt auf dem Gerät."); };
+    k.querySelector('[data-ab="nein"]').focus({preventScroll: true});
+  };
   if (!f) return;
   const mail = f.querySelector("#cloud-mail"), wort = f.querySelector("#cloud-wort"), b = f.querySelector('[type="submit"]');
   const sag = x => { const e = document.getElementById("cloud-lage"); if (e) e.textContent = x; };
