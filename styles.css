@@ -22,6 +22,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 main{max-width:640px;margin:0 auto}
 .view{padding-top:calc(26px + env(safe-area-inset-top,0px))}
 h1{font-size:2.1rem;line-height:1.15;font-weight:650;letter-spacing:-.022em;margin:0 0 16px;text-wrap:balance}
+/* Startseite: Titel, rechts daneben der kleine Knopf zum Anmelden (nur ohne Konto) */
+.start-kopf{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}.start-kopf h1{margin:0;min-width:0}
+.anmelden{position:relative;flex:none;min-height:38px;padding:7px 17px;border-radius:99px;background:var(--gold);color:var(--auf-accent);font-size:.94rem;font-weight:650;white-space:nowrap}
+.anmelden::after{content:"";position:absolute;inset:-5px}
 h2{font-size:1.32rem;line-height:1.25;font-weight:650;letter-spacing:-.012em;margin:44px 0 10px;text-wrap:balance}
 h3{font-size:1.02rem;line-height:1.35;font-weight:650;margin:26px 0 4px}
 p{margin:0 0 14px}

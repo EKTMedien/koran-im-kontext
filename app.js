@@ -48,10 +48,9 @@ function kompassZeile(){
 }
 function viewStart(){
   const offen = LERN.liste(), dua = offen.length ? LERN.finde(offen[0]) : null, heute = LERN.faellig();
-  return `<div class="view start"><h1>${APP_NAME}</h1>
+  return `<div class="view start"><div class="start-kopf"><h1>${APP_NAME}</h1>${FORT.ohneKonto() ? `<button type="button" class="anmelden" data-geh="sichern">Anmelden</button>` : ""}</div>
     ${AUD.startOffline()}
     <div class="zeilen">
-      ${FORT.ohneKonto() ? zeile("sichern", "iPhone, iPad und Mac", "Anmelden", "Dann ist dein Fortschritt überall gleich") : ""}
       <div id="s-koran">${koranZeile()}</div>
       <div id="s-gebet">${gebetZeile()}</div>
       ${kompassZeile()}
