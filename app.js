@@ -281,8 +281,8 @@ function viewMehr(){
     ${zeile("glossar", "Arabisch verstehen", "Glossar", `${window.GLOSSAR.length} Schlüsselbegriffe`)}
     ${zeile("grundlagen", "Zum Einstieg", "Grundlagen", "Wie du den Koran richtig einordnest")}
     ${zeile("quellen", "Woher es stammt", "Quellen und Methode")}</div>${UNT.moeglich() && !UNT.offen() ? `<button type="button" class="textknopf" data-geh="code">Code eingeben</button>` : ""}
-    <h2>Format</h2>${reiter([["auto", "Automatisch"], ["iphone", "iPhone"], ["mac", "Mac"]], window.KIK_FORMAT.wahl(), "data-format")}
-    <p class="audio-note">Automatisch passt sich dem Bildschirm an. Deine Auswahl gilt nur auf diesem Gerät.</p></div>`;
+    <h2>Format</h2>${reiter([["auto", "Automatisch"], ["iphone", "iPhone"], ["ipad", "iPad"], ["mac", "Mac"]], window.KIK_FORMAT.wahl(), "data-format")}
+    <p class="audio-note">Automatisch nimmt das passende Format für dein Gerät. Deine Auswahl gilt nur auf diesem Gerät.</p></div>`;
 }
 function viewBrenn(){
   const B = window.BRENNPUNKTE, feld = (t, x) => `<h3>${t}</h3><p>${esc(x)}</p>`;
@@ -381,7 +381,8 @@ document.title = APP_NAME;
   try { history.replaceState({y: 0, tiefe: 0}, ""); history.scrollRestoration = "manual"; } catch (e) {}
   if (AUD.banner()) el("hinweis").innerHTML = AUD.banner();
   // Freigeschaltete Duʿā-Aufnahmen bleiben freigeschaltet, auch wenn das Gerät den Ton einmal wegräumt
-  if (AUD.hatSchluessel("ve11")) AUD.merkeSchluessel({}); else if (UNT.offen()) UNT.lade();
+  if (AUD.hatSchluessel("ve11")) AUD.merkeSchluessel({});
+  if (UNT.offen()) UNT.lade(); // lädt auch angefangene Erklärungen weiter
   if (LEKTIONEN_ALLE.length < window.SUREN.length || !window.SURATEXT) {
     el("hinweis").innerHTML = `<div class="app-banner"><p>Ein Teil der App wurde nicht geladen. Prüf deine Verbindung und lade neu.</p><button type="button" class="audio-btn">Neu laden</button></div>`;
     el("hinweis").querySelector("button").onclick = () => location.reload();

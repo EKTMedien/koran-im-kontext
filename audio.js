@@ -601,5 +601,5 @@ function viewOffline(){
   return html;
 }
 
-window.KIK_AUDIO = {merkeSchluessel, hatSchluessel: id => !!schluessel()[id], AUDIO_OK, OFFLINE_OK, PAGES_URL, suraToolbar, verseActions, duaActions, hatTon, zusammen, spieleSatz, spieleListe, springe, umschalten: toggle, naechstesTempo, tempoText, vorbereiten, stand, tonFehlt, toast, askPersist, offlineWidget, startOffline, offlineStand, banner, bind, viewOffline, playSura, stop};
+window.KIK_AUDIO = {merkeSchluessel, bleibWach: an => { if (an || !job) bleibWach(an); }, hatSchluessel: id => !!schluessel()[id], AUDIO_OK, OFFLINE_OK, PAGES_URL, suraToolbar, verseActions, duaActions, hatTon, zusammen, spieleSatz, spieleListe, springe, umschalten: toggle, naechstesTempo, tempoText, vorbereiten, stand, tonFehlt, toast, askPersist, offlineWidget, startOffline, offlineStand, banner, bind, viewOffline, playSura, stop};
 })();

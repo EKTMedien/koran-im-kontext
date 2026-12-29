@@ -291,11 +291,11 @@ details[open]>summary>.i:last-child{transform:rotate(45deg)}
 #kik-update button{font-weight:650;text-decoration:underline;text-underline-offset:4px;padding:6px 0}
 .app-banner{max-width:640px;margin:calc(16px + env(safe-area-inset-top,0px)) auto 0;background:var(--flaeche);border-radius:16px;padding:14px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .app-banner p{margin:0;flex:1 1 240px}
-html:not(.mac) #kik-player{flex-wrap:wrap;gap:2px 12px;padding:10px 12px 6px}html:not(.mac) .kp-info{flex:1 0 100%;padding:0 6px;text-align:center}html:not(.mac) .kp-ctrl{flex:1;justify-content:space-between}html:not(.mac) body.kp-open{padding-bottom:calc(var(--menue-h) + 144px)}
+html:not(.weit) #kik-player{flex-wrap:wrap;gap:2px 12px;padding:10px 12px 6px}html:not(.weit) .kp-info{flex:1 0 100%;padding:0 6px;text-align:center}html:not(.weit) .kp-ctrl{flex:1;justify-content:space-between}html:not(.weit) body.kp-open{padding-bottom:calc(var(--menue-h) + 144px)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* Unterricht (unterricht.js) */
-html:not(.mac) #menue:has(button:nth-child(6)) button{font-size:.66rem}html:not(.mac) #menue:has(button:nth-child(6)){padding:0 4px}
+html:not(.weit) #menue:has(button:nth-child(6)) button{font-size:.66rem}html:not(.weit) #menue:has(button:nth-child(6)){padding:0 4px}
 .jetzt-lernen.leiser{background:linear-gradient(165deg,#0f2f23,var(--flaeche) 55%);border-color:var(--line);margin-top:14px}
 .jetzt-lernen .audio-note:has(+.audio-btn){margin-top:-8px}
 .l-text>.progress{margin:9px 0 2px}
@@ -346,7 +346,18 @@ html:not(.mac) #menue:has(button:nth-child(6)) button{font-size:.66rem}html:not(
 /* iPhone-Format auf einem großen Bildschirm (format.js) */
 @media (min-width:600px){.handy :is(main,.app-banner,#menue,#kik-player){max-width:410px}.handy :is(.leiste,.sprung){margin-left:0;margin-right:0;padding-left:12px;padding-right:12px;border-radius:0 0 18px 18px}}
 
-/* Mac-Format (format.js): Seitenleiste, volle Breite, Listen in zwei Spalten */
+/* iPad-Format (format.js): volle Breite, aber Menü unten und alles gut mit dem Finger zu treffen */
+.pad{--menue-h:calc(88px + max(10px,calc(env(safe-area-inset-bottom,0px) - 8px)))}
+.pad body{padding-left:max(36px,env(safe-area-inset-left,0px));padding-right:max(36px,env(safe-area-inset-right,0px))}
+.pad main{max-width:980px}
+.pad .view{padding-top:calc(38px + env(safe-area-inset-top,0px))}.pad .view:has(>.leiste){padding-top:calc(6px + env(safe-area-inset-top,0px))}.pad .uebung{padding-top:calc(20px + env(safe-area-inset-top,0px))}
+.pad #menue{max-width:660px;height:76px;border-radius:30px}
+.pad #menue button{font-size:.82rem}.pad #menue .i{width:27px;height:27px}
+.pad #kik-player{max-width:660px;padding:12px 16px}.pad body.kp-open{padding-bottom:calc(var(--menue-h) + 120px)}
+.pad :is(.zeile,.l-zeile){min-height:64px}.pad .audio-btn{min-height:50px}
+@media (max-width:599px){.pad :is(.l-liste,.zeilen),.pad .start .zeilen{grid-template-columns:minmax(0,1fr)!important}}
+
+/* Mac-Format (format.js): Seitenleiste, volle Breite. Regeln mit .weit gelten für Mac und iPad */
 .mac{--seite:240px;scrollbar-gutter:stable}
 .mac body{padding:0 48px 72px calc(var(--seite) + 48px)}
 .mac body.kp-open{padding-bottom:130px}
@@ -354,8 +365,8 @@ html:not(.mac) #menue:has(button:nth-child(6)) button{font-size:.66rem}html:not(
 .mac main{max-width:1080px}
 .mac main::after{display:none}
 .mac .view{padding-top:44px}.mac .view:has(>.leiste){padding-top:8px}.mac .uebung{padding-top:20px;margin-bottom:-72px}
-.mac h1{font-size:2.5rem}
-.mac :is(.leiste,.sprung){margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px;border-radius:0 0 18px 18px}
+.weit h1{font-size:2.5rem}
+.weit :is(.leiste,.sprung){margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px;border-radius:0 0 18px 18px}
 .mac #menue{top:0;bottom:0;left:0;right:auto;width:var(--seite);height:auto;max-width:none;margin:0;flex-direction:column;justify-content:flex-start;gap:4px;padding:34px 14px;border-width:0 1px 0 0;border-color:var(--line);border-radius:0;box-shadow:none;background:rgba(7,26,19,.72)}
 .mac #menue::before{content:attr(data-name);font-size:1.42rem;font-weight:650;letter-spacing:-.018em;padding:0 14px;margin:0 0 22px}
 .mac #menue button{flex:none;flex-direction:row;justify-content:flex-start;gap:14px;height:48px;padding:0 14px;border-radius:14px;font-size:1rem}
@@ -363,53 +374,53 @@ html:not(.mac) #menue:has(button:nth-child(6)) button{font-size:.66rem}html:not(
 .mac #kik-player{left:calc(var(--seite) + 24px);right:24px;bottom:18px}
 .mac #kik-toast{left:calc(50% + var(--seite)/2);bottom:96px}
 /* Lesetexte bleiben schmal genug zum Lesen */
-.mac :is(.lesen,.dua-lesen,.uebung){max-width:760px;margin-left:auto;margin-right:auto}
-.mac .view>p:not([lang]){max-width:72ch}
-.mac .feld:has(>input){max-width:340px}
+.weit :is(.lesen,.dua-lesen,.uebung){max-width:760px;margin-left:auto;margin-right:auto}
+.weit .view>p:not([lang]){max-width:72ch}
+.weit .feld:has(>input){max-width:340px}
 /* Listen und Kacheln */
-.mac :is(.l-liste,.zeilen){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px;padding:4px 24px}
-.mac :is(.l-liste,.zeilen)>:only-child{grid-column:1/-1}
-.mac :is(.l-liste,.zeilen)>:nth-last-child(2):nth-child(odd){border-bottom:0}
-.mac .start .zeilen{gap:14px;padding:0;background:none;border:0;border-radius:0}
-.mac .start .zeilen>*{display:flex;align-items:center;background:linear-gradient(165deg,#0f2f23,var(--flaeche) 55%);border:1px solid var(--line)!important;border-radius:24px;padding:20px 22px}
-.mac .start .zeilen>div>*{flex:1;min-width:0;padding:0;border:0}
-.mac :is(.jetzt-lernen,.off-start){padding:26px 28px}
-.mac :is(.jetzt-lernen,.off-start) .audio-btn{width:auto;min-width:260px}
-.mac .off-start .audio-note{text-align:left}
-.mac .u-knoepfe{display:flex;flex-wrap:wrap}
-.mac button:is(.zeile,.l-zeile):hover .i,.mac #menue button:hover{color:var(--ink)}
+.weit :is(.l-liste,.zeilen){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px;padding:4px 24px}
+.weit :is(.l-liste,.zeilen)>:only-child{grid-column:1/-1}
+.weit :is(.l-liste,.zeilen)>:nth-last-child(2):nth-child(odd){border-bottom:0}
+.weit .start .zeilen{gap:14px;padding:0;background:none;border:0;border-radius:0}
+.weit .start .zeilen>*{display:flex;align-items:center;background:linear-gradient(165deg,#0f2f23,var(--flaeche) 55%);border:1px solid var(--line)!important;border-radius:24px;padding:20px 22px}
+.weit .start .zeilen>div>*{flex:1;min-width:0;padding:0;border:0}
+.weit :is(.jetzt-lernen,.off-start){padding:26px 28px}
+.weit :is(.jetzt-lernen,.off-start) .audio-btn{width:auto;min-width:260px}
+.weit .off-start .audio-note{text-align:left}
+.weit .u-knoepfe{display:flex;flex-wrap:wrap}
+.weit button:is(.zeile,.l-zeile):hover .i,.mac #menue button:hover{color:var(--ink)}
 .mac #menue [aria-current]:hover{color:var(--accent)}
 /* Koran: dein Stand rechts neben der Liste */
-.mac .view:has(>#k-stand){display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:36px;align-content:start}
-.mac .view:has(>#k-stand)>*{grid-column:1}
-.mac .view:has(>#k-stand)>#k-stand{grid-column:2;grid-row:2/span 12;position:sticky;top:24px;align-self:start}
+.weit .view:has(>#k-stand){display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:36px;align-content:start}
+.weit .view:has(>#k-stand)>*{grid-column:1}
+.weit .view:has(>#k-stand)>#k-stand{grid-column:2;grid-row:2/span 12;position:sticky;top:24px;align-self:start}
 /* Sure: Übersetzung links, Arabisch rechts daneben */
-.mac .lesesure .verse-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:44px;align-items:start}
-.mac .lesesure .vers-kopf{grid-column:1/-1}
-.mac .lesesure .verse-item .de{grid-column:1;grid-row:2;padding-top:16px}
-.mac .lesesure .verse-item .ar{grid-column:2;grid-row:2}
-.mac .lesesure .fliesstext{max-width:860px;margin-left:auto;margin-right:auto}
+.weit .lesesure .verse-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:44px;align-items:start}
+.weit .lesesure .vers-kopf{grid-column:1/-1}
+.weit .lesesure .verse-item .de{grid-column:1;grid-row:2;padding-top:16px}
+.weit .lesesure .verse-item .ar{grid-column:2;grid-row:2}
+.weit .lesesure .fliesstext{max-width:860px;margin-left:auto;margin-right:auto}
 /* Unterricht: Erklärungen zum Anhören bleiben neben dem Text stehen */
-.mac .u-lektion:has(>.u-toene){max-width:none;display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:48px;align-content:start}
-.mac .u-lektion:has(>.u-toene)>*{grid-column:1}
-.mac .u-lektion>.leiste{grid-column:1/-1!important}
-.mac .u-lektion>.u-toene{grid-column:2!important;grid-row:2/span 12;position:sticky;top:76px;align-self:start;max-height:calc(100vh - 200px);overflow-y:auto}
+.weit .u-lektion:has(>.u-toene){max-width:none;display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:48px;align-content:start}
+.weit .u-lektion:has(>.u-toene)>*{grid-column:1}
+.weit .u-lektion>.leiste{grid-column:1/-1!important}
+.weit .u-lektion>.u-toene{grid-column:2!important;grid-row:2/span 12;position:sticky;top:76px;align-self:start;max-height:calc(100vh - 200px);overflow-y:auto}
 /* Gebet: Zeiten links, Richtung rechts */
-.mac .view:has(>.g-card){display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:36px;align-content:start}
-.mac .view:has(>.g-card)>:is(h1,.g-card){grid-column:1}
-.mac .view:has(>.g-card)>.kompass-knopf{grid-column:2;grid-row:2;align-self:start}
-.mac .q-wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.weit .view:has(>.g-card){display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:36px;align-content:start}
+.weit .view:has(>.g-card)>:is(h1,.g-card){grid-column:1}
+.weit .view:has(>.g-card)>.kompass-knopf{grid-column:2;grid-row:2;align-self:start}
+.weit .q-wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
 @media (max-width:1099px){
   .mac{--seite:200px}
   .mac body{padding-right:32px;padding-left:calc(var(--seite) + 32px)}
-  .mac .view:is(:has(>#k-stand),:has(>.g-card)),.mac .u-lektion:has(>.u-toene){display:block}
-  .mac .view:has(>#k-stand)>#k-stand,.mac .u-lektion>.u-toene{position:static;max-height:none}
-  .mac .u-lektion:has(>.u-toene){max-width:760px}
+  .weit .view:is(:has(>#k-stand),:has(>.g-card)),.weit .u-lektion:has(>.u-toene){display:block}
+  .weit .view:has(>#k-stand)>#k-stand,.weit .u-lektion>.u-toene{position:static;max-height:none}
+  .weit .u-lektion:has(>.u-toene){max-width:760px}
 }
 @media (max-width:899px){
   .mac{--seite:76px}
   .mac #menue{padding:24px 10px}.mac #menue::before{display:none}.mac #menue button{justify-content:center;padding:0}.mac #menue span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .mac body{padding-right:22px;padding-left:calc(var(--seite) + 22px)}
   .mac :is(.l-liste,.zeilen),.mac .start .zeilen,.mac .q-wrap{grid-template-columns:minmax(0,1fr)}
-  .mac .lesesure .verse-item{display:block}
+  .weit .lesesure .verse-item{display:block}
 }
