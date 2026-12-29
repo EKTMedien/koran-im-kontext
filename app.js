@@ -380,6 +380,8 @@ document.title = APP_NAME;
   const h = location.hash.slice(1); setzeZiel(h);
   try { history.replaceState({y: 0, tiefe: 0}, ""); history.scrollRestoration = "manual"; } catch (e) {}
   if (AUD.banner()) el("hinweis").innerHTML = AUD.banner();
+  // Freigeschaltete Duʿā-Aufnahmen bleiben freigeschaltet, auch wenn das Gerät den Ton einmal wegräumt
+  if (AUD.hatSchluessel("ve11")) AUD.merkeSchluessel({}); else if (UNT.offen()) UNT.lade();
   if (LEKTIONEN_ALLE.length < window.SUREN.length || !window.SURATEXT) {
     el("hinweis").innerHTML = `<div class="app-banner"><p>Ein Teil der App wurde nicht geladen. Prüf deine Verbindung und lade neu.</p><button type="button" class="audio-btn">Neu laden</button></div>`;
     el("hinweis").querySelector("button").onclick = () => location.reload();

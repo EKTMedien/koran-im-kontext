@@ -22,7 +22,7 @@ function paket(){
 const importiere = roh => crypto.subtle.importKey("raw", roh, "AES-GCM", false, ["decrypt"]);
 const entschluessle = (k, b) => crypto.subtle.decrypt({name: "AES-GCM", iv: b.slice(0, 12)}, k, b.slice(12));
 function setze(d){
-  D = d; lektionen = new Map(); fragen = new Map();
+  D = d; lektionen = new Map(); fragen = new Map(); if (d.duas) TON().merkeSchluessel(d.duas);
   d.faecher.forEach(F => { let nr = 0; F.lektionen = [];
     F.kapitel.forEach(c => c.lektionen.forEach(l => {
       l.fach = F; l.nr = ++nr; F.lektionen.push(l); lektionen.set(l.id, l);
@@ -310,11 +310,11 @@ function startZeile(){
   const h = faellig().length, w = weiterMit();
   return h ? {klein: "Unterricht", gross: h === 1 ? "1 Frage wiederholen" : `${h} Fragen wiederholen`, unter: "Heute dran", ziel: "unterricht"} : w ? {klein: "Unterricht", gross: w.titel, unter: `${w.fach.titel} · Lektion ${w.nr}`, ziel: "lektion-" + w.id} : {klein: "Unterricht", gross: "Alles geschafft", unter: "Heute nichts zu wiederholen", ziel: "unterricht"};
 }
-const viewCode = () => `<div class="view lesen">${leiste("Mehr", "mehr")}<h1>Code eingeben</h1><p class="lead">Schaltet deinen eigenen Bereich auf diesem Gerät frei. Nur einmal nötig.</p>
-  <form id="u-code"><label class="feld">Code<input type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="40"></label><button type="submit" class="audio-btn">Freischalten</button></form></div>`;
+const viewCode = () => `<div class="view lesen">${leiste("Mehr", "mehr")}<h1>Code eingeben</h1><p class="lead">Schaltet deinen eigenen Bereich auf diesem Gerät frei. Nur einmal nötig. Bietet dein Gerät an, den Code zu sichern, sag Ja.</p>
+  <form id="u-code"><input type="text" class="nur-vorlesen" name="username" autocomplete="username" value="Tadabbur" tabindex="-1" aria-hidden="true" readonly><label class="feld">Code<input type="password" id="u-code-feld" name="password" autocomplete="current-password" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="40"></label><button type="submit" class="audio-btn">Freischalten</button></form></div>`;
 function bindCode(root){
   const f = root.querySelector("#u-code"); if (!f) return;
-  f.onsubmit = async e => { e.preventDefault(); const b = f.querySelector("button"), i = f.querySelector("input"); b.disabled = true; b.textContent = "Moment …"; const m = await oeffne(i.value); if (m) { b.disabled = false; b.textContent = "Freischalten"; TON().toast(m); return; } window.ersetze("unterricht"); };
+  f.onsubmit = async e => { e.preventDefault(); const b = f.querySelector("button"), i = f.querySelector("#u-code-feld"); b.disabled = true; b.textContent = "Moment …"; const m = await oeffne(i.value); if (m) { b.disabled = false; b.textContent = "Freischalten"; TON().toast(m); return; } window.ersetze("unterricht"); };
 }
 
 /* ───────── Sicherung ───────── */
@@ -330,5 +330,5 @@ function einspielen(d){
   if (kid(d["kik-u-letzte"]) && !lies("kik-u-letzte", null)) merke("kik-u-letzte", d["kik-u-letzte"]);
 }
 
-window.KIK_UNTERRICHT = {offen: () => offen() && moeglich(), moeglich, lade, ziel, ueben, view, bind, startZeile, viewCode, bindCode, MITNEHMEN, einspielen};
+window.KIK_UNTERRICHT = {offen: () => offen() && moeglich(), moeglich, lade, ziel, ueben, view, bind, startZeile, viewCode, bindCode, oeffne, MITNEHMEN, einspielen};
 })();

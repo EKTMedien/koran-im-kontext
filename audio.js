@@ -53,13 +53,15 @@ function fmtMB(mb){ return mb >= 1000 ? (mb/1000).toFixed(1).replace(".", ",") +
 /* ───────── Cache-Status ───────── */
 const EIGEN = "kik-eigene-ton-v1"; // selbst geladene Aufnahmen, bleiben nur auf diesem Gerät
 let cachedSet = new Set(), eigenSet = new Set();
-let cacheLoaded = false;
+let cacheLoaded = false, eigenGeladen = !OFFLINE_OK;
+// Eigene Aufnahmen zuerst und für sich: Die Liste des ganzen Korans kann auf dem Handy Sekunden dauern oder fehlschlagen
+const eigenLaden = OFFLINE_OK ? caches.open(EIGEN).then(c => c.keys()).then(k => { k.forEach(r => eigenSet.add(r.url.split("/").pop())); }).catch(() => {}).then(() => { eigenGeladen = true; }) : Promise.resolve();
 async function loadCached(){
   if (!OFFLINE_OK) { cacheLoaded = true; return cachedSet; }
+  await eigenLaden;
   try {
     const c = await caches.open(CACHE);
     cachedSet = new Set((await c.keys()).map(r => r.url));
-    eigenSet = new Set((await (await caches.open(EIGEN)).keys()).map(r => r.url.split("/").pop()));
   } catch (e) { cachedSet = new Set(); }
   cacheLoaded = true;
   return cachedSet;
@@ -182,9 +184,9 @@ audio.addEventListener("timeupdate", () => { if (istRede() && !laedt) dispatchEv
 function stand(){ const it = queue[qi]; return {kennung: it && it.hole ? it.kennung : null, zeit: audio.currentTime || 0, dauer: laedt ? 0 : audio.duration || 0, dua: it ? it.dua : null, satz: it && it.satz !== undefined ? it.satz : null, spielt: playing, laedt}; }
 
 /* ───────── Eigene Aufnahme ───────── */
-async function ladeEigene(id, datei){
+async function ladeEigene(id, datei, still){
   const d = findDua(id); if (!d || !datei || !OFFLINE_OK) return;
-  toast("Aufnahme wird vorbereitet …");
+  if (!still) toast("Aufnahme wird vorbereitet …");
   try {
     const t = await dekodiere(await datei.arrayBuffer()), sek = t.daten.length / t.rate;
     if (sek < 1) throw new Error("leer");
@@ -194,20 +196,42 @@ async function ladeEigene(id, datei){
     const b = wav([d.eigen ? t.daten.subarray(0, Math.round(35.2 * t.rate)) : t.daten], t.rate, false);
     askPersist();
     await (await caches.open(EIGEN)).put(eigenUrl(id), new Response(b, {headers: {"Content-Type": "audio/wav"}}));
-    eigenSet.add(id); dekodiert.delete(eigenUrl(id)); rerender(); toast("Aufnahme gespeichert. Sie liegt nur auf diesem Gerät.");
-  } catch (e) { toast("Diese Datei konnte nicht gelesen werden. Nimm eine MP3- oder M4A-Datei."); }
+    eigenSet.add(id); dekodiert.delete(eigenUrl(id)); rerender(); if (!still) toast("Aufnahme gespeichert. Sie liegt nur auf diesem Gerät.");
+  } catch (e) { if (!still) toast("Diese Datei konnte nicht gelesen werden. Nimm eine MP3- oder M4A-Datei."); }
 }
-/* Private Aufnahme: liegt verschlüsselt in audio/<id>.bin (16 Byte Salz, 12 Byte Nonce, AES-GCM) und spielt nur mit dem Code. */
+/* Private Aufnahme: liegt verschlüsselt in audio/<id>.bin (16 Byte Salz, 12 Byte Nonce, AES-GCM) und spielt nur mit dem Code.
+   Der Schlüssel bleibt auf dem Gerät. Fehlt die Aufnahme einmal, holt die App sie damit selbst zurück und fragt nie wieder nach dem Code. */
+const DUA_SCHLUESSEL = "kik-dua-schluessel";
+const schluessel = () => { try { return JSON.parse(localStorage.getItem(DUA_SCHLUESSEL)) || {}; } catch (e) { return {}; } };
+const b64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+async function holeEigene(id, roh, still){
+  const r = await fetch(`audio/${id}.bin`); if (!r.ok) throw new Error("netz"); const b = await r.arrayBuffer();
+  const s = await crypto.subtle.importKey("raw", roh, "AES-GCM", false, ["decrypt"]);
+  await ladeEigene(id, new Blob([await crypto.subtle.decrypt({name: "AES-GCM", iv: b.slice(16, 28)}, s, b.slice(28))]), still);
+}
+// Beim Start und nach dem Freischalten des Unterrichts (der bringt den Schlüssel mit): fehlende Aufnahmen still wiederherstellen
+async function merkeSchluessel(neu){
+  const k = {...schluessel(), ...neu}; try { localStorage.setItem(DUA_SCHLUESSEL, JSON.stringify(k)); } catch (e) {}
+  await eigenLaden;
+  for (const id of Object.keys(k)) if (!eigenSet.has(id)) try { await holeEigene(id, b64(k[id]), true); } catch (e) {}
+}
 async function schalteFrei(id, code, form){
-  code = code.replace(/\D/g, ""); if (!code) return;
+  code = code.trim(); if (!code) return;
   const knopf = form.querySelector("[type=submit]"); knopf.disabled = true; knopf.textContent = "Moment …";
   const fertig = t => { knopf.disabled = false; knopf.textContent = "Fertig"; toast(t); };
+  if (/[a-z]/i.test(code)) { // Der Code vom Unterricht öffnet auch die Duʿā
+    const m = await window.KIK_UNTERRICHT.oeffne(code); if (m) { fertig(m); return; }
+    await merkeSchluessel({}); window.neuZeichnen(); return;
+  }
+  code = code.replace(/\D/g, "");
   let b;
   try { const r = await fetch(`audio/${id}.bin`); if (!r.ok) throw 0; b = await r.arrayBuffer(); } catch (e) { fertig("Die Aufnahme konnte nicht geladen werden. Prüf deine Verbindung."); return; }
   try {
-    const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveKey"]);
-    const s = await crypto.subtle.deriveKey({name: "PBKDF2", hash: "SHA-256", salt: b.slice(0, 16), iterations: 1000000}, k, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
+    const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveBits"]);
+    const roh = new Uint8Array(await crypto.subtle.deriveBits({name: "PBKDF2", hash: "SHA-256", salt: b.slice(0, 16), iterations: 1000000}, k, 256));
+    const s = await crypto.subtle.importKey("raw", roh, "AES-GCM", false, ["decrypt"]);
     b = await crypto.subtle.decrypt({name: "AES-GCM", iv: b.slice(16, 28)}, s, b.slice(28));
+    try { localStorage.setItem(DUA_SCHLUESSEL, JSON.stringify({...schluessel(), [id]: btoa(String.fromCharCode(...roh))})); } catch (e) {}
   } catch (e) { fertig("Der Code stimmt nicht."); return; }
   await ladeEigene(id, new Blob([b])); knopf.disabled = false; knopf.textContent = "Fertig";
 }
@@ -215,8 +239,10 @@ async function loescheEigene(id){ await (await caches.open(EIGEN)).delete(eigenU
 function tonFehlt(d){
   if (!AUDIO_OK) return d.koran || d.hisn || d.ref || d.eigen ? `<a class="audio-btn ghost" href="${PAGES_URL}#ueben-${d.id}" target="_blank" rel="noopener">${I("spielen")}In der App anhören</a>` : `<span class="audio-note">Ohne Aufnahme</span>`;
   if (!OFFLINE_OK) return `<span class="audio-note">Ohne Aufnahme</span>`;
+  if (d.eigen && !eigenGeladen) return `<span class="audio-note" data-eigen-wartet>Aufnahme wird geladen …</span>`;
+  if (d.eigen && schluessel()[d.id]) return `<button type="button" class="audio-btn ghost" data-eigen-holen="${d.id}">${I("spielen")}Aufnahme laden</button>`;
   if (d.eigen) return `<div class="code-box"><button type="button" class="audio-btn ghost" data-code-auf>${I("spielen")}Anhören</button>
-    <form data-code="${d.id}" hidden><label><span>Einmal den Code eingeben, danach spielt sie immer.</span><input type="text" inputmode="numeric" autocomplete="off" maxlength="14" aria-label="Code"></label><button type="submit" class="audio-btn">Fertig</button></form></div>`;
+    <form data-code="${d.id}" hidden><label><span>Einmal den Code eingeben, danach spielt sie immer. Der Code vom Unterricht geht auch.</span><input type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="20" aria-label="Code"></label><button type="submit" class="audio-btn">Fertig</button></form></div>`;
   return `<label class="audio-btn ghost">${I("laden")}Aufnahme laden<input type="file" accept="audio/*,.mp3,.m4a" class="nur-vorlesen" data-eigen="${d.id}"></label>`;
 }
 
@@ -491,7 +517,7 @@ function verseActions(s, v){
 }
 function duaActions(d){
   if (!hatTon(d)) return tonFehlt(d);
-  return `<button type="button" class="audio-btn ghost" data-play-dua="${d.id}">${I("spielen")}Anhören</button>${istEigen(d) ? `<button type="button" class="textknopf" data-eigen-weg="${d.id}">Aufnahme entfernen</button>` : ""}`;
+  return `<button type="button" class="audio-btn ghost" data-play-dua="${d.id}">${I("spielen")}Anhören</button>${istEigen(d) && !d.eigen ? `<button type="button" class="textknopf" data-eigen-weg="${d.id}">Aufnahme entfernen</button>` : ""}`;
 }
 function banner(){
   if (AUDIO_OK) return "";
@@ -512,9 +538,11 @@ function bind(root){
   root.querySelectorAll("[data-eigen]").forEach(x => x.onchange = () => ladeEigene(x.dataset.eigen, x.files[0]));
   root.querySelectorAll("[data-code-auf]").forEach(b => b.onclick = () => { const f = b.nextElementSibling; b.hidden = true; f.hidden = false; f.querySelector("input").focus(); });
   root.querySelectorAll("[data-code]").forEach(f => f.onsubmit = e => { e.preventDefault(); schalteFrei(f.dataset.code, f.querySelector("input").value, f); });
+  root.querySelectorAll("[data-eigen-holen]").forEach(b => b.onclick = async () => { b.disabled = true; try { await holeEigene(b.dataset.eigenHolen, b64(schluessel()[b.dataset.eigenHolen])); } catch (e) { b.disabled = false; toast("Die Aufnahme konnte nicht geladen werden. Prüf deine Verbindung."); } });
   root.querySelectorAll("[data-eigen-weg]").forEach(b => b.onclick = () => loescheEigene(b.dataset.eigenWeg));
   root.querySelectorAll("[data-save-sura]").forEach(b => b.onclick = () => saveSura(+b.dataset.saveSura));
   const after = () => root.querySelectorAll("[data-sura-state]").forEach(x => setSuraState(+x.dataset.suraState, job && job.s === +x.dataset.suraState ? "Speichert …" : ""));
+  if (!eigenGeladen) eigenLaden.then(() => { if (document.querySelector("[data-eigen-wartet]")) rerender(); });
   if (cacheLoaded) after(); else loadCached().then(() => { after(); if (root.querySelector(".off-widget, .off-start, [data-eigen], [data-code]")) rerender(); });
   updateUI(false);
   root.querySelectorAll("[data-off]").forEach(b => b.onclick = () => {
@@ -573,5 +601,5 @@ function viewOffline(){
   return html;
 }
 
-window.KIK_AUDIO = {AUDIO_OK, OFFLINE_OK, PAGES_URL, suraToolbar, verseActions, duaActions, hatTon, zusammen, spieleSatz, spieleListe, springe, umschalten: toggle, naechstesTempo, tempoText, vorbereiten, stand, tonFehlt, toast, askPersist, offlineWidget, startOffline, offlineStand, banner, bind, viewOffline, playSura, stop};
+window.KIK_AUDIO = {merkeSchluessel, hatSchluessel: id => !!schluessel()[id], AUDIO_OK, OFFLINE_OK, PAGES_URL, suraToolbar, verseActions, duaActions, hatTon, zusammen, spieleSatz, spieleListe, springe, umschalten: toggle, naechstesTempo, tempoText, vorbereiten, stand, tonFehlt, toast, askPersist, offlineWidget, startOffline, offlineStand, banner, bind, viewOffline, playSura, stop};
 })();
