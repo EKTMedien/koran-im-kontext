@@ -22,7 +22,7 @@ ersetze("manifest.webmanifest", r'("(?:short_)?name": ")[^"]*(")', 2)
 ersetze("app.js", r'(const APP_NAME = ")[^"]*(")', 1)
 endungen = (".js", ".css", ".png", ".webmanifest", ".woff2", ".m4a", ".mp3", ".bin")
 dateien = ["index.html"]
-for ordner in (".", "fonts", "audio"):
+for ordner in (".", "fonts", "audio", "eigen"):  # eigen/ton bleibt draußen, das lädt unterricht.js bei Bedarf
     if os.path.isdir(ordner):
         for f in sorted(os.listdir(ordner)):
             if f.endswith(endungen) and f != "sw.js":
@@ -38,4 +38,5 @@ if os.path.isdir("ios"):
     shutil.rmtree("ios/web", ignore_errors=True)
     for f in dateien:
         ziel = "ios/web/" + f; os.makedirs(os.path.dirname(ziel), exist_ok=True); shutil.copyfile(f, ziel)
+    if os.path.isdir("eigen/ton"): shutil.copytree("eigen/ton", "ios/web/eigen/ton")
 print(f"sw.js: Version {version}, {len(dateien)} Dateien, {sum(os.path.getsize(f) for f in dateien) / 1e6:.1f} MB")

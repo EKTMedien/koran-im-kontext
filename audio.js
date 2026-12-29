@@ -79,7 +79,11 @@ let queue = [], qi = -1, blobUrl = null, repeatOne = false, playing = false, lae
 // Der Zwischenspeicher nimmt nur https-Adressen an, in der iPhone-App dient deshalb die Web-Adresse als Name
 let tempo = 1; try { const t = +localStorage.getItem("kik-tempo"); if ([.75, .5].includes(t)) tempo = t; } catch (e) {}
 const tempoZahl = () => String(tempo).replace(".", ",") + "×", tempoText = () => `<b>${tempoZahl()}</b><span>Tempo</span>`;
-function setzeTempo(){ audio.defaultPlaybackRate = audio.playbackRate = tempo; audio.preservesPitch = audio.webkitPreservesPitch = true; }
+// Erklärungen aus dem Unterricht haben ihr eigenes Tempo, das auch schneller geht
+let rede = 1; try { const t = +localStorage.getItem("kik-u-tempo"); if ([1.25, 1.5, .75].includes(t)) rede = t; } catch (e) {}
+const istRede = () => !!(queue[qi] && queue[qi].hole);
+function naechstesRedeTempo(){ rede = rede === 1 ? 1.25 : rede === 1.25 ? 1.5 : rede === 1.5 ? .75 : 1; try { localStorage.setItem("kik-u-tempo", rede); } catch (e) {} setzeTempo(); updateUI(false); }
+function setzeTempo(){ audio.defaultPlaybackRate = audio.playbackRate = istRede() ? rede : tempo; audio.preservesPitch = audio.webkitPreservesPitch = true; }
 function naechstesTempo(){ tempo = tempo === 1 ? .75 : tempo === .75 ? .5 : 1; try { localStorage.setItem("kik-tempo", tempo); } catch (e) {} setzeTempo(); updateUI(false); }
 const eigenUrl = id => new URL("eigener-ton/" + id, APP ? PAGES_URL : location.href.split("#")[0]).href;
 const istEigen = d => eigenSet.has(d.id);
@@ -171,7 +175,11 @@ function spieleSatz(d, i, wdh){
   repeatOne = false;
   queue = [{stuecke: stuecke(d, i), wdh, label: d.titel + nr, dua: d.id, satz: i, sub: quelleName(d)}]; playIndex(0);
 }
-function stand(){ const it = queue[qi]; return {dua: it ? it.dua : null, satz: it && it.satz !== undefined ? it.satz : null, spielt: playing, laedt}; }
+function spieleListe(l){ repeatOne = false; queue = l; playIndex(0); }
+function springe(anteil){ if (istRede() && audio.duration) { audio.currentTime = Math.min(anteil * audio.duration, audio.duration - .2); updateUI(false); } }
+function spule(sek){ if (audio.duration) { audio.currentTime = Math.max(0, Math.min(audio.duration - .2, audio.currentTime + sek)); updateUI(false); } }
+audio.addEventListener("timeupdate", () => { if (istRede() && !laedt) dispatchEvent(new Event("kik-ton")); });
+function stand(){ const it = queue[qi]; return {kennung: it && it.hole ? it.kennung : null, zeit: audio.currentTime || 0, dauer: laedt ? 0 : audio.duration || 0, dua: it ? it.dua : null, satz: it && it.satz !== undefined ? it.satz : null, spielt: playing, laedt}; }
 
 /* ───────── Eigene Aufnahme ───────── */
 async function ladeEigene(id, datei){
@@ -231,10 +239,10 @@ async function playIndex(i){
   qi = i;
   const it = queue[i], nr = ++lauf;
   audio.loop = !!it.wdh;
-  if (it.stuecke) {
+  if (it.stuecke || it.hole) {
     // Das iPhone erlaubt Ton nur direkt beim Tippen, deshalb startet sofort Stille und der Satz folgt.
     laedt = true; audio.loop = false; audio.src = STILLE; audio.play().catch(() => {}); updateUI(false);
-    let b; try { b = await schnitt(it.stuecke, it.wdh); } catch (e) { b = null; }
+    let b; try { b = await (it.hole ? it.hole() : schnitt(it.stuecke, it.wdh)); } catch (e) { b = null; }
     if (nr !== lauf) return;
     laedt = false;
     if (!b) { stop(); toast(navigator.onLine === false ? "Du bist offline und diese Aufnahme ist noch nicht gespeichert." : "Die Aufnahme konnte nicht geladen werden. Prüf deine Verbindung."); return; }
@@ -310,10 +318,10 @@ function ensurePlayer(){
   player.addEventListener("click", e => {
     const b = e.target.closest("[data-kp]"); if (!b) return;
     const k = b.dataset.kp;
-    if (k === "prev") prev(); else if (k === "next") next(); else if (k === "toggle") toggle();
-    else if (k === "tempo") naechstesTempo();
+    if (k === "prev") { if (istRede()) spule(-15); else prev(); } else if (k === "next") { if (istRede()) spule(15); else next(); } else if (k === "toggle") toggle();
+    else if (k === "tempo") { if (istRede()) naechstesRedeTempo(); else naechstesTempo(); }
     else if (k === "stop") stop();
-    else if (k === "repeat") { repeatOne = !repeatOne; audio.loop = false; if (queue[qi]) queue[qi].wdh = false; updateUI(false); toast(repeatOne ? "Der Vers läuft jetzt in Schleife." : "Wiederholen aus."); }
+    else if (k === "repeat") { repeatOne = !repeatOne; audio.loop = false; if (queue[qi]) queue[qi].wdh = false; updateUI(false); toast(repeatOne ? (istRede() ? "Die Erklärung läuft jetzt in Schleife." : "Der Vers läuft jetzt in Schleife.") : "Wiederholen aus."); }
   });
   toastEl = document.createElement("div");
   toastEl.id = "kik-toast"; toastEl.hidden = true; toastEl.setAttribute("role", "status");
@@ -336,12 +344,13 @@ function updateUI(scroll){
   else if (it.basmalaFor) title = sure(it.basmalaFor).name + " · Basmala";
   else title = sure(it.s).name + " " + it.s + ":" + it.v;
   player.querySelector(".kp-title").textContent = title;
-  player.querySelector(".kp-sub").textContent = (it.sub || RECITER_NAME) + (queue.length > 1 ? ` · ${qi + 1}/${queue.length}` : "") + (!it.stuecke && cachedSet.has(itemUrl(it)) ? " · offline" : "");
+  player.querySelector(".kp-sub").textContent = (it.sub || RECITER_NAME) + (queue.length > 1 ? ` · ${qi + 1}/${queue.length}` : "") + (!it.stuecke && !it.hole && cachedSet.has(itemUrl(it)) ? " · offline" : "");
   player.querySelector(".kp-main").innerHTML = I(playing ? "pause" : "spielen");
   player.querySelector(".kp-repeat").classList.toggle("on", repeatOne); player.querySelector(".kp-repeat").setAttribute("aria-pressed", repeatOne);
-  player.querySelector(".kp-tempo").textContent = tempoZahl(); player.querySelector(".kp-tempo").classList.toggle("on", tempo !== 1);
+  player.querySelector(".kp-tempo").textContent = istRede() ? String(rede).replace(".", ",") + "×" : tempoZahl(); player.querySelector(".kp-tempo").classList.toggle("on", (istRede() ? rede : tempo) !== 1);
+  [["prev", istRede() ? "<b>−15</b>" : I("zurueckspulen"), istRede() ? "15 Sekunden zurück" : "Zurück"], ["next", istRede() ? "<b>+15</b>" : I("vorspulen"), istRede() ? "15 Sekunden vor" : "Weiter"]].forEach(([k, h, l]) => { const b = player.querySelector(`[data-kp="${k}"]`); if (b.getAttribute("aria-label") !== l || !b.dataset.da) { b.innerHTML = h; b.setAttribute("aria-label", l); b.dataset.da = 1; } });
   let target = null;
-  if (!it.dua && !it.basmalaFor) target = document.querySelector(`[data-vk="${it.s}:${it.v}"]`);
+  if (!it.dua && !it.hole && !it.basmalaFor) target = document.querySelector(`[data-vk="${it.s}:${it.v}"]`);
   if (target) {
     target.classList.add("playing");
     if (scroll && queue.length > 1) target.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center"});
@@ -561,5 +570,5 @@ function viewOffline(){
   return html;
 }
 
-window.KIK_AUDIO = {AUDIO_OK, OFFLINE_OK, PAGES_URL, suraToolbar, verseActions, duaActions, hatTon, zusammen, spieleSatz, naechstesTempo, tempoText, vorbereiten, stand, tonFehlt, toast, askPersist, offlineWidget, startOffline, offlineStand, banner, bind, viewOffline, playSura, stop};
+window.KIK_AUDIO = {AUDIO_OK, OFFLINE_OK, PAGES_URL, suraToolbar, verseActions, duaActions, hatTon, zusammen, spieleSatz, spieleListe, springe, umschalten: toggle, naechstesTempo, tempoText, vorbereiten, stand, tonFehlt, toast, askPersist, offlineWidget, startOffline, offlineStand, banner, bind, viewOffline, playSura, stop};
 })();

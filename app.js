@@ -6,16 +6,17 @@ const LEKTIONEN_ALLE = ["LEKTIONEN","LEKTIONEN2","LEKTIONEN3","LEKTIONEN4","LEKT
   .sort((a, b) => a.offb - b.offb);
 // Überall dieselbe Schreibweise der Surennamen wie in den Lektionen
 LEKTIONEN_ALLE.forEach(l => { const s = window.SUREN.find(x => x.n === l.sure); if (s) s.name = l.name; });
-const AUD = window.KIK_AUDIO, LERN = window.KIK_LERNEN, QIB = window.KIK_QIBLA, FORT = window.KIK_FORTSCHRITT, I = window.ICON;
+const AUD = window.KIK_AUDIO, LERN = window.KIK_LERNEN, QIB = window.KIK_QIBLA, FORT = window.KIK_FORTSCHRITT, UNT = window.KIK_UNTERRICHT, I = window.ICON;
 
-const state = {view: "start", lesson: null, sure: null, ueben: null, wieder: false, dua: null, dkat: null, sort: "buch", ort: "alle", q: "", gq: "", dq: "", dliste: "alle"};
+const state = {view: "start", unt: null, lesson: null, sure: null, ueben: null, wieder: false, dua: null, dkat: null, sort: "buch", ort: "alle", q: "", gq: "", dq: "", dliste: "alle"};
 window.state = state;
 const MENUE = [
   {id: "start", label: "Start", icon: "start", views: ["start"]},
   {id: "suren", label: "Koran", icon: "koran", views: ["suren", "pfad", "hifz"]},
   {id: "dua", label: "Duʿā", icon: "dua", views: ["dua"]},
+  {id: "unterricht", label: "Unterricht", icon: "unterricht", views: ["unterricht"], nur: () => UNT.offen()},
   {id: "qibla", label: "Gebet", icon: "gebet", views: ["qibla", "kompass"]},
-  {id: "mehr", label: "Mehr", icon: "mehr", views: ["mehr", "brenn", "glossar", "quellen", "offline", "sichern"]},
+  {id: "mehr", label: "Mehr", icon: "mehr", views: ["mehr", "code", "brenn", "glossar", "quellen", "offline", "sichern"]},
 ];
 
 /* ───────── Helfer ───────── */
@@ -54,9 +55,11 @@ function viewStart(){
       <div id="s-gebet">${gebetZeile()}</div>
       ${kompassZeile()}
       ${hifzZeile()}
+      ${unterrichtZeile()}
       ${dua ? zeile("ueben-" + dua.id, "Duʿā auswendig lernen", esc(dua.titel), LERN.fortschritt(dua.id).text) : heute.length ? zeile("wieder-" + heute[0], "Heute wiederholen", esc(LERN.finde(heute[0]).titel), "Kannst du sie noch?") : zeile("dua", "Duʿā", "Duʿā aussuchen", "Und Satz für Satz auswendig lernen")}
     </div></div>`;
 }
+function unterrichtZeile(){ const z = UNT.startZeile(); return z ? zeile(z.ziel, z.klein, esc(z.gross), z.unter ? esc(z.unter) : "") : ""; }
 let startUhr = null;
 function bindStart(root){
   const koran = () => { const k = el("s-koran"); FORT.bind(k, () => { k.innerHTML = koranZeile(); bindGeh(k); koran(); }); };
@@ -277,7 +280,7 @@ function viewMehr(){
     ${zeile("offline", "Ohne Internet hören", "Offline und Ton", "Koran und Duʿās speichern")}
     ${zeile("glossar", "Arabisch verstehen", "Glossar", `${window.GLOSSAR.length} Schlüsselbegriffe`)}
     ${zeile("grundlagen", "Zum Einstieg", "Grundlagen", "Wie du den Koran richtig einordnest")}
-    ${zeile("quellen", "Woher es stammt", "Quellen und Methode")}</div></div>`;
+    ${zeile("quellen", "Woher es stammt", "Quellen und Methode")}</div>${UNT.moeglich() && !UNT.offen() ? `<button type="button" class="textknopf" data-geh="code">Code eingeben</button>` : ""}</div>`;
 }
 function viewBrenn(){
   const B = window.BRENNPUNKTE, feld = (t, x) => `<h3>${t}</h3><p>${esc(x)}</p>`;
@@ -305,9 +308,10 @@ const viewKompass = () => `<div class="view">${zurueckLeiste("Gebetsrichtung", "
 const viewOffline = () => AUD.viewOffline().replace('<div class="view">', `<div class="view">${zurueckLeiste("Offline und Ton", "mehr")}`);
 
 /* ───────── Navigation ───────── */
-const VIEWS = {start: viewStart, hifz: viewHifz, pfad: viewPfad, suren: viewSuren, dua: viewDua, qibla: () => QIB.view(), kompass: viewKompass, sichern: viewSichern, mehr: viewMehr, brenn: viewBrenn, glossar: viewGlossar, quellen: viewQuellen, offline: viewOffline};
+const VIEWS = {start: viewStart, hifz: viewHifz, pfad: viewPfad, suren: viewSuren, dua: viewDua, qibla: () => QIB.view(), kompass: viewKompass, sichern: viewSichern, mehr: viewMehr, brenn: viewBrenn, glossar: viewGlossar, code: () => UNT.viewCode(), unterricht: () => UNT.view(state.unt), quellen: viewQuellen, offline: viewOffline};
 function setzeZiel(h){
-  h = h === "gebet" ? "qibla" : h === "auswendig" ? "hifz" : h; state.lesson = null; state.sure = null; state.ueben = null; state.dua = null; state.dkat = null;
+  h = h === "gebet" ? "qibla" : h === "auswendig" ? "hifz" : h; state.lesson = null; state.sure = null; state.ueben = null; state.dua = null; state.dkat = null; state.unt = UNT.ziel(h);
+  if (state.unt) { state.view = "unterricht"; return; }
   const u = /^(ueben|wieder)-([a-z]+\d+)$/.exec(h), d = /^dua-([a-z]+\d+)$/.exec(h), l = /^l-?(\d+)$/.exec(h), k = /^duas-([a-z-]+)$/.exec(h), s = /^sure-(\d+)$/.exec(h);
   if (u && LERN.finde(u[2])) { state.view = LERN.istK(u[2]) ? "hifz" : "dua"; state.ueben = u[2]; state.wieder = u[1] === "wieder"; }
   else if (d && LERN.finde(d[1])) { state.view = "dua"; state.dua = d[1]; }
@@ -315,7 +319,7 @@ function setzeZiel(h){
   else if (l && lektionVon("l" + l[1])) { state.view = "suren"; state.lesson = "l" + l[1]; }
   else if (s && window.SUREN.some(x => x.n === +s[1])) { state.view = "suren"; state.sure = +s[1]; }
   else if (h === "grundlagen") { state.view = "mehr"; state.lesson = h; }
-  else state.view = VIEWS[h] ? h : "start";
+  else state.view = VIEWS[h] && h !== "unterricht" ? h : "start";
   if (state.lesson) merke("kik-letzte", state.lesson);
 }
 // Die Zurück-Geste des Handys soll in der App bleiben und an der alten Stelle landen.
@@ -324,6 +328,8 @@ function geh(h){
   try { history.replaceState({...(history.state || {}), y: scrollY, tiefe}, ""); history.pushState({y: 0, tiefe: ++tiefe}, "", "#" + h.replace(/^l(\d)/, "l-$1")); } catch (e) {}
   setzeZiel(h); render(); scrollTo(0, 0);
 }
+// Ersetzt die jetzige Seite, damit „Zurück“ sie überspringt
+function ersetze(h){ try { history.replaceState({y: 0, tiefe}, "", "#" + h); } catch (e) {} setzeZiel(h); render(); scrollTo(0, 0); }
 function zurueck(ziel){ if (tiefe > 0) history.back(); else geh(ziel); }
 addEventListener("popstate", e => {
   tiefe = (e.state && e.state.tiefe) || 0;
@@ -336,12 +342,12 @@ function bindGeh(root){
   root.querySelectorAll("[data-zurueck]").forEach(b => { b.onclick = () => zurueck(b.dataset.zurueck); });
 }
 function menue(){
-  el("menue").innerHTML = MENUE.map(m => { const an = m.views.includes(state.view); return `<button type="button" data-geh="${m.id}" ${an ? 'aria-current="page"' : ""}>${I(m.icon)}<span>${m.label}</span></button>`; }).join("");
+  el("menue").innerHTML = MENUE.filter(m => !m.nur || m.nur()).map(m => { const an = m.views.includes(state.view); return `<button type="button" data-geh="${m.id}" ${an ? 'aria-current="page"' : ""}>${I(m.icon)}<span>${m.label}</span></button>`; }).join("");
   el("menue").querySelectorAll("button").forEach(b => { b.onclick = () => geh(b.dataset.geh); });
 }
 function render(){
   clearInterval(startUhr); QIB.leave();
-  document.body.classList.toggle("im-ueben", !!state.ueben);
+  document.body.classList.toggle("im-ueben", !!state.ueben || UNT.ueben(state.unt));
   const main = el("main"), l = state.lesson && lektionVon(state.lesson), rein = !state.lesson && !state.ueben && !state.sure;
   main.innerHTML = state.ueben ? LERN.view(state.ueben, state.wieder) : state.lesson === "grundlagen" ? viewGrundlagen() : l ? viewLektion(l) : state.sure ? viewSure(state.sure) : VIEWS[state.view]();
   menue(); bindGeh(main); AUD.bind(main);
@@ -352,6 +358,7 @@ function render(){
   if (rein && state.view === "start") bindStart(main);
   if (rein && state.view === "dua") bindDua(main);
   bindHifz(main);
+  if (state.unt) UNT.bind(main, state.unt); else if (state.view === "code") UNT.bindCode(main);
   if (rein && state.view === "suren") { const k = () => FORT.bind(el("k-stand"), () => { el("k-stand").innerHTML = FORT.block(); bindGeh(el("k-stand")); k(); }); k(); }
   if (rein && (state.view === "qibla" || state.view === "kompass")) QIB.bind(main);
   if (rein && state.view === "sichern") FORT.bindSichern(main, neuZeichnen);
@@ -361,7 +368,7 @@ function render(){
   [["s-sort", "sort"], ["s-ort", "ort"]].forEach(([id, k]) => { const x = el(id); if (x) x.onchange = () => { state[k] = x.value; const z = el("suren-liste"); z.innerHTML = surenListe(); bindGeh(z); }; });
 }
 function neuZeichnen(){ const y = scrollY; render(); scrollTo(0, y); }
-window.render = render;
+Object.assign(window, {render, geh, zurueck, ersetze, neuZeichnen});
 window.neuesZiel = () => { setzeZiel(location.hash.slice(1)); render(); scrollTo(0, 0); };
 document.title = APP_NAME;
 

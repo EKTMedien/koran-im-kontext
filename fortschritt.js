@@ -58,7 +58,7 @@ function bind(root, neu){
 const LISTEN = ["kik-done", "kik-dua-learned", "kik-dua-liste"], VORSATZ = "KORANSTAND1.";
 function sammle(){
   const o = {art: "koran-lernstand", version: 1, zeit: Date.now(), daten: {}};
-  [...LISTEN, "kik-dua-satz", "kik-dua-stufe", "kik-dua-wdh", "kik-koran-seite", "kik-lesestelle", "kik-hifz-sure", "kik-letzte"].forEach(k => { const v = lies(k, null); if (v !== null) o.daten[k] = v; });
+  [...LISTEN, "kik-dua-satz", "kik-dua-stufe", "kik-dua-wdh", "kik-koran-seite", "kik-lesestelle", "kik-hifz-sure", "kik-letzte", ...window.KIK_UNTERRICHT.MITNEHMEN].forEach(k => { const v = lies(k, null); if (v !== null) o.daten[k] = v; });
   return o;
 }
 const code = () => VORSATZ + btoa(unescape(encodeURIComponent(JSON.stringify(sammle()))));
@@ -86,6 +86,7 @@ function einspielen(text){
   const s = d["kik-koran-seite"], h = stand();
   if (s && gueltig(s.seite) && (!h || (+s.zeit || 0) > h.zeit)) merke("kik-koran-seite", {seite: s.seite, zeit: +s.zeit || 0, khatm: Number.isInteger(s.khatm) ? s.khatm : 0});
   const hs = d["kik-hifz-sure"]; if (Number.isInteger(hs) && hs >= 1 && hs <= 114 && !lies("kik-hifz-sure", 0)) merke("kik-hifz-sure", hs);
+  window.KIK_UNTERRICHT.einspielen(d);
   if (id(d["kik-letzte"]) && !lies("kik-letzte", null)) merke("kik-letzte", d["kik-letzte"]);
 }
 function view(){

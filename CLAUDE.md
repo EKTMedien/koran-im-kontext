@@ -38,13 +38,14 @@ Ohne `bauen.py` bleibt die Versionsnummer gleich und installierte Apps bekommen 
 | `ios/` | iPhone-App für Xcode: zeigt dieselben Dateien aus dem Paket (`tadabbur://app`), keine Internetseite. `bauen.py` füllt `ios/web` neu, danach in Xcode bauen |
 | `suratext.js`, `data-suren.js` | alle 6236 Verse (Uthmani + Bubenheim/Elyas); Suren-Übersicht |
 | `brennpunkte.js`, `glossar.js`, `icons.js` | umstrittene Verse; Begriffe und Quellen; Symbole |
+| `unterricht.js`, `eigen/` | Eigener Lernbereich „Unterricht“ (Lektionen, Erklärungen zum Anhören, Übungen, Probeprüfung). Ohne Code nicht sichtbar. `eigen/daten.js` (Inhalt) und `eigen/ton/*.bin` sind mit AES-256-GCM verschlüsselt |
 | `fonts/` | Reddit Sans und Amiri (OFL), lokal wegen offline |
 
 ## Regeln
 
 - Nichts von fremden Servern nachladen, was die App zum Starten braucht. Nur Ton kommt von außen (everyayah.com, hisnmuslim.com).
-- Diese Speicher-Namen nie umbenennen, daran hängen Fortschritt und bis zu 900 MB gespeicherter Ton: `kik-done`, `kik-dua-learned`, `kik-dua-liste`, `kik-dua-satz`, `kik-dua-stufe`, `kik-dua-wdh`, `kik-koran-seite`, `kik-lesestelle`, `kik-lese-art`, `kik-hifz-sure`, `kik-tempo`, `kik-letzte`, `kik-qibla-ort`, Cache `kik-audio-alafasy64-v1`, Cache `kik-eigene-ton-v1`. Neue Lernstände auch in `fortschritt.js` (`sammle`, `einspielen`) aufnehmen.
-- Hash-Ziele bleiben gültig: `#sure-2` (nur Verse lesen, Vorbild quran.com), `#l-112` (Lektion mit Erklärung), `#dua-ko22` (ganze Duʿā lesen), `#ueben-ve11`, `#wieder-ve11`, `#auswendig`, `#ueben-h114000`, `#duas-koran`, `#suren`, `#qibla`, `#kompass`, `#offline`, `#sichern`.
+- Diese Speicher-Namen nie umbenennen, daran hängen Fortschritt und bis zu 900 MB gespeicherter Ton: `kik-done`, `kik-dua-learned`, `kik-dua-liste`, `kik-dua-satz`, `kik-dua-stufe`, `kik-dua-wdh`, `kik-koran-seite`, `kik-lesestelle`, `kik-lese-art`, `kik-hifz-sure`, `kik-tempo`, `kik-letzte`, `kik-qibla-ort`, Cache `kik-audio-alafasy64-v1`, Cache `kik-eigene-ton-v1`, `kik-u-schluessel`, `kik-u-karten`, `kik-u-fertig`, `kik-u-pruefung`, `kik-u-termin`, `kik-u-letzte`, `kik-u-tempo`, Cache `kik-unterricht-ton-v1`. Neue Lernstände auch in `fortschritt.js` (`sammle`, `einspielen`) aufnehmen.
+- Hash-Ziele bleiben gültig: `#sure-2` (nur Verse lesen, Vorbild quran.com), `#l-112` (Lektion mit Erklärung), `#dua-ko22` (ganze Duʿā lesen), `#ueben-ve11`, `#wieder-ve11`, `#auswendig`, `#ueben-h114000`, `#duas-koran`, `#suren`, `#qibla`, `#kompass`, `#offline`, `#sichern`, `#code`, `#unterricht`, `#unterricht-tajwid`, `#lektion-…`.
 - Koranverse nie abtippen, sondern aus `suratext.js` nehmen. Die Basmala gehört nur in 1:1 und 27:30 zum Vers, sonst steht sie als eigene Zeile darüber. Hadithe mit Werk und Nummer; umstrittene oder schwache Überlieferungen offen kennzeichnen.
 - Gestaltung: tiefgrüner Grund, Gold als einzige Akzentfarbe, Listen auf runden Flächen, keine Kästen in Kästen. Lesetext ruhig und groß. Keine Emojis, Symbole aus `icons.js`.
 
@@ -57,3 +58,5 @@ Ohne `bauen.py` bleibt die Versionsnummer gleich und installierte Apps bekommen 
 **Eigene Aufnahmen:** lädt jeder selbst in der App (Knopf „Aufnahme laden“ bei Duʿās ohne Ton), gespeichert nur auf dem Gerät. Fremde Aufnahmen ohne Erlaubnis nie offen ins Repo legen. `ve11` liegt nur verschlüsselt in `audio/ve11.bin`, der Code dazu nie im Repo (lokal in `privat/code.txt`). Für `ve11` passen die Schnittzeiten zu einer bestimmten Aufnahme (`eigen`, 35,2 s).
 
 **Gebetszeiten verlängern:** gespeichert bis 31.12.2027. Anleitung oben in `werkzeuge/gebetszeiten_holen.py`.
+
+**Bereich „Unterricht“:** Die lesbaren Quellen liegen nur lokal in `privat/unterricht/` (Anleitung dort: `AUFTRAG.md`). Ändern: `inhalt/<fach>.json` bearbeiten, `python3 pruefen.py <fach>`, `python3 packen.py`, danach im Hauptordner `python3 werkzeuge/bauen.py`. Ins Repo kommt ausschließlich der verschlüsselte Ordner `eigen/`, nie Klartext, Ton, Code oder Namen. In die claude.ai-Vorschau kommt `eigen/` nicht. `schloss.json` nie neu erzeugen, sonst müssen alle Geräte neu freigeschaltet werden. Kennungen von Lektionen und Fragen nie ändern, daran hängt der Lernstand.
