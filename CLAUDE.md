@@ -40,6 +40,7 @@ Ohne `bauen.py` bleibt die Versionsnummer gleich und installierte Apps bekommen 
 | `brennpunkte.js`, `glossar.js`, `icons.js` | umstrittene Verse; Begriffe und Quellen; Symbole |
 | `format.js` | Drei Formate, gleicher Inhalt: iPhone (Menü unten), iPad (`html.pad`: breit, Menü unten) und Mac (`html.mac`: Seitenleiste). `html.weit` = iPad oder Mac, `html.handy` = iPhone von Hand gewählt. Auswahl unter „Mehr“, gespeichert als `kik-format`. Formate nur über diese Klassen trennen, nicht über `min-width:900px`. Änderungen immer in allen drei prüfen |
 | `unterricht.js`, `eigen/` | Eigener Lernbereich „Unterricht“ (Lektionen, Erklärungen zum Anhören, Übungen, Probeprüfung). Ohne Code nicht sichtbar. `eigen/daten.js` (Inhalt) und `eigen/ton/*.bin` sind mit AES-256-GCM verschlüsselt |
+| `bilder.js` | Erklärung in Bildern im Unterricht: Buchstaben leuchten auf, ein Strahl zählt mit der Rezitation mit, Hör-Vergleich, Quiz, Clip. Nur der Ablauf; Inhalte liegen verschlüsselt je Fach (`bilder`, `woerter`, `toene`). Muss auch ohne Ton und ohne Netz durchlaufen |
 | `fonts/` | Reddit Sans und Amiri (OFL), lokal wegen offline |
 
 ## Regeln

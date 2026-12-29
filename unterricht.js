@@ -78,13 +78,15 @@ function weiterMit(){ const a = letztes(), F = [a, ...D.faecher.filter(x => x !=
 /* ───────── Ton ───────── */
 const tonAdresse = id => `eigen/ton/${id}.bin`, voll = id => new URL(tonAdresse(id), location.href.split("#")[0]).href;
 const alleTon = F => (F ? F.lektionen : [...lektionen.values()]).flatMap(l => l.ton);
+// Alles, was offline da sein muss: Erklärungen, dazu Wörter und Clips der Animationen
+const alleDateien = () => [...alleTon(), ...D.faecher.flatMap(F => Object.values(F.toene || {}))];
 const speicherGeht = () => TON().OFFLINE_OK;
 async function tonStand(){ if (!speicherGeht()) return; try { tonSet = new Set((await (await caches.open(TONSPEICHER)).keys()).map(r => r.url.split("/").pop().replace(".bin", ""))); } catch (e) {} }
-async function holeTon(id, nurSpeichern){
+async function holeTon(id, nurSpeichern, art){
   let r = null; const c = speicherGeht() ? await caches.open(TONSPEICHER).catch(() => null) : null;
   if (c) r = await c.match(voll(id));
   if (!r) { r = await fetch(voll(id)); if (!r.ok) throw new Error("HTTP " + r.status); if (c) try { await c.put(voll(id), r.clone()); tonSet.add(id); } catch (e) { if (nurSpeichern) throw new Error("voll"); } }
-  return nurSpeichern ? null : new Blob([await entschluessle(K, await r.arrayBuffer())], {type: "audio/mp4"});
+  return nurSpeichern ? null : new Blob([await entschluessle(K, await r.arrayBuffer())], {type: art || "audio/mp4"});
 }
 const dauer = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
 const eintrag = (t, l) => ({hole: () => holeTon(t.id), kennung: t.id, label: t.titel, sub: `${l.fach.titel} · ${l.titel}`});
@@ -95,7 +97,7 @@ const willLaden = () => { const w = lies(LADEWUNSCH, null); return w === null ? 
 let speichert = null, nochmal = 0;
 async function speichereAlle(selbst){
   if (speichert) { if (!selbst) { speichert.halt = true; merke(LADEWUNSCH, 0); } return; }
-  const l = alleTon().filter(t => !tonSet.has(t.id)), n = alleTon().length; if (!speicherGeht() || !l.length) return;
+  const l = alleDateien().filter(t => !tonSet.has(t.id)), n = alleDateien().length; if (!speicherGeht() || !l.length) return;
   if (!selbst) merke(LADEWUNSCH, 1);
   const S = speichert = {halt: false}; TON().askPersist(); TON().bleibWach(true); if (seiteDa()) window.neuZeichnen();
   let i = 0, schlecht = 0, platz = false;
@@ -140,14 +142,16 @@ const BLOCK = {
   hanafi: x => `<div class="hanafibox"><h3>Nach hanafitischer Schule</h3><p>${fmt(x)}</p></div>`,
   alltag: x => `<div class="u-alltag"><h3>Beispiel aus dem Unterricht</h3><p>${fmt(x)}</p></div>`,
 };
-const block = b => { const k = Object.keys(BLOCK).find(x => x in b); return k ? BLOCK[k](b[k], b) : ""; };
+// Erklärung in Bildern: Platzhalter, bilder.js füllt ihn in bind(). Steht sie an erster Stelle, kommt sie noch vor die Aufnahmen.
+const bildPlatz = i => `<section class="eb" data-eb="${i}"></section>`;
+const block = (b, i) => { if (b.bild) return i ? bildPlatz(i) : ""; const k = Object.keys(BLOCK).find(x => x in b); return k ? BLOCK[k](b[k], b) : ""; };
 
 /* ───────── Seiten ───────── */
 const leiste = (titel, ziel, rechts) => `<div class="leiste"><button type="button" class="rund" data-zurueck="${ziel}" aria-label="Zurück">${I("zurueck")}</button><span class="leiste-titel">${esc(titel)}</span>${rechts || ""}</div>`;
 const balken = (n, von, text) => `<div class="progress" role="img" aria-label="${text}"><div style="width:${100 * n / Math.max(1, von)}%"></div></div>`;
 const minuten = n => Math.max(1, Math.round(n / 4));
 function viewStart(){
-  const heute = faellig(), w = weiterMit(), ton = alleTon(), da = ton.filter(t => tonSet.has(t.id)).length;
+  const heute = faellig(), w = weiterMit(), ton = alleDateien(), da = ton.filter(t => tonSet.has(t.id)).length;
   const lernen = w ? `<p class="z-klein">${esc(w.fach.titel)} · Lektion ${w.nr}</p><h2>${esc(w.titel)}</h2><button type="button" class="audio-btn${heute.length ? " ghost" : ""}" data-geh="lektion-${w.id}">Lektion öffnen</button>` : "";
   return `<div class="view"><h1>Unterricht</h1>
     ${heute.length ? `<section class="jetzt-lernen"><p class="z-klein">Heute wiederholen</p><h2>${heute.length === 1 ? "1 Frage" : `${heute.length} Fragen`}</h2><p class="audio-note">${heute.length > RUNDE ? `In Runden zu ${RUNDE} Fragen, je etwa ${minuten(RUNDE)} Minuten` : `Etwa ${minuten(heute.length)} ${minuten(heute.length) === 1 ? "Minute" : "Minuten"}`}</p><button type="button" class="audio-btn" data-u-heute>Los</button></section>` : ""}
@@ -183,6 +187,7 @@ function viewLektion(l){
   const F = l.fach, vor = F.lektionen[l.nr - 2], nach = F.lektionen[l.nr], f = istFertig(l.id), n = l.karten.length + l.uebungen.length;
   return `<div class="view lesen u-lektion">${leiste(F.titel, "unterricht-" + F.fach, `<button type="button" class="leiste-knopf" data-u-ueben="${l.id}">Üben</button>`)}
     <p class="z-klein">Lektion ${l.nr} von ${F.lektionen.length}${f ? " · geübt" : ""}</p><h1>${esc(l.titel)}</h1><p class="lead">${fmt(l.kurz)}</p>
+    ${l.text[0].bild ? bildPlatz(0) : ""}
     ${l.ton.length ? `<section class="u-toene"><h3>${l.ton.length > 1 ? "Erklärungen" : "Erklärung"} aus dem Unterricht</h3>${l.ton.map(tonKarte).join("")}</section>` : ""}
     <div class="u-text">${l.text.map(block).join("")}</div>
     <section class="u-merke"><h3>Das musst du wissen</h3>${liste("ul", l.merke)}</section>
@@ -305,6 +310,10 @@ function bind(root, u){
   root.querySelectorAll(".u-ton input").forEach(r => { r.oninput = () => TON().springe(r.value / 1000); });
   const t = root.querySelector("#u-termin"); if (t) t.onchange = () => { const x = lies("kik-u-termin", {}); if (t.value) x[s.F.fach] = t.value; else delete x[s.F.fach]; merke("kik-u-termin", x); window.neuZeichnen(); };
   const q = root.querySelector("#u-q"); if (q) q.oninput = () => { root.querySelector("#u-begriffe").innerHTML = begriffe(s.F, q.value); };
+  root.querySelectorAll("[data-eb]").forEach(e => {
+    const F = s.l.fach, x = s.l.text[+e.dataset.eb].bild, datei = n => F.toene[n];
+    try { window.KIK_BILD.starte(e, {titel: x.titel, teile: x.teile.map(k => ({schluessel: k, ...F.bilder[k]})), woerter: F.woerter, hole: n => holeTon(datei(n).id, false, datei(n).art)}); } catch (err) { e.remove(); } // der Text der Lektion bleibt immer lesbar
+  });
   zeigeTon();
 }
 function zeigeTon(){
