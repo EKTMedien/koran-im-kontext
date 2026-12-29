@@ -38,6 +38,7 @@ Ohne `bauen.py` bleibt die Versionsnummer gleich und installierte Apps bekommen 
 | `ios/` | iPhone-App für Xcode: zeigt dieselben Dateien aus dem Paket (`tadabbur://app`), keine Internetseite. `bauen.py` füllt `ios/web` neu, danach in Xcode bauen |
 | `suratext.js`, `data-suren.js` | alle 6236 Verse (Uthmani + Bubenheim/Elyas); Suren-Übersicht |
 | `brennpunkte.js`, `glossar.js`, `icons.js` | umstrittene Verse; Begriffe und Quellen; Symbole |
+| `format.js` | Zwei Formate, gleicher Inhalt: Mac (`html.mac`: Seitenleiste, volle Breite) und iPhone (Menü unten; `html.handy`, wenn von Hand gewählt). Auswahl unter „Mehr“, gespeichert als `kik-format`. Stile nie mehr über `min-width:900px` trennen, sondern über `.mac`. Änderungen immer in beiden Formaten prüfen |
 | `unterricht.js`, `eigen/` | Eigener Lernbereich „Unterricht“ (Lektionen, Erklärungen zum Anhören, Übungen, Probeprüfung). Ohne Code nicht sichtbar. `eigen/daten.js` (Inhalt) und `eigen/ton/*.bin` sind mit AES-256-GCM verschlüsselt |
 | `fonts/` | Reddit Sans und Amiri (OFL), lokal wegen offline |
 

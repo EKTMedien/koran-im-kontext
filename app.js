@@ -280,7 +280,9 @@ function viewMehr(){
     ${zeile("offline", "Ohne Internet hören", "Offline und Ton", "Koran und Duʿās speichern")}
     ${zeile("glossar", "Arabisch verstehen", "Glossar", `${window.GLOSSAR.length} Schlüsselbegriffe`)}
     ${zeile("grundlagen", "Zum Einstieg", "Grundlagen", "Wie du den Koran richtig einordnest")}
-    ${zeile("quellen", "Woher es stammt", "Quellen und Methode")}</div>${UNT.moeglich() && !UNT.offen() ? `<button type="button" class="textknopf" data-geh="code">Code eingeben</button>` : ""}</div>`;
+    ${zeile("quellen", "Woher es stammt", "Quellen und Methode")}</div>${UNT.moeglich() && !UNT.offen() ? `<button type="button" class="textknopf" data-geh="code">Code eingeben</button>` : ""}
+    <h2>Format</h2>${reiter([["auto", "Automatisch"], ["iphone", "iPhone"], ["mac", "Mac"]], window.KIK_FORMAT.wahl(), "data-format")}
+    <p class="audio-note">Automatisch passt sich dem Bildschirm an. Deine Auswahl gilt nur auf diesem Gerät.</p></div>`;
 }
 function viewBrenn(){
   const B = window.BRENNPUNKTE, feld = (t, x) => `<h3>${t}</h3><p>${esc(x)}</p>`;
@@ -342,6 +344,7 @@ function bindGeh(root){
   root.querySelectorAll("[data-zurueck]").forEach(b => { b.onclick = () => zurueck(b.dataset.zurueck); });
 }
 function menue(){
+  el("menue").dataset.name = APP_NAME;
   el("menue").innerHTML = MENUE.filter(m => !m.nur || m.nur()).map(m => { const an = m.views.includes(state.view); return `<button type="button" data-geh="${m.id}" ${an ? 'aria-current="page"' : ""}>${I(m.icon)}<span>${m.label}</span></button>`; }).join("");
   el("menue").querySelectorAll("button").forEach(b => { b.onclick = () => geh(b.dataset.geh); });
 }
@@ -353,6 +356,7 @@ function render(){
   menue(); bindGeh(main); AUD.bind(main);
   if (state.ueben) { LERN.bind(main, state.ueben, () => { state.dliste = "lernen"; zurueck(LERN.istK(state.ueben) ? "hifz" : "dua"); }, state.wieder); return; }
   main.querySelectorAll("[data-done]").forEach(b => { b.onclick = () => { toggleErledigt(b.dataset.done); neuZeichnen(); }; });
+  main.querySelectorAll("[data-format]").forEach(b => { b.onclick = () => { window.KIK_FORMAT.waehle(b.dataset.format); render(); const f = document.querySelector(`[data-format="${b.dataset.format}"]`); f.scrollIntoView({block: "center"}); f.focus({preventScroll: true}); }; });
   main.querySelectorAll("[data-sprung]").forEach(b => { b.onclick = () => el(b.dataset.sprung).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); });
   if (state.sure) bindSure(main, state.sure);
   if (rein && state.view === "start") bindStart(main);
