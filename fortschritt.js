@@ -58,8 +58,75 @@ function bind(root, neu){
 const LISTEN = ["kik-done", "kik-dua-learned", "kik-dua-liste"], VORSATZ = "KORANSTAND1.";
 function sammle(){
   const o = {art: "koran-lernstand", version: 1, zeit: Date.now(), daten: {}};
-  [...LISTEN, "kik-dua-satz", "kik-dua-stufe", "kik-dua-wdh", "kik-koran-seite", "kik-lesestelle", "kik-hifz-sure", "kik-letzte", ...window.KIK_UNTERRICHT.MITNEHMEN].forEach(k => { const v = lies(k, null); if (v !== null) o.daten[k] = v; });
+  NAMEN.forEach(k => { const v = lies(k, null); if (v !== null) o.daten[k] = v; });
   return o;
+}
+/* ───────── Abgleich über die Cloud (abgleich.js) ─────────
+   Listen und Sammlungen gehen Eintrag für Eintrag, damit sich zwei Geräte nicht überschreiben. Als Ganzes geht, was zusammengehört oder eine Reihenfolge hat.
+   Schlüssel und Codes gehen nie in die Cloud. */
+const NAMEN = [...LISTEN, "kik-dua-satz", "kik-dua-stufe", "kik-dua-wdh", "kik-koran-seite", "kik-lesestelle", "kik-hifz-sure", "kik-letzte", ...window.KIK_UNTERRICHT.MITNEHMEN];
+const ALS_GANZES = ["kik-dua-liste", "kik-koran-seite"];
+function zerlege(daten){
+  const o = {};
+  Object.keys(daten).forEach(k => {
+    const v = daten[k], teile = v && typeof v === "object" && !ALS_GANZES.includes(k);
+    if (!teile) o[k] = JSON.stringify(v);
+    else if (Array.isArray(v)) { o[k] = "[]"; v.forEach(x => { o[k + "|" + x] = "1"; }); }
+    else { o[k] = "{}"; Object.keys(v).forEach(x => { o[k + "|" + x] = JSON.stringify(v[x]); }); }
+  });
+  return o;
+}
+function baue(teile, daten){
+  Object.keys(teile).sort().forEach(n => {
+    const i = n.indexOf("|"), k = i < 0 ? n : n.slice(0, i), x = n.slice(i + 1), v = teile[n] === null ? null : JSON.parse(teile[n]);
+    if (!NAMEN.includes(k)) return;
+    if (i < 0) { if (v === null) delete daten[k]; else if (ALS_GANZES.includes(k) || typeof v !== "object" || !daten[k]) daten[k] = v; }
+    else if (Array.isArray(daten[k])) { daten[k] = daten[k].filter(y => y !== x); if (v !== null) daten[k].push(x); }
+    else if (daten[k] && typeof daten[k] === "object") { if (v === null) delete daten[k][x]; else daten[k][x] = v; }
+  });
+  return daten;
+}
+let cloud = null;
+const lage = () => { const s = cloud.stand(); return !s.an ? s.fehler || "Dein Stand liegt nur auf diesem Gerät." : s.fehler ? (s.offen ? "Offline. Neues wird später abgeglichen." : s.fehler) : s.laeuft && !s.zeit ? "Gleicht ab …" : "Auf allen Geräten gleich."; };
+const ADAPTER = {
+  name: "koran",
+  lies: () => zerlege(sammle().daten),
+  setze(teile){
+    const neu = baue(teile, sammle().daten);
+    new Set(Object.keys(teile).map(n => n.split("|")[0])).forEach(k => { if (!NAMEN.includes(k)) return; if (k in neu) merke(k, neu[k]); else try { localStorage.removeItem(k); } catch (e) {} });
+    // Neu zeichnen, aber nie mitten in einer Übung, beim Lesen einer Sure oder beim Tippen
+    const a = document.activeElement;
+    if (window.neuZeichnen && !document.body.classList.contains("im-ueben") && !document.querySelector(".lesesure,dialog[open]") && !(a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))) window.neuZeichnen();
+  },
+  // Erste Anmeldung auf diesem Gerät: zusammenfügen wie bei einer Sicherung, Geschafftes bleibt geschafft
+  async erst(teile){ einspielen(JSON.stringify({art: "koran-lernstand", version: 1, daten: baue(teile, {})})); },
+  status(){ const e = document.getElementById("cloud-lage"); if (e && cloud) e.textContent = lage(); }
+};
+if (window.ABGLEICH && (/(^|\.)github\.io$|^localhost$/.test(location.hostname) || location.protocol === "tadabbur:")) cloud = window.ABGLEICH(ADAPTER);
+function cloudBlock(){
+  if (!cloud) return "";
+  const s = cloud.stand();
+  return `<h2>Auf allen Geräten</h2>` + (s.an
+    ? `<p>Angemeldet als ${esc(s.mail)}. <span id="cloud-lage" role="status">${esc(lage())}</span></p><div class="knoepfe"><button type="button" class="audio-btn ghost" data-cloud="ab">Auf diesem Gerät abmelden</button></div>`
+    : `<p>Melde dich auf iPhone, iPad und Mac einmal an, dann ist dein Fortschritt überall gleich. Es ist dieselbe Anmeldung wie in „Meine Ziele“.</p>
+    <form id="cloud-form"><label class="feld">E-Mail<input type="email" id="cloud-mail" name="username" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+    <label class="feld">Passwort<input type="password" id="cloud-wort" name="password" autocomplete="current-password"></label>
+    <p class="audio-note" id="cloud-lage" role="status">${esc(lage())}</p><div class="knoepfe"><button type="submit" class="audio-btn">Anmelden</button><button type="button" class="audio-btn ghost" data-cloud="neu">Passwort vergessen</button></div></form>`);
+}
+function bindCloud(root, neu){
+  if (!cloud) return;
+  const t = window.KIK_AUDIO.toast, f = root.querySelector("#cloud-form"), ab = root.querySelector('[data-cloud="ab"]');
+  if (ab) ab.onclick = () => { cloud.abmelden(); neu(); t("Abgemeldet. Dein Fortschritt bleibt auf dem Gerät."); };
+  if (!f) return;
+  const mail = f.querySelector("#cloud-mail"), wort = f.querySelector("#cloud-wort"), b = f.querySelector('[type="submit"]');
+  const sag = x => { const e = document.getElementById("cloud-lage"); if (e) e.textContent = x; };
+  f.onsubmit = async e => {
+    e.preventDefault(); if (!mail.value || !wort.value) { sag("Trag beides ein."); return; }
+    b.disabled = true; b.textContent = "Moment …";
+    try { await cloud.anmelden(mail.value, wort.value); if (document.activeElement) document.activeElement.blur(); neu(); t(cloud.stand().fehler || "Angemeldet. Dein Fortschritt ist gesichert."); }
+    catch (x) { b.disabled = false; b.textContent = "Anmelden"; sag(x.message); }
+  };
+  f.querySelector('[data-cloud="neu"]').onclick = async () => { if (!mail.value) { sag("Trag zuerst deine E-Mail ein."); return; } try { await cloud.vergessen(mail.value); sag("Schau in dein Postfach, da ist ein Link zum Zurücksetzen."); } catch (x) { sag(x.message); } };
 }
 const code = () => VORSATZ + btoa(unescape(encodeURIComponent(JSON.stringify(sammle()))));
 function lesen(text){
@@ -91,15 +158,15 @@ function einspielen(text){
 }
 function view(){
   return `<h1>Fortschritt sichern</h1>
-    <p>Die App merkt sich alles von selbst: deine Koran-Seite, was du auswendig lernst und deine Lektionen. Du kannst sie schließen und machst später genau dort weiter. Ein Konto oder ein Claude-Projekt brauchst du dafür nicht.</p>
-    <p>Der Stand liegt nur auf diesem Gerät. Mit einer Sicherung nimmst du ihn auf ein anderes Gerät mit oder holst ihn zurück, falls du die App löschst.</p>
-    <h2>Sichern</h2><div class="knoepfe"><button type="button" class="audio-btn" data-sich="datei">${I("laden")}Als Datei sichern</button><button type="button" class="audio-btn ghost" data-sich="code">Als Text kopieren</button></div>
+    <p>Die App merkt sich alles von selbst: deine Koran-Seite, was du auswendig lernst und deine Lektionen. Du kannst sie schließen und machst später genau dort weiter. Ein Konto brauchst du dafür nicht.</p>${cloudBlock()}
+    <h2>Sicherung von Hand</h2><p>Damit nimmst du deinen Stand ohne Anmeldung auf ein anderes Gerät mit oder holst ihn zurück, falls du die App löschst.</p><div class="knoepfe"><button type="button" class="audio-btn" data-sich="datei">${I("laden")}Als Datei sichern</button><button type="button" class="audio-btn ghost" data-sich="code">Als Text kopieren</button></div>
     <h2>Zurückholen</h2><div class="knoepfe"><label class="audio-btn ghost">Datei auswählen<input type="file" accept=".json,application/json" class="nur-vorlesen" id="sich-datei"></label></div>
     <label class="feld">Oder kopierten Text einfügen<textarea id="sich-text" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></label>
     <button type="button" class="audio-btn ghost" data-sich="text">Text übernehmen</button>
-    <p class="audio-note">Nicht dabei sind gespeicherte Suren und eigene Aufnahmen. Die lädst du auf dem neuen Gerät noch einmal.</p>`;
+    <p class="audio-note">Nicht dabei, auch nicht beim Abgleich, sind gespeicherte Suren und eigene Aufnahmen. Die lädst du auf dem neuen Gerät noch einmal.</p>`;
 }
 function bindSichern(root, neu){
+  bindCloud(root, neu);
   const t = window.KIK_AUDIO.toast;
   const rein = x => { try { einspielen(x); t("Dein Stand ist übernommen."); neu(); } catch (e) { t("Das ist keine Sicherung aus dieser App."); } };
   const datei = async () => {

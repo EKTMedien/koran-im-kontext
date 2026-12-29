@@ -275,7 +275,7 @@ function bindDua(root){
 /* ───────── Mehr ───────── */
 function viewMehr(){
   return `<div class="view"><h1>Mehr</h1><div class="zeilen">
-    ${zeile("sichern", "Koran-Seite, Duʿās, Lektionen", "Fortschritt sichern", "Und auf ein anderes Gerät mitnehmen")}
+    ${zeile("sichern", "Koran-Seite, Duʿās, Lektionen", "Fortschritt sichern", "Auf iPhone, iPad und Mac derselbe Stand")}
     ${zeile("brenn", "Umstrittene Verse", "Brennpunkt-Verse", "Kontext, Urteil und wie du es erklärst")}
     ${zeile("offline", "Ohne Internet hören", "Offline und Ton", "Koran und Duʿās speichern")}
     ${zeile("glossar", "Arabisch verstehen", "Glossar", `${window.GLOSSAR.length} Schlüsselbegriffe`)}
