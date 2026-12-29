@@ -333,7 +333,15 @@ function geh(h){
 // Ersetzt die jetzige Seite, damit „Zurück“ sie überspringt
 function ersetze(h){ try { history.replaceState({y: 0, tiefe}, "", "#" + h); } catch (e) {} setzeZiel(h); render(); scrollTo(0, 0); }
 function zurueck(ziel){ if (tiefe > 0) history.back(); else geh(ziel); }
+// Freischalt-Link für die private Duʿā. Der Schlüssel verschwindet sofort aus der Adresszeile.
+function freiLink(h){
+  if (!/^frei-/.test(h)) return false;
+  const id = (/^frei-([a-z]+\d+)/.exec(h) || [])[1], z = LERN.finde(id) ? "dua-" + id : "dua";
+  const f = AUD.AUDIO_OK ? AUD.mitLink(h) : Promise.resolve(""); ersetze(z);
+  f.then(m => { neuZeichnen(); AUD.toast(m || "Freigeschaltet. Die Duʿā bleibt auf diesem Gerät offen."); }); return true;
+}
 addEventListener("popstate", e => {
+  if (freiLink(location.hash.slice(1))) return;
   tiefe = (e.state && e.state.tiefe) || 0;
   setzeZiel(location.hash.slice(1)); render(); scrollTo(0, (e.state && e.state.y) || 0);
 });
@@ -387,5 +395,5 @@ document.title = APP_NAME;
     el("hinweis").innerHTML = `<div class="app-banner"><p>Ein Teil der App wurde nicht geladen. Prüf deine Verbindung und lade neu.</p><button type="button" class="audio-btn">Neu laden</button></div>`;
     el("hinweis").querySelector("button").onclick = () => location.reload();
   }
-  render();
+  if (!freiLink(h)) render();
 })();

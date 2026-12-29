@@ -63,7 +63,9 @@ function sammle(){
 }
 /* ───────── Abgleich über die Cloud (abgleich.js) ─────────
    Listen und Sammlungen gehen Eintrag für Eintrag, damit sich zwei Geräte nicht überschreiben. Als Ganzes geht, was zusammengehört oder eine Reihenfolge hat.
-   Schlüssel und Codes gehen nie in die Cloud. */
+   Einzige Ausnahme bei den Schlüsseln: der für die private Duʿā. Wer angemeldet ist, soll nie nach ihrem Code gefragt werden. Der Schlüssel vom Unterricht geht nie in die Cloud. */
+const FREI = "kik-dua-schluessel|ve11";
+let freiRuht = false; // Ältere Fassungen der App kennen den Eintrag nicht und löschen ihn. Dann erst beim nächsten Start wieder senden, sonst ginge es endlos hin und her.
 const NAMEN = [...LISTEN, "kik-dua-satz", "kik-dua-stufe", "kik-dua-wdh", "kik-koran-seite", "kik-lesestelle", "kik-hifz-sure", "kik-letzte", ...window.KIK_UNTERRICHT.MITNEHMEN];
 const ALS_GANZES = ["kik-dua-liste", "kik-koran-seite"];
 function zerlege(daten){
@@ -90,8 +92,12 @@ let cloud = null;
 const lage = () => { const s = cloud.stand(); return !s.an ? s.fehler || "Dein Stand liegt nur auf diesem Gerät." : s.fehler ? (s.offen ? "Offline. Neues wird später abgeglichen." : s.fehler) : s.laeuft && !s.zeit ? "Gleicht ab …" : "Auf allen Geräten gleich."; };
 const ADAPTER = {
   name: "koran",
-  lies: () => zerlege(sammle().daten),
+  lies(){ const o = zerlege(sammle().daten), k = window.KIK_AUDIO.duaSchluessel(); if (k && !freiRuht) o[FREI] = JSON.stringify(k); return o; },
   setze(teile){
+    if (FREI in teile) {
+      let k = null; try { k = JSON.parse(teile[FREI]); } catch (e) {}
+      if (typeof k === "string" && /^[\w+/]{43}=$/.test(k)) { freiRuht = false; if (k !== window.KIK_AUDIO.duaSchluessel()) window.KIK_AUDIO.merkeSchluessel({ve11: k}); } else freiRuht = true;
+    }
     const neu = baue(teile, sammle().daten);
     new Set(Object.keys(teile).map(n => n.split("|")[0])).forEach(k => { if (!NAMEN.includes(k)) return; if (k in neu) merke(k, neu[k]); else try { localStorage.removeItem(k); } catch (e) {} });
     // Neu zeichnen, aber nie mitten in einer Übung, beim Lesen einer Sure oder beim Tippen
@@ -169,7 +175,7 @@ function view(){
     <h2>Zurückholen</h2><div class="knoepfe"><label class="audio-btn ghost">Datei auswählen<input type="file" accept=".json,application/json" class="nur-vorlesen" id="sich-datei"></label></div>
     <label class="feld">Oder kopierten Text einfügen<textarea id="sich-text" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></label>
     <button type="button" class="audio-btn ghost" data-sich="text">Text übernehmen</button>
-    <p class="audio-note">Nicht dabei, auch nicht beim Abgleich, sind gespeicherte Suren und eigene Aufnahmen. Die lädst du auf dem neuen Gerät noch einmal.</p>`;
+    <p class="audio-note">Nicht dabei, auch nicht beim Abgleich, sind gespeicherte Suren und eigene Aufnahmen. Nur die private Duʿā ist mit der Anmeldung freigeschaltet. Die lädst du auf dem neuen Gerät noch einmal.</p>`;
 }
 function bindSichern(root, neu){
   bindCloud(root, neu);

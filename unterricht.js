@@ -332,10 +332,12 @@ function startZeile(){
   return h ? {klein: "Unterricht", gross: h === 1 ? "1 Frage wiederholen" : `${h} Fragen wiederholen`, unter: "Heute dran", ziel: "unterricht"} : w ? {klein: "Unterricht", gross: w.titel, unter: `${w.fach.titel} · Lektion ${w.nr}`, ziel: "lektion-" + w.id} : {klein: "Unterricht", gross: "Alles geschafft", unter: "Heute nichts zu wiederholen", ziel: "unterricht"};
 }
 const viewCode = () => `<div class="view lesen">${leiste("Mehr", "mehr")}<h1>Code eingeben</h1><p class="lead">Schaltet deinen eigenen Bereich auf diesem Gerät frei. Nur einmal nötig. Bietet dein Gerät an, den Code zu sichern, sag Ja.</p>
-  <form id="u-code"><input type="text" class="nur-vorlesen" name="username" autocomplete="username" value="Tadabbur" tabindex="-1" aria-hidden="true" readonly><label class="feld">Code<input type="password" id="u-code-feld" name="password" autocomplete="current-password" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="40"></label><button type="submit" class="audio-btn">Freischalten</button></form></div>`;
+  <form id="u-code"><input type="text" class="nur-vorlesen" name="username" autocomplete="username" value="Tadabbur" tabindex="-1" aria-hidden="true" readonly><label class="feld">Code<input type="password" id="u-code-feld" name="password" autocomplete="current-password" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="200"></label><button type="submit" class="audio-btn">Freischalten</button></form></div>`;
 function bindCode(root){
   const f = root.querySelector("#u-code"); if (!f) return;
-  f.onsubmit = async e => { e.preventDefault(); const b = f.querySelector("button"), i = f.querySelector("#u-code-feld"); b.disabled = true; b.textContent = "Moment …"; const m = await oeffne(i.value); if (m) { b.disabled = false; b.textContent = "Freischalten"; TON().toast(m); return; } window.ersetze("unterricht"); };
+  f.onsubmit = async e => { e.preventDefault(); const b = f.querySelector("button"), i = f.querySelector("#u-code-feld"); b.disabled = true; b.textContent = "Moment …"; if (/frei-|^[\d\s-]+$/.test(i.value.trim())) { // Code oder Link der Duʿā im falschen Feld: trotzdem öffnen
+      await TON().schalteFrei("ve11", i.value, f); if (TON().hatSchluessel("ve11")) window.ersetze("dua-ve11"); else { b.disabled = false; b.textContent = "Freischalten"; } return; }
+    const m = await oeffne(i.value); if (m) { b.disabled = false; b.textContent = "Freischalten"; TON().toast(m); return; } window.ersetze("unterricht"); };
 }
 
 /* ───────── Sicherung ───────── */
