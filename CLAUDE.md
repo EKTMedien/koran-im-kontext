@@ -17,6 +17,8 @@ git push                           # nach 1–2 Minuten live
 
 `bauen.py` prüft zuerst alle 6236 Verse (`werkzeuge/verse_pruefen.py`) und bricht ab, wenn ein Vers, eine Übersetzung oder ein Lernstück nicht an seiner Stelle steht. Diese Prüfung nie umgehen oder abschwächen: Ein verrutschter Koranvers darf auf keinen Fall veröffentlicht werden. Ist `suratext.js` absichtlich geändert, gibt `python3 werkzeuge/verse_pruefen.py --freigeben` den Stand frei, aber nur wenn er mit QuranEnc.com übereinstimmt.
 
+**Vor jeder Veröffentlichung mit Änderungen am Aussehen:** Überlappungen suchen (Text am Balken, Text auf Text, klebende Knöpfe, Text außerhalb), in allen drei Formaten und mit echtem Lernstand (Zustand 0, 1, 2). Die Skripte liegen nur lokal: `python3 privat/pruefung/scripts/ueberlapp.py "$PWD/privat/pruefung" 9101 820 1180 ipad 2` (ebenso `393 760 iphone`, `320 640 auto`, `1440 900 mac`). Jede einzelne Seite: `TEIL=0/4 … ueberlapp_alles.py` mit denselben Angaben, vier Teile. Es darf nichts gemeldet werden.
+
 Ohne `bauen.py` bleibt die Versionsnummer gleich und installierte Apps bekommen die Änderung nie. Installierte Apps zeigen nach dem Update oben „Neue Version verfügbar“.
 
 ## Dateien
