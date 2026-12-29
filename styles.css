@@ -297,7 +297,7 @@ html:not(.weit) #kik-player{flex-wrap:wrap;gap:2px 12px;padding:10px 12px 6px}ht
 /* Unterricht (unterricht.js) */
 html:not(.weit) #menue:has(button:nth-child(6)) button{font-size:.66rem}html:not(.weit) #menue:has(button:nth-child(6)){padding:0 4px}
 .jetzt-lernen.leiser{background:linear-gradient(165deg,#0f2f23,var(--flaeche) 55%);border-color:var(--line);margin-top:14px}
-.jetzt-lernen .audio-note:has(+.audio-btn){margin-top:-8px}
+.jetzt-lernen h2+.audio-note:has(+.audio-btn){margin-top:-8px}
 .l-text>.progress{margin:9px 0 2px}
 .u-laden{margin:34px 0 14px}.u-laden h2{margin:0 0 6px}
 .u-knoepfe{display:grid;gap:10px;margin:18px 0 0}
@@ -437,6 +437,7 @@ html:not(.weit) #menue:has(button:nth-child(6)) button{font-size:.66rem}html:not
 .weit .start .zeilen>div>*{flex:1;min-width:0;padding:0;border:0}
 .weit :is(.jetzt-lernen,.off-start){padding:26px 28px}
 .weit :is(.jetzt-lernen,.off-start) .audio-btn{width:auto;min-width:260px}
+.weit .jetzt-lernen>.audio-btn{margin:10px 12px 0 0}.weit .jetzt-lernen>.audio-note:has(+.audio-btn){margin-bottom:8px}
 .weit .off-start .audio-note{text-align:left}
 .weit .u-knoepfe{display:flex;flex-wrap:wrap}
 .weit button:is(.zeile,.l-zeile):hover .i,.mac #menue button:hover{color:var(--ink)}

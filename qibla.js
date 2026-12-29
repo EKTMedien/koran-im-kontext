@@ -299,7 +299,7 @@ function viewKompass(){
       <select id="q-stadt"><option value="">– Stadt auswählen –</option>${optionen}</select>
       ${ort ? `<div class="q-werte">
         <div><span class="q-zahl">${Math.round(b)}°</span><span class="audio-note">Qibla von Norden, im Uhrzeigersinn</span></div>
-        <div><span class="q-zahl">${himmelsrichtung(b)}</span><span class="audio-note">Himmelsrichtung</span></div>
+        <div><span class="q-zahl">${himmelsrichtung(b)}</span><span class="audio-note">Himmels&shy;richtung</span></div>
         <div><span class="q-zahl">${Math.round(entfernungKm(ort.lat, ort.lon)).toLocaleString("de-DE")} km</span><span class="audio-note">bis zur Kaaba</span></div>
       </div>` : ""}
     </div>
