@@ -51,6 +51,7 @@ function viewStart(){
   return `<div class="view start"><h1>${APP_NAME}</h1>
     ${AUD.startOffline()}
     <div class="zeilen">
+      ${FORT.ohneKonto() ? zeile("sichern", "iPhone, iPad und Mac", "Anmelden", "Dann ist dein Fortschritt überall gleich") : ""}
       <div id="s-koran">${koranZeile()}</div>
       <div id="s-gebet">${gebetZeile()}</div>
       ${kompassZeile()}
@@ -275,7 +276,7 @@ function bindDua(root){
 /* ───────── Mehr ───────── */
 function viewMehr(){
   return `<div class="view"><h1>Mehr</h1><div class="zeilen">
-    ${zeile("sichern", "Koran-Seite, Duʿās, Lektionen", "Fortschritt sichern", "Auf iPhone, iPad und Mac derselbe Stand")}
+    ${FORT.ohneKonto() ? zeile("sichern", "iPhone, iPad und Mac", "Anmelden", "Dann ist dein Fortschritt überall gleich") : zeile("sichern", "Koran-Seite, Duʿās, Lektionen", "Konto und Fortschritt", "Auf allen Geräten derselbe Stand")}
     ${zeile("brenn", "Umstrittene Verse", "Brennpunkt-Verse", "Kontext, Urteil und wie du es erklärst")}
     ${zeile("offline", "Ohne Internet hören", "Offline und Ton", "Koran und Duʿās speichern")}
     ${zeile("glossar", "Arabisch verstehen", "Glossar", `${window.GLOSSAR.length} Schlüsselbegriffe`)}
@@ -305,7 +306,7 @@ function viewQuellen(){
   return `<div class="view lesen">${zurueckLeiste("Quellen", "mehr")}<h1>${esc(Q.titel)}</h1><p>${esc(Q.intro)}</p>
     ${Q.gruppen.map(g => `<h2>${esc(g.t)}</h2><dl class="begriffe">${g.items.map(i => `<div><dt><span>${esc(i.n)}</span></dt><dd>${esc(i.d)}</dd></div>`).join("")}</dl>`).join("")}<p class="audio-note">${esc(Q.hinweis)}</p></div>`;
 }
-const viewSichern = () => `<div class="view lesen">${zurueckLeiste("Fortschritt sichern", "mehr")}${FORT.view()}</div>`;
+const viewSichern = () => `<div class="view lesen">${zurueckLeiste("Konto und Fortschritt", "mehr")}${FORT.view()}</div>`;
 const viewKompass = () => `<div class="view">${zurueckLeiste("Gebetsrichtung", "start")}${QIB.viewKompass()}</div>`;
 const viewOffline = () => AUD.viewOffline().replace('<div class="view">', `<div class="view">${zurueckLeiste("Offline und Ton", "mehr")}`);
 

@@ -106,7 +106,7 @@ if (window.ABGLEICH && (/(^|\.)github\.io$|^localhost$/.test(location.hostname) 
 function cloudBlock(){
   if (!cloud) return "";
   const s = cloud.stand();
-  return `<h2>Auf allen Geräten</h2>` + (s.an
+  return `<h2>${s.an ? "Auf allen Geräten" : "Anmelden"}</h2>` + (s.an
     ? `<p>Angemeldet als ${esc(s.mail)}. <span id="cloud-lage" role="status">${esc(lage())}</span></p><div class="knoepfe"><button type="button" class="audio-btn ghost" data-cloud="ab">Auf diesem Gerät abmelden</button></div>`
     : `<p>Melde dich auf iPhone, iPad und Mac einmal an, dann ist dein Fortschritt überall gleich. Es ist dieselbe Anmeldung wie in „Meine Ziele“.</p>
     <form id="cloud-form"><label class="feld">E-Mail<input type="email" id="cloud-mail" name="username" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
@@ -157,9 +157,8 @@ function einspielen(text){
   if (id(d["kik-letzte"]) && !lies("kik-letzte", null)) merke("kik-letzte", d["kik-letzte"]);
 }
 function view(){
-  return `<h1>Fortschritt sichern</h1>
-    <p>Die App merkt sich alles von selbst: deine Koran-Seite, was du auswendig lernst und deine Lektionen. Du kannst sie schließen und machst später genau dort weiter. Ein Konto brauchst du dafür nicht.</p>${cloudBlock()}
-    <h2>Sicherung von Hand</h2><p>Damit nimmst du deinen Stand ohne Anmeldung auf ein anderes Gerät mit oder holst ihn zurück, falls du die App löschst.</p><div class="knoepfe"><button type="button" class="audio-btn" data-sich="datei">${I("laden")}Als Datei sichern</button><button type="button" class="audio-btn ghost" data-sich="code">Als Text kopieren</button></div>
+  return `<h1>Konto und Fortschritt</h1>${cloudBlock()}
+    <h2>Sicherung von Hand</h2><p>Die App merkt sich alles von selbst, auch ohne Konto und ohne Internet. Mit einer Sicherung nimmst du deinen Stand ohne Anmeldung auf ein anderes Gerät mit oder holst ihn zurück, falls du die App löschst.</p><div class="knoepfe"><button type="button" class="audio-btn" data-sich="datei">${I("laden")}Als Datei sichern</button><button type="button" class="audio-btn ghost" data-sich="code">Als Text kopieren</button></div>
     <h2>Zurückholen</h2><div class="knoepfe"><label class="audio-btn ghost">Datei auswählen<input type="file" accept=".json,application/json" class="nur-vorlesen" id="sich-datei"></label></div>
     <label class="feld">Oder kopierten Text einfügen<textarea id="sich-text" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></label>
     <button type="button" class="audio-btn ghost" data-sich="text">Text übernehmen</button>
@@ -183,5 +182,5 @@ function bindSichern(root, neu){
   }; });
   const f = root.querySelector("#sich-datei"); if (f) f.onchange = async () => { if (f.files[0]) rein(await f.files[0].text()); };
 }
-window.KIK_FORTSCHRITT = {stand, setze, info, kurz, block, weiter, bind, view, bindSichern, code, einspielen};
+window.KIK_FORTSCHRITT = {ohneKonto: () => !!cloud && !cloud.stand().an, stand, setze, info, kurz, block, weiter, bind, view, bindSichern, code, einspielen};
 })();
