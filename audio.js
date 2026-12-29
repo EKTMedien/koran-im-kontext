@@ -280,6 +280,8 @@ function playSura(s, fromV){
   playVerses(list, 0);
 }
 function playOne(s, v, schleife){ if (schleife) repeatOne = true; queue = [{s, v}]; playIndex(0); }
+// Nur einzelne Wörter eines Verses, Zeiten in ms
+function spieleWorte(s, v, von, bis){ repeatOne = false; queue = [{s, v, worte: true, stuecke: [[urlFor(s, v), von / 1000, bis / 1000]], label: sure(s).name + " " + s + ":" + v}]; playIndex(0); }
 function findDua(id){
   for (const k of ((window.DUAS || {}).kategorien || [])) for (const d of k.items) if (d.id === id) return d;
   return null;
@@ -321,7 +323,7 @@ function ensurePlayer(){
     if (k === "prev") { if (istRede()) spule(-15); else prev(); } else if (k === "next") { if (istRede()) spule(15); else next(); } else if (k === "toggle") toggle();
     else if (k === "tempo") { if (istRede()) naechstesRedeTempo(); else naechstesTempo(); }
     else if (k === "stop") stop();
-    else if (k === "repeat") { repeatOne = !repeatOne; audio.loop = false; if (queue[qi]) queue[qi].wdh = false; updateUI(false); toast(repeatOne ? (istRede() ? "Die Erklärung läuft jetzt in Schleife." : "Der Vers läuft jetzt in Schleife.") : "Wiederholen aus."); }
+    else if (k === "repeat") { repeatOne = !repeatOne; audio.loop = false; if (queue[qi]) queue[qi].wdh = false; updateUI(false); toast(repeatOne ? (istRede() ? "Die Erklärung läuft jetzt in Schleife." : queue[qi] && queue[qi].worte ? "Das Wort läuft jetzt in Schleife." : "Der Vers läuft jetzt in Schleife.") : "Wiederholen aus."); }
   });
   toastEl = document.createElement("div");
   toastEl.id = "kik-toast"; toastEl.hidden = true; toastEl.setAttribute("role", "status");
@@ -500,6 +502,7 @@ function bind(root){
   ensurePlayer();
   root.querySelectorAll("[data-play-sura]").forEach(b => b.onclick = () => playSura(+b.dataset.playSura));
   root.querySelectorAll("[data-play-v]").forEach(b => b.onclick = () => { const [s, v] = b.dataset.playV.split(":").map(Number); playOne(s, v); });
+  root.querySelectorAll("[data-play-w]").forEach(b => b.onclick = () => spieleWorte(...b.dataset.playW.split(":").map(Number)));
   root.querySelectorAll("[data-wdh-v]").forEach(b => b.onclick = () => { const [s, v] = b.dataset.wdhV.split(":").map(Number); playOne(s, v, true); toast("Der Vers läuft jetzt in Schleife."); });
   root.querySelectorAll("[data-play-dua]").forEach(b => b.onclick = () => playDua(b.dataset.playDua));
   root.querySelectorAll("[data-ton-satz]").forEach(b => b.onclick = () => {

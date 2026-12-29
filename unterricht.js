@@ -106,22 +106,22 @@ const fmt = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(AR, m => 
 const sureName = s => window.SUREN.find(x => x.n === s).name;
 function verse(k){ const m = /^(\d+):(\d+)(?:-(\d+))?$/.exec(k); return {s: +m[1], von: +m[2], bis: +(m[3] || m[2]), v: window.SURATEXT[m[1]].slice(m[2] - 1, m[3] || m[2])}; }
 const versKnopf = (s, v) => TON().AUDIO_OK ? `<button type="button" class="satz-ton" data-play-v="${s}:${v}" aria-label="Vers anhören">${I("spielen")}</button>` : "";
-// Zeigt die Stelle im Vers. Lange Verse werden auf die Wörter rundherum gekürzt.
-function stelleHtml(k, w){
+// Zeigt die Stelle im Vers. Lange Verse werden auf die Wörter rundherum gekürzt. Mit z = [von, bis] in ms spielt der Knopf nur die markierten Wörter.
+function stelleHtml({k, w, z}){
   const {s, von, v} = verse(k), a = v[0].a; let innen = esc(a);
   if (w) {
     const p = a.indexOf(w), l = a.slice(0, p), r = a.slice(p + w.length);
     const kurz = (t, ende) => { const x = t.split(" "), z = w => /^[\u06D6-\u06ED]+$/.test(w); if (x.length <= 6) return t; const y = ende ? x.slice(0, 5) : x.slice(-5); while (z(y[ende ? y.length - 1 : 0])) ende ? y.pop() : y.shift(); return ende ? y.join(" ") + " …" : "… " + y.join(" "); };
     innen = `${esc(kurz(l, false))}<mark>${esc(w)}</mark>${esc(kurz(r, true))}`;
   }
-  return `<div class="u-stelle"><p class="ar" lang="ar">${innen}</p><div class="u-stelle-fuss">${versKnopf(s, von)}<span>${esc(sureName(s))} ${s}:${von}</span></div></div>`;
+  return `<div class="u-stelle"><p class="ar" lang="ar">${innen}</p><div class="u-stelle-fuss">${z && TON().AUDIO_OK ? `<button type="button" class="satz-ton" data-play-w="${s}:${von}:${z[0]}:${z[1]}" aria-label="Markierte Wörter anhören">${I("spielen")}</button>` : versKnopf(s, von)}<span>${esc(sureName(s))} ${s}:${von}</span>${z && a !== w && TON().AUDIO_OK ? `<button type="button" class="u-ganz" data-play-v="${s}:${von}">Ganzer Vers</button>` : ""}</div></div>`;
 }
 const liste = (art, x) => `<${art} class="u-liste">${x.map(y => `<li>${fmt(y)}</li>`).join("")}</${art}>`;
 const BLOCK = {
   p: x => `<p>${fmt(x)}</p>`, h: x => `<h2>${fmt(x)}</h2>`, liste: x => liste("ul", x), nr: x => liste("ol", x),
   begriff: x => `<dl class="begriffe u-begriffe">${x.map(b => `<div><dt><span>${fmt(b.de)}</span>${b.ar ? `<span class="ar" lang="ar">${esc(b.ar)}</span>` : ""}</dt><dd>${fmt(b.erkl)}</dd></div>`).join("")}</dl>`,
   vers: (k, b) => { const {s, von, bis, v} = verse(k); return `<figure class="u-vers"><p class="ar" lang="ar">${v.map(x => esc(x.a)).join(" ۝ ")}</p><figcaption>„${v.map(x => esc(x.d)).join(" ")}“<span class="u-stelle-fuss">${v.length === 1 ? versKnopf(s, von) : ""}<cite>${esc(sureName(s))} ${s}:${von}${bis > von ? "–" + bis : ""}</cite></span></figcaption>${b.dazu ? `<p class="u-dazu">${fmt(b.dazu)}</p>` : ""}</figure>`; },
-  beispiel: x => `<div class="u-bsp">${x.k ? stelleHtml(x.k, x.w) : `<p class="ar" lang="ar">${esc(x.ar)}</p>`}<p>${fmt(x.erkl)}</p></div>`,
+  beispiel: x => `<div class="u-bsp">${x.k ? stelleHtml(x) : `<p class="ar" lang="ar">${esc(x.ar)}</p>`}<p>${fmt(x.erkl)}</p></div>`,
   hadith: x => `<blockquote class="zitat"><p>${fmt(x.t)}</p><cite>${fmt(x.q)}</cite></blockquote>`,
   tabelle: x => `<div class="u-tabelle"><table><thead><tr>${x.kopf.map(y => `<th>${fmt(y)}</th>`).join("")}</tr></thead><tbody>${x.zeilen.map(z => `<tr>${z.map(y => `<td>${fmt(y)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`,
   hinweis: x => `<p class="u-hinweis">${fmt(x)}</p>`,
@@ -220,7 +220,7 @@ function viewUeben(){
     : z.fertig ? `${!stumm && !z.gut ? `<button type="button" class="audio-btn ghost" data-geh="lektion-${u.l.id}">Nachlesen</button>` : ""}<button type="button" class="audio-btn" data-u-weiter>Weiter</button>` : "";
   return `<div class="view uebung u-uebung">${kopf(Math.min(S.antworten.size, S.n), S.i < S.n ? `${S.i + 1} von ${S.n}` : "Nochmal")}
     <div class="ueb-mitte"><p class="u-woher">${esc(S.art === "lektion" ? (u.t === "karte" ? "Aus dem Kopf" : "Aufgabe") : `${u.l.fach.titel} · ${u.l.titel}`)}</p>
-      <div class="u-frage"><h1>${fmt(u.f).replace("___", '<span class="u-leer"></span>')}</h1>${u.bsp ? stelleHtml(u.bsp.k, u.bsp.w) : ""}${frei && !z.offen ? `<p class="ueb-tipp">Sag die Antwort laut, dann vergleiche.</p>` : ""}${mitte}${loesung}</div></div>
+      <div class="u-frage"><h1>${fmt(u.f).replace("___", '<span class="u-leer"></span>')}</h1>${u.bsp ? stelleHtml(u.bsp) : ""}${frei && !z.offen ? `<p class="ueb-tipp">Sag die Antwort laut, dann vergleiche.</p>` : ""}${mitte}${loesung}</div></div>
     <div class="ueb-fuss">${fuss}</div></div>`;
 }
 function viewErgebnis(kopf){
@@ -229,7 +229,7 @@ function viewErgebnis(kopf){
   const loesung = u => u.t === "wahl" || u.t === "luecke" ? u.o[u.r] : u.t === "stimmt" ? (u.r ? "Stimmt." : "Stimmt nicht.") : u.t === "ordnen" ? u.o.map((x, i) => `${i + 1}. ${x}`).join(" ") : u.t === "paare" ? u.p.map(x => `${x[0]}: ${x[1]}`).join(" · ") : u.a;
   return `<div class="view uebung u-uebung u-ergebnis">${kopf(S.n, "Fertig")}<div class="ueb-mitte"><div class="u-frage">
       <h1>${S.art === "pruefung" ? `${p} %` : S.art === "lektion" ? "Lektion geschafft" : "Runde geschafft"}</h1><p class="lead">${r} von ${S.n} gleich gewusst.${S.art === "pruefung" ? (p >= 85 ? " Stark, du bist gut vorbereitet." : p >= 60 ? " Gute Grundlage. Lies die Lücken noch einmal nach." : " Geh die Lektionen unten noch einmal durch.") : falsch.length ? " Den Rest frage ich morgen noch einmal ab." : " Māschāʾ Allāh."}</p>
-      ${falsch.length ? `<h2>Das sitzt noch nicht</h2><div class="u-falsch">${falsch.map(u => `<div>${u.bsp ? stelleHtml(u.bsp.k, u.bsp.w) : ""}<p><b>${fmt(u.f).replace("___", "…")}</b></p><p>${fmt(loesung(u))}</p>${u.e ? `<p class="lead">${fmt(u.e)}</p>` : ""}<button type="button" class="textknopf" data-geh="lektion-${u.l.id}">${esc(u.l.titel)} nachlesen</button></div>`).join("")}</div>` : ""}</div></div>
+      ${falsch.length ? `<h2>Das sitzt noch nicht</h2><div class="u-falsch">${falsch.map(u => `<div>${u.bsp ? stelleHtml(u.bsp) : ""}<p><b>${fmt(u.f).replace("___", "…")}</b></p><p>${fmt(loesung(u))}</p>${u.e ? `<p class="lead">${fmt(u.e)}</p>` : ""}<button type="button" class="textknopf" data-geh="lektion-${u.l.id}">${esc(u.l.titel)} nachlesen</button></div>`).join("")}</div>` : ""}</div></div>
     <div class="ueb-fuss">${noch ? `<button type="button" class="audio-btn ghost" data-u-zu>Schluss</button><button type="button" class="audio-btn" data-u-runde>Noch ${Math.min(noch, RUNDE)} Fragen</button>` : nach ? `<button type="button" class="audio-btn ghost" data-u-zu>Schluss</button><button type="button" class="audio-btn" data-u-naechste="${nach.id}">Nächste Lektion</button>` : `<button type="button" class="audio-btn" data-u-zu>Fertig</button>`}</div></div>`;
 }
 function abschluss(){

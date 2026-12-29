@@ -350,3 +350,4 @@ details[open]>summary>.i:last-child{transform:rotate(45deg)}
 .u-knoepfe .audio-btn{text-align:center}
 #u-code input{letter-spacing:.08em;text-transform:uppercase}#u-code .audio-btn{width:100%;margin-top:6px}
 .u-uebung .ueb-fuss .ghost{flex:1}.u-uebung .ueb-fuss .audio-btn{padding-left:12px;padding-right:12px}
+.u-ganz{margin-left:auto;padding:12px 0;color:var(--muted);font-size:.88rem;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
