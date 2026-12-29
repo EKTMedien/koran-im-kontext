@@ -199,8 +199,8 @@ async function ladeEigene(id, datei, still){
     eigenSet.add(id); dekodiert.delete(eigenUrl(id)); rerender(); if (!still) toast("Aufnahme gespeichert. Sie liegt nur auf diesem Gerät.");
   } catch (e) { if (!still) toast("Diese Datei konnte nicht gelesen werden. Nimm eine MP3- oder M4A-Datei."); }
 }
-/* Private Aufnahme: liegt verschlüsselt in audio/<id>.bin (16 Byte Salz, 12 Byte Nonce, AES-GCM) und spielt nur mit dem Code.
-   Der Schlüssel bleibt auf dem Gerät. Fehlt die Aufnahme einmal, holt die App sie damit selbst zurück und fragt nie wieder nach dem Code. */
+/* Private Aufnahme: liegt verschlüsselt in audio/<id>.bin (16 Byte Salz, 12 Byte Nonce, AES-GCM) und spielt nur mit dem Schlüssel.
+   Der kommt mit der Anmeldung und bleibt auf dem Gerät. Fehlt die Aufnahme einmal, holt die App sie damit selbst zurück und fragt nie wieder nach dem Code. */
 const DUA_SCHLUESSEL = "kik-dua-schluessel";
 const schluessel = () => { try { return JSON.parse(localStorage.getItem(DUA_SCHLUESSEL)) || {}; } catch (e) { return {}; } };
 const b64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
@@ -258,8 +258,7 @@ function tonFehlt(d){
   if (!OFFLINE_OK) return `<span class="audio-note">Ohne Aufnahme</span>`;
   if (d.eigen && (!eigenGeladen || linkLaeuft)) return `<span class="audio-note" data-eigen-wartet>Aufnahme wird geladen …</span>`;
   if (d.eigen && schluessel()[d.id]) return `<button type="button" class="audio-btn ghost" data-eigen-holen="${d.id}">${I("spielen")}Aufnahme laden</button>`;
-  if (d.eigen) return `<div class="code-box"><button type="button" class="audio-btn ghost" data-code-auf>${I("spielen")}Anhören</button>
-    <form data-code="${d.id}" hidden><label><span>Einmal den Code eingeben, danach spielt sie immer. Der Code vom Unterricht geht auch.</span><input type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="200" aria-label="Code"></label><button type="submit" class="audio-btn">Fertig</button></form></div>`;
+  if (d.eigen) return window.KIK_FORTSCHRITT.ohneKonto() ? `<button type="button" class="audio-btn ghost" data-geh="sichern">${I("spielen")}Anmelden und anhören</button>` : `<span class="audio-note">Öffne Tadabbur einmal auf dem Gerät, auf dem diese Duʿā schon spielt. Danach geht sie auch hier.</span>`;
   return `<label class="audio-btn ghost">${I("laden")}Aufnahme laden<input type="file" accept="audio/*,.mp3,.m4a" class="nur-vorlesen" data-eigen="${d.id}"></label>`;
 }
 
@@ -553,15 +552,13 @@ function bind(root){
     if (st.dua === id && st.satz === +k) toggle(); else spieleSatz(findDua(id), +k, false);
   });
   root.querySelectorAll("[data-eigen]").forEach(x => x.onchange = () => ladeEigene(x.dataset.eigen, x.files[0]));
-  root.querySelectorAll("[data-code-auf]").forEach(b => b.onclick = () => { const f = b.nextElementSibling; b.hidden = true; f.hidden = false; f.querySelector("input").focus(); });
-  root.querySelectorAll("[data-code]").forEach(f => f.onsubmit = e => { e.preventDefault(); schalteFrei(f.dataset.code, f.querySelector("input").value, f); });
   root.querySelectorAll("[data-eigen-holen]").forEach(b => b.onclick = async () => { b.disabled = true; try { await holeEigene(b.dataset.eigenHolen, b64(schluessel()[b.dataset.eigenHolen])); } catch (e) { b.disabled = false; toast("Die Aufnahme konnte nicht geladen werden. Prüf deine Verbindung."); } });
   root.querySelectorAll("[data-eigen-link]").forEach(b => b.onclick = () => teileLink(b.dataset.eigenLink));
   root.querySelectorAll("[data-eigen-weg]").forEach(b => b.onclick = () => loescheEigene(b.dataset.eigenWeg));
   root.querySelectorAll("[data-save-sura]").forEach(b => b.onclick = () => saveSura(+b.dataset.saveSura));
   const after = () => root.querySelectorAll("[data-sura-state]").forEach(x => setSuraState(+x.dataset.suraState, job && job.s === +x.dataset.suraState ? "Speichert …" : ""));
   if (!eigenGeladen) eigenLaden.then(() => { if (document.querySelector("[data-eigen-wartet]")) rerender(); });
-  if (cacheLoaded) after(); else loadCached().then(() => { after(); if (root.querySelector(".off-widget, .off-start, [data-eigen], [data-code]")) rerender(); });
+  if (cacheLoaded) after(); else loadCached().then(() => { after(); if (root.querySelector(".off-widget, .off-start, [data-eigen]")) rerender(); });
   updateUI(false);
   root.querySelectorAll("[data-off]").forEach(b => b.onclick = () => {
     const k = b.dataset.off;

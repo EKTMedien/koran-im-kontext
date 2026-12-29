@@ -280,7 +280,7 @@ function viewMehr(){
     ${zeile("offline", "Ohne Internet hören", "Offline und Ton", "Koran und Duʿās speichern")}
     ${zeile("glossar", "Arabisch verstehen", "Glossar", `${window.GLOSSAR.length} Schlüsselbegriffe`)}
     ${zeile("grundlagen", "Zum Einstieg", "Grundlagen", "Wie du den Koran richtig einordnest")}
-    ${zeile("quellen", "Woher es stammt", "Quellen und Methode")}</div>${UNT.moeglich() && !UNT.offen() ? `<button type="button" class="textknopf" data-geh="code">Code eingeben</button>` : ""}
+    ${zeile("quellen", "Woher es stammt", "Quellen und Methode")}</div>
     <h2>Format</h2>${reiter([["auto", "Automatisch"], ["iphone", "iPhone"], ["ipad", "iPad"], ["mac", "Mac"]], window.KIK_FORMAT.wahl(), "data-format")}
     <p class="audio-note">Automatisch nimmt das passende Format für dein Gerät. Deine Auswahl gilt nur auf diesem Gerät.</p></div>`;
 }

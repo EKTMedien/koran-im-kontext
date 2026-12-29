@@ -63,9 +63,12 @@ function sammle(){
 }
 /* ───────── Abgleich über die Cloud (abgleich.js) ─────────
    Listen und Sammlungen gehen Eintrag für Eintrag, damit sich zwei Geräte nicht überschreiben. Als Ganzes geht, was zusammengehört oder eine Reihenfolge hat.
-   Einzige Ausnahme bei den Schlüsseln: der für die private Duʿā. Wer angemeldet ist, soll nie nach ihrem Code gefragt werden. Der Schlüssel vom Unterricht geht nie in die Cloud. */
-const FREI = "kik-dua-schluessel|ve11";
-let freiRuht = false; // Ältere Fassungen der App kennen den Eintrag nicht und löschen ihn. Dann erst beim nächsten Start wieder senden, sonst ginge es endlos hin und her.
+   Die Anmeldung ersetzt jeden Code: Die Schlüssel für Unterricht und private Duʿā liegen im Konto und kommen auf jedes angemeldete Gerät. */
+const FREI = {
+  "kik-dua-schluessel|ve11": {da: () => window.KIK_AUDIO.duaSchluessel(), nimm: k => window.KIK_AUDIO.merkeSchluessel({ve11: k})},
+  "kik-u-schluessel": {da: () => window.KIK_UNTERRICHT.schluessel(), nimm: k => window.KIK_UNTERRICHT.nimmSchluessel(k)}
+};
+const ruht = new Set(); // Ältere Fassungen der App kennen diese Einträge nicht und löschen sie. Dann erst beim nächsten Start wieder senden, sonst ginge es endlos hin und her.
 const NAMEN = [...LISTEN, "kik-dua-satz", "kik-dua-stufe", "kik-dua-wdh", "kik-koran-seite", "kik-lesestelle", "kik-hifz-sure", "kik-letzte", ...window.KIK_UNTERRICHT.MITNEHMEN];
 const ALS_GANZES = ["kik-dua-liste", "kik-koran-seite"];
 function zerlege(daten){
@@ -92,12 +95,12 @@ let cloud = null;
 const lage = () => { const s = cloud.stand(); return !s.an ? s.fehler || "Dein Stand liegt nur auf diesem Gerät." : s.fehler ? (s.offen ? "Offline. Neues wird später abgeglichen." : s.fehler) : s.laeuft && !s.zeit ? "Gleicht ab …" : "Auf allen Geräten gleich."; };
 const ADAPTER = {
   name: "koran",
-  lies(){ const o = zerlege(sammle().daten), k = window.KIK_AUDIO.duaSchluessel(); if (k && !freiRuht) o[FREI] = JSON.stringify(k); return o; },
+  lies(){ const o = zerlege(sammle().daten); Object.keys(FREI).forEach(n => { const k = FREI[n].da(); if (k && !ruht.has(n)) o[n] = JSON.stringify(k); }); return o; },
   setze(teile){
-    if (FREI in teile) {
-      let k = null; try { k = JSON.parse(teile[FREI]); } catch (e) {}
-      if (typeof k === "string" && /^[\w+/]{43}=$/.test(k)) { freiRuht = false; if (k !== window.KIK_AUDIO.duaSchluessel()) window.KIK_AUDIO.merkeSchluessel({ve11: k}); } else freiRuht = true;
-    }
+    Object.keys(FREI).filter(n => n in teile).forEach(n => {
+      let k = null; try { k = JSON.parse(teile[n]); } catch (e) {}
+      if (typeof k === "string" && /^[\w+/]{43}=$/.test(k)) { ruht.delete(n); if (k !== FREI[n].da()) FREI[n].nimm(k); } else ruht.add(n);
+    });
     const neu = baue(teile, sammle().daten);
     new Set(Object.keys(teile).map(n => n.split("|")[0])).forEach(k => { if (!NAMEN.includes(k)) return; if (k in neu) merke(k, neu[k]); else try { localStorage.removeItem(k); } catch (e) {} });
     // Neu zeichnen, aber nie mitten in einer Übung, beim Lesen einer Sure oder beim Tippen
@@ -109,12 +112,21 @@ const ADAPTER = {
   status(){ const e = document.getElementById("cloud-lage"); if (e && cloud) e.textContent = lage(); }
 };
 if (window.ABGLEICH && (/(^|\.)github\.io$|^localhost$/.test(location.hostname) || location.protocol === "tadabbur:")) cloud = window.ABGLEICH(ADAPTER);
+// Nach dem Abmelden ist der Unterricht auf diesem Gerät zu. Nur wenn der Schlüssel sicher im Konto liegt, sonst wäre er verloren.
+// Der Eintrag muss auch aus dem Merkzettel von abgleich.js, sonst gälte er beim nächsten Anmelden als gelöscht.
+function riegelAb(){
+  const n = "kik-u-schluessel", Z = lies("abgleich-koran", null), r = Z && Z.r && Z.r[n];
+  if (!r || r[1] === null || r[2] || !window.KIK_UNTERRICHT.schluessel()) return false;
+  delete Z.r[n]; Z.s = null; if (!merke("abgleich-koran", Z)) return false;
+  window.KIK_UNTERRICHT.vergiss(); return true;
+}
+const allesFrei = () => Object.values(FREI).every(x => x.da());
 function cloudBlock(){
   if (!cloud) return "";
   const s = cloud.stand();
   return `<h2>${s.an ? "Auf allen Geräten" : "Anmelden"}</h2>` + (s.an
-    ? `<p>Angemeldet als ${esc(s.mail)}. <span id="cloud-lage" role="status">${esc(lage())}</span></p><div id="cloud-ab"><div class="knoepfe"><button type="button" class="audio-btn ghost" data-cloud="ab">Auf diesem Gerät abmelden</button></div></div>`
-    : `<p>Melde dich auf iPhone, iPad und Mac einmal an, dann ist dein Fortschritt überall gleich. Es ist dieselbe Anmeldung wie in „Meine Ziele“.</p>
+    ? `<p>Angemeldet als ${esc(s.mail)}. <span id="cloud-lage" role="status">${esc(lage())}</span></p>${allesFrei() ? "" : `<p class="audio-note">Unterricht oder private Duʿā fehlen hier noch. Öffne Tadabbur einmal auf dem Gerät, auf dem sie schon gehen. Danach kommen sie von selbst.</p>`}<div id="cloud-ab"><div class="knoepfe"><button type="button" class="audio-btn ghost" data-cloud="ab">Auf diesem Gerät abmelden</button></div></div>`
+    : `<p>Melde dich auf iPhone, iPad und Mac einmal an, dann ist dein Fortschritt überall gleich und alles freigeschaltet. Es ist dieselbe Anmeldung wie in „Meine Ziele“.</p>
     <form id="cloud-form"><label class="feld">E-Mail<input type="email" id="cloud-mail" name="username" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
     <label class="feld">Passwort<input type="password" id="cloud-wort" name="password" autocomplete="current-password"></label>
     <p class="audio-note" id="cloud-lage" role="status">${esc(lage())}</p><div class="knoepfe"><button type="submit" class="audio-btn">Anmelden</button><button type="button" class="audio-btn ghost" data-cloud="neu">Passwort vergessen</button></div></form>`);
@@ -125,9 +137,9 @@ function bindCloud(root, neu){
   // Erst fragen. Die Knöpfe sitzen tiefer als „abmelden“ eben, damit ein Doppeltipp nichts auslöst.
   if (ab) ab.onclick = () => {
     const k = root.querySelector("#cloud-ab");
-    k.innerHTML = `<p role="alert"><b>Bist du sicher, dass du dich abmelden willst?</b></p><div class="knoepfe" style="margin-top:26px"><button type="button" class="audio-btn" data-ab="nein">Nein</button><button type="button" class="audio-btn ghost" data-ab="ja">Ja, abmelden</button></div>`;
+    k.innerHTML = `<p role="alert"><b>Bist du sicher, dass du dich abmelden willst?</b>${window.KIK_UNTERRICHT.offen() ? " Der Unterricht ist dann auf diesem Gerät nicht mehr zu sehen." : ""}</p><div class="knoepfe" style="margin-top:26px"><button type="button" class="audio-btn" data-ab="nein">Nein</button><button type="button" class="audio-btn ghost" data-ab="ja">Ja, abmelden</button></div>`;
     k.querySelector('[data-ab="nein"]').onclick = neu;
-    k.querySelector('[data-ab="ja"]').onclick = () => { cloud.abmelden(); neu(); t("Abgemeldet. Dein Fortschritt bleibt auf dem Gerät."); };
+    k.querySelector('[data-ab="ja"]').onclick = () => { cloud.abmelden(); if (riegelAb()) { location.reload(); return; } neu(); t("Abgemeldet. Dein Fortschritt bleibt auf dem Gerät."); };
     k.querySelector('[data-ab="nein"]').focus({preventScroll: true});
   };
   if (!f) return;
@@ -175,7 +187,7 @@ function view(){
     <h2>Zurückholen</h2><div class="knoepfe"><label class="audio-btn ghost">Datei auswählen<input type="file" accept=".json,application/json" class="nur-vorlesen" id="sich-datei"></label></div>
     <label class="feld">Oder kopierten Text einfügen<textarea id="sich-text" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></label>
     <button type="button" class="audio-btn ghost" data-sich="text">Text übernehmen</button>
-    <p class="audio-note">Nicht dabei, auch nicht beim Abgleich, sind gespeicherte Suren und eigene Aufnahmen. Nur die private Duʿā ist mit der Anmeldung freigeschaltet. Die lädst du auf dem neuen Gerät noch einmal.</p>`;
+    <p class="audio-note">Nicht dabei, auch nicht beim Abgleich, sind gespeicherte Suren und eigene Aufnahmen. Die lädst du auf dem neuen Gerät noch einmal.</p>`;
 }
 function bindSichern(root, neu){
   bindCloud(root, neu);

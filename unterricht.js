@@ -1,6 +1,6 @@
 // Eigener Bereich: Fächer mit Lektionen, Erklärungen zum Anhören, Übungen, Wiederholung und Probeprüfung.
-// Inhalt und Ton liegen nur verschlüsselt im Netz (eigen/daten.js, eigen/ton/*.bin, AES-GCM). Ohne Code ist der Reiter nicht zu sehen.
-// Der Schlüssel wird einmal aus dem Code berechnet und bleibt auf dem Gerät. Erzeugt werden die Dateien von privat/unterricht/packen.py.
+// Inhalt und Ton liegen nur verschlüsselt im Netz (eigen/daten.js, eigen/ton/*.bin, AES-GCM). Ohne Schlüssel ist der Reiter nicht zu sehen.
+// Der Schlüssel kommt mit der Anmeldung (fortschritt.js, FREI). Nur für den Notfall gibt es noch #code, darauf zeigt kein Knopf. Erzeugt werden die Dateien von privat/unterricht/packen.py.
 (function(){
 "use strict";
 const lies = (k, leer) => { try { const v = JSON.parse(localStorage.getItem(k)); return v === null ? leer : v; } catch (e) { return leer; } };
@@ -37,7 +37,7 @@ function lade(){
       const p = await paket(), k = await importiere(b64(lies(SCHLUESSEL, "")));
       setze(JSON.parse(new TextDecoder().decode(await entschluessle(k, b64(p.daten))))); K = k; fehler = "";
       await tonStand(); ladeWeiter();
-    } catch (e) { fehler = e.message === "netz" ? "Der Unterricht konnte nicht geladen werden. Prüf deine Verbindung und öffne die App neu." : "Der gespeicherte Code passt nicht mehr. Gib ihn bitte noch einmal ein."; }
+    } catch (e) { fehler = e.message === "netz" ? "Der Unterricht konnte nicht geladen werden. Prüf deine Verbindung und öffne die App neu." : "Der Unterricht lässt sich hier nicht öffnen. Melde dich einmal ab und wieder an."; }
     laeuft = null; if (!/^(ueben|wieder|sure|dua|l)-/.test(location.hash.slice(1))) window.neuZeichnen(); // nicht beim Üben oder Lesen stören
   })();
 }
@@ -52,7 +52,10 @@ async function oeffne(code){
     setze(d); K = s; fehler = ""; await tonStand(); TON().askPersist(); ladeWeiter(); return "";
   } catch (e) { return "Der Code stimmt nicht."; }
 }
-function sperre(){ if (speichert) speichert.halt = true; TON().stop(); try { localStorage.removeItem(SCHLUESSEL); localStorage.removeItem(LADEWUNSCH); caches.delete(TONSPEICHER); } catch (e) {} D = K = null; tonSet = new Set(); lektionen = new Map(); fragen = new Map(); sitzung = null; }
+// Mit der Anmeldung gekommen: merken und gleich öffnen
+function nimmSchluessel(k){ if (!merke(SCHLUESSEL, k)) return; D = K = null; fehler = ""; TON().askPersist(); return lade(); }
+// Abgemeldet: Der Ton darf liegen bleiben, er ist verschlüsselt. Danach lädt die Seite neu.
+function vergiss(){ if (speichert) speichert.halt = true; TON().stop(); try { localStorage.removeItem(SCHLUESSEL); } catch (e) {} }
 
 /* ───────── Lernstand ─────────
    kik-u-karten: je Frage [Stufe, fällig am, zuletzt gewusst 0/1] · kik-u-fertig: geübte Lektionen · kik-u-pruefung, kik-u-termin: je Fach */
@@ -157,8 +160,7 @@ function viewStart(){
     ${heute.length ? `<section class="jetzt-lernen"><p class="z-klein">Heute wiederholen</p><h2>${heute.length === 1 ? "1 Frage" : `${heute.length} Fragen`}</h2><p class="audio-note">${heute.length > RUNDE ? `In Runden zu ${RUNDE} Fragen, je etwa ${minuten(RUNDE)} Minuten` : `Etwa ${minuten(heute.length)} ${minuten(heute.length) === 1 ? "Minute" : "Minuten"}`}</p><button type="button" class="audio-btn" data-u-heute>Los</button></section>` : ""}
     ${w ? `<section class="jetzt-lernen${heute.length ? " leiser" : ""}">${lernen}</section>` : `<p class="lead">Māschāʾ Allāh, du hast alle Lektionen geschafft. Jetzt nur noch wiederholen.</p>`}
     <h2>Fächer</h2><div class="l-liste">${D.faecher.map(F => { const s = stand(F), t = lies("kik-u-termin", {})[F.fach], b = t ? tageBis(t) : -1; return `<button type="button" class="l-zeile" data-geh="unterricht-${F.fach}"><span class="l-text"><span class="l-name">${esc(F.titel)}</span><span class="l-unter">${s.n} von ${s.von} Lektionen${b >= 0 ? ` · Prüfung ${b === 0 ? "heute" : b === 1 ? "morgen" : `in ${b} Tagen`}` : ""}</span>${balken(s.n, s.von, `${s.n} von ${s.von}`)}</span>${I("weiter")}</button>`; }).join("")}</div>
-    ${speicherGeht() && ton.length ? `<section class="u-laden">${da === ton.length ? `<p class="off-status">${I("haken")}Alle Erklärungen sind auf dem Gerät</p>` : `<h2>Erklärungen ohne Internet</h2><div class="progress"><div data-u-balken style="width:${100 * da / ton.length}%"></div></div><p class="audio-note" data-u-zahl>${speichert ? `${da} von ${ton.length} geladen` : willLaden() ? `${da} von ${ton.length} geladen. Der Rest lädt von selbst weiter, sobald Internet da ist.` : da ? `${da} von ${ton.length} geladen` : "Einmal im WLAN antippen, dann gehen alle Aufnahmen auch offline."}</p><button type="button" class="audio-btn ghost" data-u-laden>${speichert ? "Anhalten" : `${I("laden")}${willLaden() ? "Jetzt laden" : `${da ? "Rest" : "Alle"} laden (≈ ${Math.max(1, Math.round(ton.reduce((a, t) => a + (tonSet.has(t.id) ? 0 : t.kb), 0) / 1000))} MB)`}`}</button>`}</section>` : ""}
-    <button type="button" class="textknopf" data-u-sperren>Auf diesem Gerät sperren</button></div>`;
+    ${speicherGeht() && ton.length ? `<section class="u-laden">${da === ton.length ? `<p class="off-status">${I("haken")}Alle Erklärungen sind auf dem Gerät</p>` : `<h2>Erklärungen ohne Internet</h2><div class="progress"><div data-u-balken style="width:${100 * da / ton.length}%"></div></div><p class="audio-note" data-u-zahl>${speichert ? `${da} von ${ton.length} geladen` : willLaden() ? `${da} von ${ton.length} geladen. Der Rest lädt von selbst weiter, sobald Internet da ist.` : da ? `${da} von ${ton.length} geladen` : "Einmal im WLAN antippen, dann gehen alle Aufnahmen auch offline."}</p><button type="button" class="audio-btn ghost" data-u-laden>${speichert ? "Anhalten" : `${I("laden")}${willLaden() ? "Jetzt laden" : `${da ? "Rest" : "Alle"} laden (≈ ${Math.max(1, Math.round(ton.reduce((a, t) => a + (tonSet.has(t.id) ? 0 : t.kb), 0) / 1000))} MB)`}`}</button>`}</section>` : ""}</div>`;
 }
 function viewFach(F){
   const s = stand(F), h = faellig(F), p = lies("kik-u-pruefung", {})[F.fach], t = lies("kik-u-termin", {})[F.fach], f = new Set(fertig()), b = t ? tageBis(t) : -1, ton = alleTon(F), rest = s.von - s.n;
@@ -292,11 +294,10 @@ function seite(h){
 }
 const ueben = u => !!(u && D && seite(u.h) === "ueben");
 function view(u){
-  if (!D) { lade(); return `<div class="view"><h1>Unterricht</h1><p class="lead">${fehler ? esc(fehler) : "Wird geöffnet …"}</p>${fehler ? `<button type="button" class="audio-btn" data-geh="code">Code eingeben</button>` : ""}</div>`; }
+  if (!D) { lade(); return `<div class="view"><h1>Unterricht</h1><p class="lead">${fehler ? esc(fehler) : "Wird geöffnet …"}</p>${/Melde dich/.test(fehler) ? `<button type="button" class="audio-btn" data-geh="sichern">Zum Konto</button>` : ""}</div>`; }
   const s = seite(u.h); if (s === "start") return viewStart(); if (s === "ueben") return viewUeben();
   if (s.l) { merke("kik-u-letzte", s.l.id); return viewLektion(s.l); } return s.b ? viewBegriffe(s.F) : viewFach(s.F);
 }
-let sperrFrage = false;
 function bind(root, u){
   if (!D) return; const s = seite(u.h); if (s === "ueben") { bindUeben(root); return; }
   const auf = (x, f) => root.querySelectorAll(`[data-u-${x}]`).forEach(b => { b.onclick = () => f(b); }), fach = id => D.faecher.find(x => x.fach === id);
@@ -306,7 +307,6 @@ function bind(root, u){
   auf("laden", () => speichereAlle());
   auf("alles", b => { const F = fach(b.dataset.uAlles); TON().spieleListe(F.lektionen.flatMap(l => l.ton.map(t => eintrag(t, l)))); });
   auf("spiel", b => { const st = TON().stand(); if (st.kennung === b.dataset.uSpiel) TON().umschalten(); else spiele(b.dataset.uSpiel); });
-  auf("sperren", b => { if (!sperrFrage) { sperrFrage = true; b.textContent = "Wirklich sperren? Du brauchst danach den Code. Noch einmal tippen"; setTimeout(() => { sperrFrage = false; if (b.isConnected) b.textContent = "Auf diesem Gerät sperren"; }, 5000); return; } sperrFrage = false; sperre(); window.geh("start"); });
   root.querySelectorAll(".u-ton input").forEach(r => { r.oninput = () => TON().springe(r.value / 1000); });
   const t = root.querySelector("#u-termin"); if (t) t.onchange = () => { const x = lies("kik-u-termin", {}); if (t.value) x[s.F.fach] = t.value; else delete x[s.F.fach]; merke("kik-u-termin", x); window.neuZeichnen(); };
   const q = root.querySelector("#u-q"); if (q) q.oninput = () => { root.querySelector("#u-begriffe").innerHTML = begriffe(s.F, q.value); };
@@ -353,5 +353,5 @@ function einspielen(d){
   if (kid(d["kik-u-letzte"]) && !lies("kik-u-letzte", null)) merke("kik-u-letzte", d["kik-u-letzte"]);
 }
 
-window.KIK_UNTERRICHT = {offen: () => offen() && moeglich(), moeglich, lade, ziel, ueben, view, bind, startZeile, viewCode, bindCode, oeffne, MITNEHMEN, einspielen};
+window.KIK_UNTERRICHT = {offen: () => offen() && moeglich(), moeglich, lade, ziel, ueben, view, bind, startZeile, viewCode, bindCode, oeffne, schluessel: () => lies(SCHLUESSEL, null), nimmSchluessel, vergiss, MITNEHMEN, einspielen};
 })();

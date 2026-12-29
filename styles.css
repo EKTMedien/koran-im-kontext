@@ -221,7 +221,7 @@ details[open]>summary>.i:last-child{transform:rotate(45deg)}
 .oben{margin-top:0}.l-liste+.jetzt-lernen{margin-top:30px}
 .ueb-hinweis{text-align:center}
 .ton-fehlt{text-align:center}
-.code-box form{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;text-align:left}.code-box form[hidden]{display:none}.code-box label{display:contents}.code-box span{grid-column:1/-1;color:var(--muted);font-size:.88rem}.code-box input{min-width:0;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:9px 12px;font-size:1.06rem;font-variant-numeric:tabular-nums}.jetzt-lernen .code-box form .audio-btn{width:auto}
+
 .dreher{width:26px;height:26px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:dreh .8s linear infinite}@keyframes dreh{to{transform:rotate(1turn)}}
 .ueb-fuss{position:sticky;bottom:0;display:flex;gap:10px;background:linear-gradient(transparent,var(--bg) 22%);padding:12px 0 calc(16px + env(safe-area-inset-bottom,0px))}
 .ueb-fuss .audio-btn{flex:1}.ueb-fuss .ghost{flex:0 1 34%}
