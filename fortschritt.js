@@ -58,7 +58,7 @@ function bind(root, neu){
 const LISTEN = ["kik-done", "kik-dua-learned", "kik-dua-liste"], VORSATZ = "KORANSTAND1.";
 function sammle(){
   const o = {art: "koran-lernstand", version: 1, zeit: Date.now(), daten: {}};
-  [...LISTEN, "kik-dua-satz", "kik-dua-stufe", "kik-dua-wdh", "kik-koran-seite", "kik-lesestelle", "kik-letzte"].forEach(k => { const v = lies(k, null); if (v !== null) o.daten[k] = v; });
+  [...LISTEN, "kik-dua-satz", "kik-dua-stufe", "kik-dua-wdh", "kik-koran-seite", "kik-lesestelle", "kik-hifz-sure", "kik-letzte"].forEach(k => { const v = lies(k, null); if (v !== null) o.daten[k] = v; });
   return o;
 }
 const code = () => VORSATZ + btoa(unescape(encodeURIComponent(JSON.stringify(sammle()))));
@@ -85,11 +85,12 @@ function einspielen(text){
   if (lese && typeof lese === "object") { Object.keys(lese).forEach(k => { if (/^\d{1,3}$/.test(k) && Number.isInteger(lese[k]) && !da[k]) da[k] = lese[k]; }); merke("kik-lesestelle", da); }
   const s = d["kik-koran-seite"], h = stand();
   if (s && gueltig(s.seite) && (!h || (+s.zeit || 0) > h.zeit)) merke("kik-koran-seite", {seite: s.seite, zeit: +s.zeit || 0, khatm: Number.isInteger(s.khatm) ? s.khatm : 0});
+  const hs = d["kik-hifz-sure"]; if (Number.isInteger(hs) && hs >= 1 && hs <= 114 && !lies("kik-hifz-sure", 0)) merke("kik-hifz-sure", hs);
   if (id(d["kik-letzte"]) && !lies("kik-letzte", null)) merke("kik-letzte", d["kik-letzte"]);
 }
 function view(){
   return `<h1>Fortschritt sichern</h1>
-    <p>Die App merkt sich alles von selbst: deine Koran-Seite, deine Duʿās und deine Lektionen. Du kannst sie schließen und machst später genau dort weiter. Ein Konto oder ein Claude-Projekt brauchst du dafür nicht.</p>
+    <p>Die App merkt sich alles von selbst: deine Koran-Seite, was du auswendig lernst und deine Lektionen. Du kannst sie schließen und machst später genau dort weiter. Ein Konto oder ein Claude-Projekt brauchst du dafür nicht.</p>
     <p>Der Stand liegt nur auf diesem Gerät. Mit einer Sicherung nimmst du ihn auf ein anderes Gerät mit oder holst ihn zurück, falls du die App löschst.</p>
     <h2>Sichern</h2><div class="knoepfe"><button type="button" class="audio-btn" data-sich="datei">${I("laden")}Als Datei sichern</button><button type="button" class="audio-btn ghost" data-sich="code">Als Text kopieren</button></div>
     <h2>Zurückholen</h2><div class="knoepfe"><label class="audio-btn ghost">Datei auswählen<input type="file" accept=".json,application/json" class="nur-vorlesen" id="sich-datei"></label></div>

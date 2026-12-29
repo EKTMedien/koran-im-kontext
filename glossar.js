@@ -67,6 +67,10 @@ window.QUELLEN = {
   {n:"Koranübersetzungen", d:"Empfohlen: die Übersetzung von Bubenheim/Elyas (präzise, mit Fußnoten; auch auf islam.de und in Apps) – Übersetzungen sind immer Deutungen; bei Schlüsselversen lohnt der Vergleich mehrerer."},
   {n:"as-Saʿdī auf Deutsch", d:"Der Tafsir as-Saʿdī ist in deutscher Übersetzung erschienen und der beste nächste Schritt nach dieser App."},
   {n:"sunnah.com & quran.com", d:"Zum Nachschlagen aller zitierten Hadithe (Werk + Nummer) und Verse (arabisch, Wort-für-Wort, Übersetzungen)."}
+ ]},
+ {t:"Ton", items:[
+  {n:"Rezitation", d:"Mishary Alafasy, von everyayah.com. Duʿās aus Ḥiṣn al-Muslim von hisnmuslim.com."},
+  {n:"Zeitmarken zum Auswendiglernen", d:"quran-align von Colin Fair (github.com/cpfair/quran-align), Lizenz CC BY 4.0, gekürzt. Damit spielt bei langen Versen nur das Stück, das du gerade lernst."}
  ]}
  ],
  hinweis: "Grenzen dieser App: Sie fasst zusammen und vereinfacht. Wo Gelehrte differenzieren, wurde die verbreitete bzw. die hanafitische Position genannt und Abweichendes markiert. Für verbindliche Einzelfragen (Fatwa) wende dich an qualifizierte Gelehrte. Fehler sind möglich – der Koran ist unfehlbar, Zusammenfassungen über ihn nie. Prüfe mit den Quellen nach: Das ist keine Schwäche der App, sondern ihr Ziel."

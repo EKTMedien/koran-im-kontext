@@ -25,6 +25,7 @@ Ohne `bauen.py` bleibt die Versionsnummer gleich und installierte Apps bekommen 
 | `styles.css` | Gestaltung, Farben als Variablen, Dunkelmodus über das System |
 | `mushaf.js` | Seitenanfänge des Medina-Mushafs (604 Seiten, Suren, Dschuzʾ) |
 | `fortschritt.js` | Koran-Seite merken, Fortschritt sichern und zurückholen |
+| `lernstuecke.js` | Koran in Lernstücke und Abschnitte geteilt, erzeugt von `werkzeuge/lernstuecke.py`. Teilung nicht mehr ändern, daran hängt der Lernstand (`h114000` = Sure 114, Abschnitt 0) |
 | `lernen.js` | Liste „Noch zu lernen“, Auswendiglernen mit einer Aufgabe pro Bildschirm (hören, Lücken, ordnen, aus dem Kopf, verbinden) und Wiederholung nach 1 bis 60 Tagen |
 | `audio.js` | Rezitation, einzelne Sätze aus Duʿā-Aufnahmen schneiden, eigene Aufnahmen, Offline-Speicher, Abspielleiste |
 | `qibla.js`, `gebetszeiten.js` | Kompass; Gebetszeiten Köln nach DITIB/Diyanet |
@@ -40,8 +41,8 @@ Ohne `bauen.py` bleibt die Versionsnummer gleich und installierte Apps bekommen 
 ## Regeln
 
 - Nichts von fremden Servern nachladen, was die App zum Starten braucht. Nur Ton kommt von außen (everyayah.com, hisnmuslim.com).
-- Diese Speicher-Namen nie umbenennen, daran hängen Fortschritt und bis zu 900 MB gespeicherter Ton: `kik-done`, `kik-dua-learned`, `kik-dua-liste`, `kik-dua-satz`, `kik-dua-stufe`, `kik-dua-wdh`, `kik-koran-seite`, `kik-lesestelle`, `kik-lese-art`, `kik-letzte`, `kik-qibla-ort`, Cache `kik-audio-alafasy64-v1`, Cache `kik-eigene-ton-v1`. Neue Lernstände auch in `fortschritt.js` (`sammle`, `einspielen`) aufnehmen.
-- Hash-Ziele bleiben gültig: `#sure-2` (nur Verse lesen, Vorbild quran.com), `#l-112` (Lektion mit Erklärung), `#dua-ko22` (ganze Duʿā lesen), `#ueben-ve11`, `#wieder-ve11`, `#duas-koran`, `#suren`, `#qibla`, `#kompass`, `#offline`, `#sichern`.
+- Diese Speicher-Namen nie umbenennen, daran hängen Fortschritt und bis zu 900 MB gespeicherter Ton: `kik-done`, `kik-dua-learned`, `kik-dua-liste`, `kik-dua-satz`, `kik-dua-stufe`, `kik-dua-wdh`, `kik-koran-seite`, `kik-lesestelle`, `kik-lese-art`, `kik-hifz-sure`, `kik-tempo`, `kik-letzte`, `kik-qibla-ort`, Cache `kik-audio-alafasy64-v1`, Cache `kik-eigene-ton-v1`. Neue Lernstände auch in `fortschritt.js` (`sammle`, `einspielen`) aufnehmen.
+- Hash-Ziele bleiben gültig: `#sure-2` (nur Verse lesen, Vorbild quran.com), `#l-112` (Lektion mit Erklärung), `#dua-ko22` (ganze Duʿā lesen), `#ueben-ve11`, `#wieder-ve11`, `#auswendig`, `#ueben-h114000`, `#duas-koran`, `#suren`, `#qibla`, `#kompass`, `#offline`, `#sichern`.
 - Koranverse nie abtippen, sondern aus `suratext.js` nehmen. Hadithe mit Werk und Nummer; umstrittene oder schwache Überlieferungen offen kennzeichnen.
 - Gestaltung: tiefgrüner Grund, Gold als einzige Akzentfarbe, Listen auf runden Flächen, keine Kästen in Kästen. Lesetext ruhig und groß. Keine Emojis, Symbole aus `icons.js`.
 

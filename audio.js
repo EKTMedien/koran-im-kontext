@@ -77,17 +77,29 @@ let queue = [], qi = -1, blobUrl = null, repeatOne = false, playing = false, lae
    Ein Satz wird aus der Aufnahme geschnitten und als eigene kleine Datei abgespielt. So startet und endet er genau,
    und er läuft über das normale Audio-Element, das auf dem iPhone auch bei stummgeschaltetem Klingelton zu hören ist. */
 // Der Zwischenspeicher nimmt nur https-Adressen an, in der iPhone-App dient deshalb die Web-Adresse als Name
+let tempo = 1; try { const t = +localStorage.getItem("kik-tempo"); if ([.75, .5].includes(t)) tempo = t; } catch (e) {}
+const tempoZahl = () => String(tempo).replace(".", ",") + "×", tempoText = () => `<b>${tempoZahl()}</b><span>Tempo</span>`;
+function setzeTempo(){ audio.defaultPlaybackRate = audio.playbackRate = tempo; audio.preservesPitch = audio.webkitPreservesPitch = true; }
+function naechstesTempo(){ tempo = tempo === 1 ? .75 : tempo === .75 ? .5 : 1; try { localStorage.setItem("kik-tempo", tempo); } catch (e) {} setzeTempo(); updateUI(false); }
 const eigenUrl = id => new URL("eigener-ton/" + id, APP ? PAGES_URL : location.href.split("#")[0]).href;
 const istEigen = d => eigenSet.has(d.id);
-const hatTon = d => AUDIO_OK && !!(istEigen(d) || d.hisn || parseRef(d.ref));
+const hatTon = d => AUDIO_OK && !!(d.koran || istEigen(d) || d.hisn || parseRef(d.ref));
 function zusammen(d, i){
-  if (d.teile.length < 2 || !hatTon(d)) return null;
+  if (d.koran || d.teile.length < 2 || !hatTon(d)) return null;
   const t = !istEigen(d) || d.eigen ? d.ton : null;
   if (!t) return [0, d.teile.length - 1];
   return !d.ref || d.hisn ? (t[i].length > 2 ? [t[i][2], t[i][3]] : null) : null;
 }
 // Stellen [Adresse, von, bis] für den Satz i, ohne i für die ganze Duʿā
 function stuecke(d, i){
+  if (d.koran) { // Teile desselben Verses, die aneinander anschließen, in einem Stück abspielen
+    const aus = [];
+    (i === null ? d.saetze.flatMap(x => x.ton) : d.saetze[i].ton).forEach(([s, v, a, b]) => {
+      const u = urlFor(s, v), l = aus[aus.length - 1];
+      if (l && l[0] === u) l[2] = b ? b / 1000 : null; else aus.push([u, a / 1000, b ? b / 1000 : null, true]);
+    });
+    return aus;
+  }
   const r = parseRef(d.ref), t = d.ton;
   if (istEigen(d)) return [d.eigen && t ? [eigenUrl(d.id), i === null ? t[0][0] : t[i][0], i === null ? t[t.length - 1][1] : t[i][1]] : [eigenUrl(d.id), 0, null]];
   if (d.hisn) return [i === null || !t ? [hisnUrl(d.hisn), 0, null] : [hisnUrl(d.hisn), t[i][0], t[i][1]]];
@@ -122,7 +134,7 @@ async function dekodiere(ab){
 function ton(url){
   if (!dekodiert.has(url)) {
     const p = bytes(url).then(dekodiere); dekodiert.set(url, p); p.catch(() => dekodiert.delete(url));
-    if (dekodiert.size > 6) dekodiert.delete(dekodiert.keys().next().value);
+    if (dekodiert.size > 16) dekodiert.delete(dekodiert.keys().next().value);
   }
   return dekodiert.get(url);
 }
@@ -135,16 +147,28 @@ function wav(teile, rate, pause){
   teile.forEach(t => { for (let i = 0; i < t.length; i++, o += 2) v.setInt16(o, 32767 * Math.max(-1, Math.min(1, t[i] * Math.min(1, i / blende, (t.length - 1 - i) / blende))), true); });
   return new Blob([v], {type: "audio/wav"});
 }
+// Zeitmarken liegen manchmal knapp neben der Wortgrenze: Schnitt an die leiseste Stelle in der Nähe legen
+function leise(x, sek){
+  const b = Math.round(.02 * x.rate), mitte = Math.round(sek * x.rate); let am = mitte, wert = Infinity;
+  for (let o = -12; o <= 12; o++) {
+    const p = mitte + o * Math.round(.01 * x.rate); if (p < b || p + b > x.daten.length) continue;
+    let e = 0; for (let i = p - b; i < p + b; i++) e += x.daten[i] * x.daten[i];
+    if (e < wert) { wert = e; am = p; }
+  }
+  return am / x.rate;
+}
 // pause: danach so lange Stille wie der Satz selbst, damit man beim Wiederholen nachsprechen kann
 async function schnitt(st, pause){
   const t = await Promise.all(st.map(x => ton(x[0])));
+  st = st.map((x, i) => x[3] ? [x[0], x[1] ? leise(t[i], x[1]) : 0, x[2] ? leise(t[i], x[2]) : null] : x);
   return wav(t.map((x, i) => x.daten.subarray(Math.round(st[i][1] * x.rate), st[i][2] === null ? undefined : Math.round(st[i][2] * x.rate))), t[0].rate, pause);
 }
 const STILLE = URL.createObjectURL(wav([new Float32Array(2400)], 24000, false));
-function vorbereiten(d){ if (hatTon(d)) stuecke(d, null).forEach(x => ton(x[0]).catch(() => {})); }
+function vorbereiten(d, i){ if (hatTon(d)) stuecke(d, d.koran ? i : null).forEach(x => ton(x[0]).catch(() => {})); }
 const quelleName = d => istEigen(d) ? "Deine Aufnahme" : d.hisn ? "Aufnahme: Ḥiṣn al-Muslim" : RECITER_NAME;
 function spieleSatz(d, i, wdh){
-  const z = i !== null && zusammen(d, i), nr = i === null || d.teile.length < 2 ? "" : z ? (z[1] - z[0] + 1 === d.teile.length ? "" : ` · Satz ${z[0] + 1} bis ${z[1] + 1}`) : ` · Satz ${i + 1}`;
+  const z = i !== null && zusammen(d, i), nr = i === null || d.teile.length < 2 ? "" : z ? (z[1] - z[0] + 1 === d.teile.length ? "" : ` · Satz ${z[0] + 1} bis ${z[1] + 1}`) : ` · ${d.koran ? d.saetze[i].ort : `Satz ${i + 1}`}`;
+  repeatOne = false;
   queue = [{stuecke: stuecke(d, i), wdh, label: d.titel + nr, dua: d.id, satz: i, sub: quelleName(d)}]; playIndex(0);
 }
 function stand(){ const it = queue[qi]; return {dua: it ? it.dua : null, satz: it && it.satz !== undefined ? it.satz : null, spielt: playing, laedt}; }
@@ -181,7 +205,7 @@ async function schalteFrei(id, code, form){
 }
 async function loescheEigene(id){ await (await caches.open(EIGEN)).delete(eigenUrl(id)); eigenSet.delete(id); dekodiert.delete(eigenUrl(id)); stop(); rerender(); toast("Aufnahme von diesem Gerät entfernt."); }
 function tonFehlt(d){
-  if (!AUDIO_OK) return d.hisn || d.ref || d.eigen ? `<a class="audio-btn ghost" href="${PAGES_URL}#ueben-${d.id}" target="_blank" rel="noopener">${I("spielen")}In der App anhören</a>` : `<span class="audio-note">Ohne Aufnahme</span>`;
+  if (!AUDIO_OK) return d.koran || d.hisn || d.ref || d.eigen ? `<a class="audio-btn ghost" href="${PAGES_URL}#ueben-${d.id}" target="_blank" rel="noopener">${I("spielen")}In der App anhören</a>` : `<span class="audio-note">Ohne Aufnahme</span>`;
   if (!OFFLINE_OK) return `<span class="audio-note">Ohne Aufnahme</span>`;
   if (d.eigen) return `<div class="code-box"><button type="button" class="audio-btn ghost" data-code-auf>${I("spielen")}Anhören</button>
     <form data-code="${d.id}" hidden><label><span>Einmal den Code eingeben, danach spielt sie immer.</span><input type="text" inputmode="numeric" autocomplete="off" maxlength="14" aria-label="Code"></label><button type="submit" class="audio-btn">Fertig</button></form></div>`;
@@ -217,6 +241,7 @@ async function playIndex(i){
     if (blobUrl) URL.revokeObjectURL(blobUrl);
     blobUrl = URL.createObjectURL(b); audio.src = blobUrl; audio.loop = !!it.wdh;
   } else { const u = await srcFor(itemUrl(it)); if (nr !== lauf) return; audio.src = u; }
+  setzeTempo();
   try { await audio.play(); playing = true; }
   catch (e) { if (nr !== lauf) return; playing = false; toast("Wiedergabe nicht möglich. Tippe noch einmal auf Abspielen."); }
   updateUI(true);
@@ -224,7 +249,9 @@ async function playIndex(i){
 audio.addEventListener("ended", () => {
   if (laedt) return;
   if (repeatOne) { audio.currentTime = 0; audio.play().catch(()=>{}); return; }
-  if (qi < queue.length - 1) playIndex(qi + 1); else stop();
+  if (qi < queue.length - 1) { playIndex(qi + 1); return; }
+  // Einzelner Vers: Leiste stehen lassen, damit man ihn noch einmal hören, verlangsamen oder wiederholen kann
+  if (queue.length === 1 && queue[0].v) { audio.currentTime = 0; playing = false; updateUI(false); } else stop();
 });
 audio.addEventListener("error", () => {
   if (!audio.src || laedt || !queue.length) return;
@@ -238,13 +265,13 @@ audio.addEventListener("play", () => { if (laedt) return; playing = true; update
 
 function playVerses(list, start){ queue = list; playIndex(start || 0); }
 function playSura(s, fromV){
-  fromV = fromV || 1;
+  fromV = fromV || 1; repeatOne = false;
   const list = [];
   if (fromV === 1 && s !== 1 && s !== 9) list.push({s: 1, v: 1, basmalaFor: s});
   for (let v = fromV; v <= sure(s).v; v++) list.push({s, v});
   playVerses(list, 0);
 }
-function playOne(s, v){ queue = [{s, v}]; playIndex(0); }
+function playOne(s, v, schleife){ if (schleife) repeatOne = true; queue = [{s, v}]; playIndex(0); }
 function findDua(id){
   for (const k of ((window.DUAS || {}).kategorien || [])) for (const d of k.items) if (d.id === id) return d;
   return null;
@@ -255,7 +282,7 @@ function toggle(){
   if (audio.paused) audio.play().catch(()=>{}); else audio.pause();
 }
 function stop(){
-  queue = []; qi = -1; playing = false; laedt = false; lauf++;
+  queue = []; qi = -1; playing = false; laedt = false; repeatOne = false; lauf++;
   audio.loop = false; audio.pause(); audio.removeAttribute("src"); audio.load();
   if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
   updateUI(false);
@@ -272,6 +299,7 @@ function ensurePlayer(){
   player.hidden = true;
   player.innerHTML = `<div class="kp-info"><span class="kp-title"></span><span class="kp-sub"></span></div>
     <div class="kp-ctrl">
+      <button type="button" data-kp="tempo" class="kp-tempo" aria-label="Geschwindigkeit"></button>
       <button type="button" data-kp="prev" aria-label="Zurück">${I("zurueckspulen")}</button>
       <button type="button" data-kp="toggle" aria-label="Pause oder Weiter" class="kp-main">${I("pause")}</button>
       <button type="button" data-kp="next" aria-label="Weiter">${I("vorspulen")}</button>
@@ -283,8 +311,9 @@ function ensurePlayer(){
     const b = e.target.closest("[data-kp]"); if (!b) return;
     const k = b.dataset.kp;
     if (k === "prev") prev(); else if (k === "next") next(); else if (k === "toggle") toggle();
+    else if (k === "tempo") naechstesTempo();
     else if (k === "stop") stop();
-    else if (k === "repeat") { repeatOne = !repeatOne; audio.loop = false; if (queue[qi]) queue[qi].wdh = false; updateUI(false); toast(repeatOne ? "Wird wiederholt – ideal zum Auswendiglernen." : "Wiederholen aus."); }
+    else if (k === "repeat") { repeatOne = !repeatOne; audio.loop = false; if (queue[qi]) queue[qi].wdh = false; updateUI(false); toast(repeatOne ? "Der Vers läuft jetzt in Schleife." : "Wiederholen aus."); }
   });
   toastEl = document.createElement("div");
   toastEl.id = "kik-toast"; toastEl.hidden = true; toastEl.setAttribute("role", "status");
@@ -309,7 +338,8 @@ function updateUI(scroll){
   player.querySelector(".kp-title").textContent = title;
   player.querySelector(".kp-sub").textContent = (it.sub || RECITER_NAME) + (queue.length > 1 ? ` · ${qi + 1}/${queue.length}` : "") + (!it.stuecke && cachedSet.has(itemUrl(it)) ? " · offline" : "");
   player.querySelector(".kp-main").innerHTML = I(playing ? "pause" : "spielen");
-  player.querySelector(".kp-repeat").classList.toggle("on", repeatOne);
+  player.querySelector(".kp-repeat").classList.toggle("on", repeatOne); player.querySelector(".kp-repeat").setAttribute("aria-pressed", repeatOne);
+  player.querySelector(".kp-tempo").textContent = tempoZahl(); player.querySelector(".kp-tempo").classList.toggle("on", tempo !== 1);
   let target = null;
   if (!it.dua && !it.basmalaFor) target = document.querySelector(`[data-vk="${it.s}:${it.v}"]`);
   if (target) {
@@ -440,12 +470,13 @@ function suraToolbar(s){
   }
   return `<div class="audio-bar">
     <button type="button" class="audio-btn" data-play-sura="${s}">${I("spielen")}Ganze Sure anhören</button>
+    <button type="button" class="audio-btn ghost" data-hifz="${s}">Auswendig lernen</button>
     ${OFFLINE_OK ? `<button type="button" class="audio-btn ghost" data-save-sura="${s}">${I("laden")}Speichern (${fmtMB(suraMB(s))})</button>` : ""}
     <span class="audio-note" data-sura-state="${s}"></span></div>`;
 }
 function verseActions(s, v){
   if (!AUDIO_OK) return "";
-  return `<div class="v-actions"><button type="button" class="v-play" data-play-v="${s}:${v}" aria-label="Vers ${s}:${v} anhören">${I("spielen")}</button><a class="v-link" href="${quranCom(s, v)}" target="_blank" rel="noopener" aria-label="Vers ${s}:${v} auf quran.com">quran.com</a></div>`;
+  return `<div class="v-actions"><button type="button" class="v-play" data-play-v="${s}:${v}" aria-label="Vers ${s}:${v} anhören">${I("spielen")}</button><button type="button" class="v-play v-wdh" data-wdh-v="${s}:${v}" aria-label="Vers ${s}:${v} immer wieder abspielen">${I("wiederholen")}</button><a class="v-link" href="${quranCom(s, v)}" target="_blank" rel="noopener" aria-label="Vers ${s}:${v} auf quran.com">quran.com</a></div>`;
 }
 function duaActions(d){
   if (!hatTon(d)) return tonFehlt(d);
@@ -460,6 +491,7 @@ function bind(root){
   ensurePlayer();
   root.querySelectorAll("[data-play-sura]").forEach(b => b.onclick = () => playSura(+b.dataset.playSura));
   root.querySelectorAll("[data-play-v]").forEach(b => b.onclick = () => { const [s, v] = b.dataset.playV.split(":").map(Number); playOne(s, v); });
+  root.querySelectorAll("[data-wdh-v]").forEach(b => b.onclick = () => { const [s, v] = b.dataset.wdhV.split(":").map(Number); playOne(s, v, true); toast("Der Vers läuft jetzt in Schleife."); });
   root.querySelectorAll("[data-play-dua]").forEach(b => b.onclick = () => playDua(b.dataset.playDua));
   root.querySelectorAll("[data-ton-satz]").forEach(b => b.onclick = () => {
     const [id, k] = b.dataset.tonSatz.split(":"), st = stand();
@@ -529,5 +561,5 @@ function viewOffline(){
   return html;
 }
 
-window.KIK_AUDIO = {AUDIO_OK, OFFLINE_OK, PAGES_URL, suraToolbar, verseActions, duaActions, hatTon, zusammen, spieleSatz, vorbereiten, stand, tonFehlt, toast, askPersist, offlineWidget, startOffline, offlineStand, banner, bind, viewOffline, playSura, stop};
+window.KIK_AUDIO = {AUDIO_OK, OFFLINE_OK, PAGES_URL, suraToolbar, verseActions, duaActions, hatTon, zusammen, spieleSatz, naechstesTempo, tempoText, vorbereiten, stand, tonFehlt, toast, askPersist, offlineWidget, startOffline, offlineStand, banner, bind, viewOffline, playSura, stop};
 })();

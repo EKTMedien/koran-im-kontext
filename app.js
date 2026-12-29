@@ -12,7 +12,7 @@ const state = {view: "start", lesson: null, sure: null, ueben: null, wieder: fal
 window.state = state;
 const MENUE = [
   {id: "start", label: "Start", icon: "start", views: ["start"]},
-  {id: "suren", label: "Koran", icon: "koran", views: ["suren", "pfad"]},
+  {id: "suren", label: "Koran", icon: "koran", views: ["suren", "pfad", "hifz"]},
   {id: "dua", label: "Duʿā", icon: "dua", views: ["dua"]},
   {id: "qibla", label: "Gebet", icon: "gebet", views: ["qibla", "kompass"]},
   {id: "mehr", label: "Mehr", icon: "mehr", views: ["mehr", "brenn", "glossar", "quellen", "offline", "sichern"]},
@@ -53,6 +53,7 @@ function viewStart(){
       <div id="s-koran">${koranZeile()}</div>
       <div id="s-gebet">${gebetZeile()}</div>
       ${kompassZeile()}
+      ${hifzZeile()}
       ${dua ? zeile("ueben-" + dua.id, "Duʿā auswendig lernen", esc(dua.titel), LERN.fortschritt(dua.id).text) : heute.length ? zeile("wieder-" + heute[0], "Heute wiederholen", esc(LERN.finde(heute[0]).titel), "Kannst du sie noch?") : zeile("dua", "Duʿā", "Duʿā aussuchen", "Und Satz für Satz auswendig lernen")}
     </div></div>`;
 }
@@ -67,7 +68,7 @@ function bindStart(root){
 function reiter(liste, an, attr){
   return `<div class="reiter" role="tablist">${liste.map(([id, t]) => `<button type="button" role="tab" aria-selected="${an === id}" class="${an === id ? "an" : ""}" ${attr}="${id}">${t}</button>`).join("")}</div>`;
 }
-const koranReiter = () => reiter([["suren", "Suren"], ["pfad", "Lernpfad"]], state.view, "data-geh");
+const koranReiter = () => reiter([["suren", "Suren"], ["hifz", "Auswendig"], ["pfad", "Lernpfad"]], state.view, "data-geh");
 function lektionZeile(id, nr, name, unter, arab, fertig){
   return `<button type="button" class="l-zeile${fertig ? " fertig" : ""}" data-geh="${id}"><span class="l-nr">${fertig ? I("haken") : nr}</span>
     <span class="l-text"><span class="l-name">${esc(name)}</span><span class="l-unter">${esc(unter)}</span></span>${arab ? `<span class="l-ar">${esc(arab)}</span>` : ""}</button>`;
@@ -141,7 +142,7 @@ function viewSure(n){
     ${AUD.suraToolbar(n)}
     ${ab ? `<button type="button" class="zeile" data-weiter-vers="${ab}"><span class="z-text"><span class="z-klein">Hier warst du zuletzt</span><span class="z-gross">Weiter bei Vers ${ab}</span></span>${I("weiter")}</button>` : ""}
     ${n !== 1 && n !== 9 ? `<p class="sura-basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>` : ""}
-    ${arab ? `<p class="fliesstext" lang="ar">${v.map(x => `<span data-vk="${n}:${x.n}">${esc(x.a)}\u00a0<span class="verszahl" aria-label="Vers ${x.n}">﴿${String(x.n).replace(/\d/g, z => ZIFFERN[z])}﴾</span></span>`).join(" ")}</p>`
+    ${arab ? `<p class="fliesstext" lang="ar">${v.map(x => `<span data-vk="${n}:${x.n}">${esc(x.a)}\u00a0<span class="verszahl" role="button" tabindex="0" data-play-v="${n}:${x.n}" aria-label="Vers ${x.n} anhören">﴿${String(x.n).replace(/\d/g, z => ZIFFERN[z])}﴾</span></span>`).join(" ")}</p><p class="audio-note">Tipp auf eine Versnummer, um den Vers zu hören.</p>`
       : `${v.map(x => `<div class="verse-item" data-vk="${n}:${x.n}"><div class="vers-kopf"><span class="nr">${n}:${x.n}</span>${AUD.verseActions(n, x.n)}</div><p class="ar" lang="ar">${esc(x.a)}</p><p class="de">${esc(x.d)}</p></div>`).join("")}<p class="audio-note">Übersetzung: Bubenheim und Elyas</p>`}
     <div class="blaettern">${nachbar(window.SUREN.find(x => x.n === n - 1), -1)}${nachbar(window.SUREN.find(x => x.n === n + 1), 1)}</div></div>`;
 }
@@ -171,6 +172,43 @@ function fertigLeiste(id){
   const f = erledigt().includes(id);
   return `<div class="fertig-leiste"><p>${f ? "Geschafft. Kannst du sie jemandem in drei Sätzen erklären?" : "Kannst du das jemandem in drei Sätzen erklären? Dann hak es ab."}</p>
     <button type="button" class="audio-btn${f ? " ghost" : ""}" data-done="${id}">${f ? "Haken entfernen" : `${I("haken")}Geschafft`}</button></div>`;
+}
+
+/* ───────── Koran auswendig lernen ───────── */
+const sureVon = n => window.SUREN.find(x => x.n === n);
+const vonBis = d => d.verse[0] === d.verse[1] ? `Vers ${d.verse[0]}` : `Vers ${d.verse[0]} bis ${d.verse[1]}`;
+function hifzZeile(){
+  const f = LERN.kFaellig(), s = LERN.kDran()[0];
+  if (f.length) return zeile("hifz", "Koran auswendig", f.length === 1 ? "1 Abschnitt wiederholen" : `${f.length} Abschnitte wiederholen`, "Heute dran");
+  if (!s) return zeile("hifz", "Koran auswendig", "Alles gelernt", "Māschāʾ Allāh");
+  const d = LERN.finde(LERN.kStand(s).naechster);
+  return zeile("hifz", "Koran auswendig lernen", esc(sureVon(s).name), vonBis(d));
+}
+function hifzListe(){
+  const g = new Set(LERN.kGelernt());
+  return [1, ...[...Array(113)].map((_, i) => 114 - i)].map(n => { const s = sureVon(n), t = LERN.kStand(n, g), ja = t.fertig === t.n;
+    return `<div class="h-zeile"><button type="button" class="l-zeile" data-hifz="${n}"><span class="l-nr">${n}</span><span class="l-text"><span class="l-name">${esc(s.name)}</span><span class="l-unter">${s.v} Verse${t.fertig && !ja ? ` · ${t.fertig} von ${t.n} Abschnitten` : ""}</span></span></button><button type="button" class="h-kann${ja ? " an" : ""}" data-kann="${n}" aria-pressed="${ja}" aria-label="${esc(s.name)} kann ich schon">${I("haken")}</button></div>`; }).join("");
+}
+function viewHifz(){
+  const f = LERN.kFaellig(), dran = LERN.kDran(), s = dran[0], t = s && LERN.kStand(s), d = s && LERN.finde(t.naechster), p = d && LERN.fortschritt(d.id), g = LERN.kGelernt();
+  const fertig = window.SUREN.filter(x => LERN.kStand(x.n, new Set(g)).naechster === null).reverse();
+  return `<div class="view"><h1>Koran</h1>${koranReiter()}
+    ${f.length ? `<h2 class="oben">Heute wiederholen</h2><div class="l-liste">${f.map(id => { const x = LERN.finde(id); return `<button type="button" class="l-zeile" data-geh="wieder-${id}"><span class="l-text"><span class="l-name">${esc(x.titel)}</span><span class="l-unter">${vonBis(x)}</span></span>${I("weiter")}</button>`; }).join("")}</div>` : ""}
+    ${d ? `<section class="jetzt-lernen"><p class="z-klein">${p.i || p.j || t.fertig ? "Hier geht es weiter" : "Hier geht es los"}</p><h2>${esc(sureVon(s).name)}</h2>
+      ${t.n > 1 ? `<div class="progress"><div style="width:${100 * t.fertig / t.n}%"></div></div>` : ""}<p class="audio-note">${t.n > 1 ? `Abschnitt ${d.nr + 1} von ${t.n} · ${vonBis(d)}` : vonBis(d)}</p>
+      <button type="button" class="audio-btn" data-geh="ueben-${d.id}">${p.i || p.j ? "Weiterlernen" : "Anfangen"}</button><button type="button" class="audio-btn ghost" data-geh="sure-${s}">Nur lesen</button><button type="button" class="audio-btn ghost" data-kann="${s}">Kann ich schon</button></section>` : `<p class="lead">Māschāʾ Allāh, du hast alles gelernt.</p>`}
+    <details class="seite-mehr"${state.hifzAuf ? " open" : ""} id="h-alle"><summary>Andere Sure wählen${I("plus")}</summary><p class="audio-note">Tipp auf eine Sure, um sie zu lernen. Mit dem Haken sagst du, dass du sie schon kannst. Dann fragt die App sie in den nächsten Tagen nur ab.</p><div class="l-liste">${hifzListe()}</div></details>
+    ${fertig.length ? `<h2>Kann ich auswendig</h2><div class="l-liste">${fertig.map(x => { const l = g.filter(id => LERN.finde(id).sure === x.n); return `<button type="button" class="l-zeile" data-geh="${l.length === 1 ? "wieder-" + l[0] : "sure-" + x.n}"><span class="l-text"><span class="l-name">${esc(x.name)}</span><span class="l-unter">${l.length === 1 ? LERN.wann(l[0]) : `${l.length} Abschnitte`}</span></span>${I("weiter")}</button>`; }).join("")}</div>` : ""}</div>`;
+}
+let kannFrage = 0;
+function bindHifz(root){
+  root.querySelectorAll("[data-hifz]").forEach(b => { b.onclick = () => { const n = +b.dataset.hifz, t = LERN.kStand(n); if (!t.naechster) { AUD.toast("Die kannst du schon. Zum Üben nimm sie unter „Kann ich auswendig“."); return; } LERN.kWaehle(n); geh("ueben-" + t.naechster); }; });
+  root.querySelectorAll("[data-kann]").forEach(b => { b.onclick = () => {
+    const n = +b.dataset.kann, ja = LERN.kStand(n).naechster !== null;
+    if (!ja && kannFrage !== n) { kannFrage = n; AUD.toast("Tipp noch einmal, dann ist sie nicht mehr als gelernt markiert."); return; }
+    kannFrage = 0; LERN.kKann(n, ja); if (ja) AUD.toast(`${sureVon(n).name}: Ich frage sie in den nächsten Tagen einmal ab.`); neuZeichnen();
+  }; });
+  const a = root.querySelector("#h-alle"); if (a) a.ontoggle = () => { state.hifzAuf = a.open; };
 }
 
 /* ───────── Duʿā ───────── */
@@ -267,11 +305,11 @@ const viewKompass = () => `<div class="view">${zurueckLeiste("Gebetsrichtung", "
 const viewOffline = () => AUD.viewOffline().replace('<div class="view">', `<div class="view">${zurueckLeiste("Offline und Ton", "mehr")}`);
 
 /* ───────── Navigation ───────── */
-const VIEWS = {start: viewStart, pfad: viewPfad, suren: viewSuren, dua: viewDua, qibla: () => QIB.view(), kompass: viewKompass, sichern: viewSichern, mehr: viewMehr, brenn: viewBrenn, glossar: viewGlossar, quellen: viewQuellen, offline: viewOffline};
+const VIEWS = {start: viewStart, hifz: viewHifz, pfad: viewPfad, suren: viewSuren, dua: viewDua, qibla: () => QIB.view(), kompass: viewKompass, sichern: viewSichern, mehr: viewMehr, brenn: viewBrenn, glossar: viewGlossar, quellen: viewQuellen, offline: viewOffline};
 function setzeZiel(h){
-  h = h === "gebet" ? "qibla" : h; state.lesson = null; state.sure = null; state.ueben = null; state.dua = null; state.dkat = null;
+  h = h === "gebet" ? "qibla" : h === "auswendig" ? "hifz" : h; state.lesson = null; state.sure = null; state.ueben = null; state.dua = null; state.dkat = null;
   const u = /^(ueben|wieder)-([a-z]+\d+)$/.exec(h), d = /^dua-([a-z]+\d+)$/.exec(h), l = /^l-?(\d+)$/.exec(h), k = /^duas-([a-z-]+)$/.exec(h), s = /^sure-(\d+)$/.exec(h);
-  if (u && LERN.finde(u[2])) { state.view = "dua"; state.ueben = u[2]; state.wieder = u[1] === "wieder"; }
+  if (u && LERN.finde(u[2])) { state.view = LERN.istK(u[2]) ? "hifz" : "dua"; state.ueben = u[2]; state.wieder = u[1] === "wieder"; }
   else if (d && LERN.finde(d[1])) { state.view = "dua"; state.dua = d[1]; }
   else if (k && window.DUAS.kategorien.some(x => x.id === k[1])) { state.view = "dua"; state.dkat = k[1]; state.dliste = "alle"; }
   else if (l && lektionVon("l" + l[1])) { state.view = "suren"; state.lesson = "l" + l[1]; }
@@ -307,12 +345,13 @@ function render(){
   const main = el("main"), l = state.lesson && lektionVon(state.lesson), rein = !state.lesson && !state.ueben && !state.sure;
   main.innerHTML = state.ueben ? LERN.view(state.ueben, state.wieder) : state.lesson === "grundlagen" ? viewGrundlagen() : l ? viewLektion(l) : state.sure ? viewSure(state.sure) : VIEWS[state.view]();
   menue(); bindGeh(main); AUD.bind(main);
-  if (state.ueben) { LERN.bind(main, state.ueben, () => { state.dliste = "lernen"; zurueck("dua"); }, state.wieder); return; }
+  if (state.ueben) { LERN.bind(main, state.ueben, () => { state.dliste = "lernen"; zurueck(LERN.istK(state.ueben) ? "hifz" : "dua"); }, state.wieder); return; }
   main.querySelectorAll("[data-done]").forEach(b => { b.onclick = () => { toggleErledigt(b.dataset.done); neuZeichnen(); }; });
   main.querySelectorAll("[data-sprung]").forEach(b => { b.onclick = () => el(b.dataset.sprung).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); });
   if (state.sure) bindSure(main, state.sure);
   if (rein && state.view === "start") bindStart(main);
   if (rein && state.view === "dua") bindDua(main);
+  bindHifz(main);
   if (rein && state.view === "suren") { const k = () => FORT.bind(el("k-stand"), () => { el("k-stand").innerHTML = FORT.block(); bindGeh(el("k-stand")); k(); }); k(); }
   if (rein && (state.view === "qibla" || state.view === "kompass")) QIB.bind(main);
   if (rein && state.view === "sichern") FORT.bindSichern(main, neuZeichnen);
@@ -323,6 +362,7 @@ function render(){
 }
 function neuZeichnen(){ const y = scrollY; render(); scrollTo(0, y); }
 window.render = render;
+window.neuesZiel = () => { setzeZiel(location.hash.slice(1)); render(); scrollTo(0, 0); };
 document.title = APP_NAME;
 
 (function(){
