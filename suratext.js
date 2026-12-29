@@ -1,5 +1,5 @@
 // Vollständiger Surentext aller 114 Suren (arabisch: Uthmani-Text, api.alquran.cloud)
-// Deutsche Übersetzung: Bubenheim & Elyas
+// Deutsche Übersetzung: Bubenheim & Elyas. Beides Vers für Vers abgeglichen mit QuranEnc.com, siehe werkzeuge/verse_pruefen.py
 window.SURATEXT = {
 "1": [
 {
@@ -237,7 +237,7 @@ window.SURATEXT = {
 {
 "n": 40,
 "a": "يَٰبَنِىٓ إِسْرَٰٓءِيلَ ٱذْكُرُوا۟ نِعْمَتِىَ ٱلَّتِىٓ أَنْعَمْتُ عَلَيْكُمْ وَأَوْفُوا۟ بِعَهْدِىٓ أُوفِ بِعَهْدِكُمْ وَإِيَّٰىَ فَٱرْهَبُونِ",
-"d": "O Kinder lsra'ils, gedenkt Meiner Gunst, die Ich euch erwiesen habe! Und haltet euren Bund Mir gegenüber, so will Ich Meinen Bund euch gegenüber halten! Und vor Mir (allein) sollt ihr Ehrfurcht haben."
+"d": "O Kinder Isra'ils, gedenkt Meiner Gunst, die Ich euch erwiesen habe! Und haltet euren Bund Mir gegenüber, so will Ich Meinen Bund euch gegenüber halten! Und vor Mir (allein) sollt ihr Ehrfurcht haben."
 },
 {
 "n": 41,
@@ -422,7 +422,7 @@ window.SURATEXT = {
 {
 "n": 77,
 "a": "أَوَلَا يَعْلَمُونَ أَنَّ ٱللَّهَ يَعْلَمُ مَا يُسِرُّونَ وَمَا يُعْلِنُونَ",
-"d": "Wissen sie denn nicht, daß Allah weiß, was sie geheimhalten und was sie offen legen?"
+"d": "Wissen sie denn nicht, daß Allah weiß, was sie geheimhalten und was sie offenlegen?"
 },
 {
 "n": 78,
@@ -547,7 +547,7 @@ window.SURATEXT = {
 {
 "n": 102,
 "a": "وَٱتَّبَعُوا۟ مَا تَتْلُوا۟ ٱلشَّيَٰطِينُ عَلَىٰ مُلْكِ سُلَيْمَٰنَ ۖ وَمَا كَفَرَ سُلَيْمَٰنُ وَلَٰكِنَّ ٱلشَّيَٰطِينَ كَفَرُوا۟ يُعَلِّمُونَ ٱلنَّاسَ ٱلسِّحْرَ وَمَآ أُنزِلَ عَلَى ٱلْمَلَكَيْنِ بِبَابِلَ هَٰرُوتَ وَمَٰرُوتَ ۚ وَمَا يُعَلِّمَانِ مِنْ أَحَدٍ حَتَّىٰ يَقُولَآ إِنَّمَا نَحْنُ فِتْنَةٌۭ فَلَا تَكْفُرْ ۖ فَيَتَعَلَّمُونَ مِنْهُمَا مَا يُفَرِّقُونَ بِهِۦ بَيْنَ ٱلْمَرْءِ وَزَوْجِهِۦ ۚ وَمَا هُم بِضَآرِّينَ بِهِۦ مِنْ أَحَدٍ إِلَّا بِإِذْنِ ٱللَّهِ ۚ وَيَتَعَلَّمُونَ مَا يَضُرُّهُمْ وَلَا يَنفَعُهُمْ ۚ وَلَقَدْ عَلِمُوا۟ لَمَنِ ٱشْتَرَىٰهُ مَا لَهُۥ فِى ٱلْءَاخِرَةِ مِنْ خَلَٰقٍۢ ۚ وَلَبِئْسَ مَا شَرَوْا۟ بِهِۦٓ أَنفُسَهُمْ ۚ لَوْ كَانُوا۟ يَعْلَمُونَ",
-"d": "Und sie folgten dem, was die Teufel unter der Herrschaft Sulaimans (den Menschen) verlasen. Nicht Sulaiman war ungläubig, sondern die Teufel waren es, indem sie die Menschen in der Zauberei unterwiesen und in dem, was auf die (beiden) engelhaften Männer) in Babel, Harut und Marut, herabgesandt worden war. Und sie (beide) unterwiesen niemanden (in der Zauberei), ohne zu sagen: \"Wir sind nur eine Versuchung; so werde (darum) nicht ungläubig.\" Und so lernten sie von ihnen (beiden) das (Zaubermittel), womit man Zwietracht zwischen den Ehegatten stiftet. Doch können sie damit niemandem schaden, außer mit Allahs Erlaubnis. Und sie erlernten, was ihnen schadet und nicht nützt. Und sie wußten doch, daß, wer es erkaufte, am Jenseits wahrlich keinen Anteil hätte. Fürwahr, wie schlimm ist das, wofür sie ihre Seelen verkauft haben, wenn sie (es) nur wußten!"
+"d": "Und sie folgten dem, was die Teufel unter der Herrschaft Sulaimans (den Menschen) verlasen. Nicht Sulaiman war ungläubig, sondern die Teufel waren es, indem sie die Menschen in der Zauberei unterwiesen und in dem, was auf die (beiden) engel(haften Männer) in Babel, Harut und Marut, herabgesandt worden war. Und sie (beide) unterwiesen niemanden (in der Zauberei), ohne zu sagen: \"Wir sind nur eine Versuchung; so werde (darum) nicht ungläubig. Und so lernten sie von ihnen (beiden) das (Zaubermittel), womit man Zwietracht zwischen den Ehegatten stiftet. Doch können sie damit niemandem schaden, außer mit Allahs Erlaubnis. Und sie erlernten, was ihnen schadet und nicht nützt. Und sie wußten doch, daß, wer es erkaufte, am Jenseits wahrlich keinen Anteil hätte. Fürwahr, wie schlimm ist das, wofür sie ihre Seelen verkauft haben, wenn sie (es) nur wüßten!"
 },
 {
 "n": 103,
@@ -647,7 +647,7 @@ window.SURATEXT = {
 {
 "n": 122,
 "a": "يَٰبَنِىٓ إِسْرَٰٓءِيلَ ٱذْكُرُوا۟ نِعْمَتِىَ ٱلَّتِىٓ أَنْعَمْتُ عَلَيْكُمْ وَأَنِّى فَضَّلْتُكُمْ عَلَى ٱلْعَٰلَمِينَ",
-"d": "O Kinder Isra'ils, gedenkt Meiner Gunst, die Ich euch erwiesen, und daß Ich euch vor den (anderen) Weltenbewohnern bevorzugt habe."
+"d": "O Kinder Isra'ils, gedenkt Meiner Gunst, die Ich euch erwiesen habe, und daß Ich euch vor den (anderen) Weltenbewohnern bevorzugt habe."
 },
 {
 "n": 123,
@@ -702,7 +702,7 @@ window.SURATEXT = {
 {
 "n": 133,
 "a": "أَمْ كُنتُمْ شُهَدَآءَ إِذْ حَضَرَ يَعْقُوبَ ٱلْمَوْتُ إِذْ قَالَ لِبَنِيهِ مَا تَعْبُدُونَ مِنۢ بَعْدِى قَالُوا۟ نَعْبُدُ إِلَٰهَكَ وَإِلَٰهَ ءَابَآئِكَ إِبْرَٰهِۦمَ وَإِسْمَٰعِيلَ وَإِسْحَٰقَ إِلَٰهًۭا وَٰحِدًۭا وَنَحْنُ لَهُۥ مُسْلِمُونَ",
-"d": "Oder wart ihr etwa Zeugen, als Ya'qub der Tod nahte? Als er zu seinen Söhnen sagte: \"Wem werdet ihr nach mir dienen?\" Sie sagten: \"Wir werden deinem Gott und dem Gott deiner Vorväter Ibrahim, lsma'il und Ishaq dienen, als dem Einen Gott, und Ihm sind wir ergeben."
+"d": "Oder wart ihr etwa Zeugen, als Ya'qub der Tod nahte? Als er zu seinen Söhnen sagte: \"Wem werdet ihr nach mir dienen? Sie sagten: \"Wir werden deinem Gott und dem Gott deiner Vorväter Ibrahim, Isma'il und Ishaq dienen, als dem Einen Gott, und Ihm sind wir ergeben."
 },
 {
 "n": 134,
@@ -717,7 +717,7 @@ window.SURATEXT = {
 {
 "n": 136,
 "a": "قُولُوٓا۟ ءَامَنَّا بِٱللَّهِ وَمَآ أُنزِلَ إِلَيْنَا وَمَآ أُنزِلَ إِلَىٰٓ إِبْرَٰهِۦمَ وَإِسْمَٰعِيلَ وَإِسْحَٰقَ وَيَعْقُوبَ وَٱلْأَسْبَاطِ وَمَآ أُوتِىَ مُوسَىٰ وَعِيسَىٰ وَمَآ أُوتِىَ ٱلنَّبِيُّونَ مِن رَّبِّهِمْ لَا نُفَرِّقُ بَيْنَ أَحَدٍۢ مِّنْهُمْ وَنَحْنُ لَهُۥ مُسْلِمُونَ",
-"d": "Sagt: Wir glauben an Allah und an das, was zu uns (als Offenbarung) herabgesandt worden ist, und an das, was zu Ibrahim, Isma'il, lshaq, Ya`qub und den Stämmen herabgesandt wurde, und (an das,) was Musa und 'Isa gegeben wurde, und (an das,) was den Propheten von ihrem Herrn gegeben wurde. Wir machen keinen Unterschied bei jemandem von ihnen, und wir sind Ihm ergeben."
+"d": "Sagt: Wir glauben an Allah und an das, was zu uns (als Offenbarung) herabgesandt worden ist, und an das, was zu Ibrahim, Isma'il, Ishaq, Ya`qub und den Stämmen herabgesandt wurde, und (an das,) was Musa und 'Isa gegeben wurde, und (an das,) was den Propheten von ihrem Herrn gegeben wurde. Wir machen keinen Unterschied bei jemandem von ihnen, und wir sind Ihm ergeben."
 },
 {
 "n": 137,
@@ -737,7 +737,7 @@ window.SURATEXT = {
 {
 "n": 140,
 "a": "أَمْ تَقُولُونَ إِنَّ إِبْرَٰهِۦمَ وَإِسْمَٰعِيلَ وَإِسْحَٰقَ وَيَعْقُوبَ وَٱلْأَسْبَاطَ كَانُوا۟ هُودًا أَوْ نَصَٰرَىٰ ۗ قُلْ ءَأَنتُمْ أَعْلَمُ أَمِ ٱللَّهُ ۗ وَمَنْ أَظْلَمُ مِمَّن كَتَمَ شَهَٰدَةً عِندَهُۥ مِنَ ٱللَّهِ ۗ وَمَا ٱللَّهُ بِغَٰفِلٍ عَمَّا تَعْمَلُونَ",
-"d": "Oder wollt ihr etwa sagen, Ibrahim, Isma'il, lshaq, Ya'qub und die Stämme seien Juden oder Christen gewesen? - Sag: Wißt ihr es besser oder Allah? - Wer ist ungerechter, als wer ein Zeugnis von Allah bei sich verheimlicht? Und Allah ist nicht unachtsam dessen, was ihr tut."
+"d": "Oder wollt ihr etwa sagen, Ibrahim, Isma'il, Ishaq, Ya'qub und die Stämme seien Juden oder Christen gewesen? - Sag: Wißt ihr es besser oder Allah? - Wer ist ungerechter, als wer ein Zeugnis von Allah bei sich verheimlicht? Und Allah ist nicht unachtsam dessen, was ihr tut."
 },
 {
 "n": 141,
@@ -1222,7 +1222,7 @@ window.SURATEXT = {
 {
 "n": 237,
 "a": "وَإِن طَلَّقْتُمُوهُنَّ مِن قَبْلِ أَن تَمَسُّوهُنَّ وَقَدْ فَرَضْتُمْ لَهُنَّ فَرِيضَةًۭ فَنِصْفُ مَا فَرَضْتُمْ إِلَّآ أَن يَعْفُونَ أَوْ يَعْفُوَا۟ ٱلَّذِى بِيَدِهِۦ عُقْدَةُ ٱلنِّكَاحِ ۚ وَأَن تَعْفُوٓا۟ أَقْرَبُ لِلتَّقْوَىٰ ۚ وَلَا تَنسَوُا۟ ٱلْفَضْلَ بَيْنَكُمْ ۚ إِنَّ ٱللَّهَ بِمَا تَعْمَلُونَ بَصِيرٌ",
-"d": "Aber wenn ihr euch von ihnen scheidet, bevor ihr sie berührt und euch ihnen gegenüber schon (zu einer Morgengabe) verpflichtet habt, dann (händigt) die Hälfte dessen (aus), wozu ihr euch verpflichtet habt, es sei denn, daß sie (es) erlassen oder der, in dessen Hand der Ehebund ist. Und wenn ihr (es) erlaßt, kommt das der Gottesfurcht näher. Und versäumt es nicht, gut zueinander zu sein . Was ihr tut, sieht Allah wohl."
+"d": "Aber wenn ihr euch von ihnen scheidet, bevor ihr sie berührt und euch ihnen gegenüber schon (zu einer Morgengabe) verpflichtet habt, dann (händigt) die Hälfte dessen (aus), wozu ihr euch verpflichtet habt, es sei denn, daß sie (es) erlassen oder der, in dessen Hand der Ehebund ist. Und wenn ihr (es) erlaßt, kommt das der Gottesfurcht näher. Und versäumt es nicht, gut zueinander zu sein. Was ihr tut, sieht Allah wohl."
 },
 {
 "n": 238,
@@ -1447,7 +1447,7 @@ window.SURATEXT = {
 {
 "n": 282,
 "a": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا تَدَايَنتُم بِدَيْنٍ إِلَىٰٓ أَجَلٍۢ مُّسَمًّۭى فَٱكْتُبُوهُ ۚ وَلْيَكْتُب بَّيْنَكُمْ كَاتِبٌۢ بِٱلْعَدْلِ ۚ وَلَا يَأْبَ كَاتِبٌ أَن يَكْتُبَ كَمَا عَلَّمَهُ ٱللَّهُ ۚ فَلْيَكْتُبْ وَلْيُمْلِلِ ٱلَّذِى عَلَيْهِ ٱلْحَقُّ وَلْيَتَّقِ ٱللَّهَ رَبَّهُۥ وَلَا يَبْخَسْ مِنْهُ شَيْـًۭٔا ۚ فَإِن كَانَ ٱلَّذِى عَلَيْهِ ٱلْحَقُّ سَفِيهًا أَوْ ضَعِيفًا أَوْ لَا يَسْتَطِيعُ أَن يُمِلَّ هُوَ فَلْيُمْلِلْ وَلِيُّهُۥ بِٱلْعَدْلِ ۚ وَٱسْتَشْهِدُوا۟ شَهِيدَيْنِ مِن رِّجَالِكُمْ ۖ فَإِن لَّمْ يَكُونَا رَجُلَيْنِ فَرَجُلٌۭ وَٱمْرَأَتَانِ مِمَّن تَرْضَوْنَ مِنَ ٱلشُّهَدَآءِ أَن تَضِلَّ إِحْدَىٰهُمَا فَتُذَكِّرَ إِحْدَىٰهُمَا ٱلْأُخْرَىٰ ۚ وَلَا يَأْبَ ٱلشُّهَدَآءُ إِذَا مَا دُعُوا۟ ۚ وَلَا تَسْـَٔمُوٓا۟ أَن تَكْتُبُوهُ صَغِيرًا أَوْ كَبِيرًا إِلَىٰٓ أَجَلِهِۦ ۚ ذَٰلِكُمْ أَقْسَطُ عِندَ ٱللَّهِ وَأَقْوَمُ لِلشَّهَٰدَةِ وَأَدْنَىٰٓ أَلَّا تَرْتَابُوٓا۟ ۖ إِلَّآ أَن تَكُونَ تِجَٰرَةً حَاضِرَةًۭ تُدِيرُونَهَا بَيْنَكُمْ فَلَيْسَ عَلَيْكُمْ جُنَاحٌ أَلَّا تَكْتُبُوهَا ۗ وَأَشْهِدُوٓا۟ إِذَا تَبَايَعْتُمْ ۚ وَلَا يُضَآرَّ كَاتِبٌۭ وَلَا شَهِيدٌۭ ۚ وَإِن تَفْعَلُوا۟ فَإِنَّهُۥ فُسُوقٌۢ بِكُمْ ۗ وَٱتَّقُوا۟ ٱللَّهَ ۖ وَيُعَلِّمُكُمُ ٱللَّهُ ۗ وَٱللَّهُ بِكُلِّ شَىْءٍ عَلِيمٌۭ",
-"d": "O die ihr glaubt, wenn ihr auf eine festgesetzte Frist, einer vom anderen, eine Geldschuld aufnehmt, dann schreibt es auf. Und ein Schreiber soll (es) für euch gerecht aufschreiben. Und kein Schreiber soll sich weigern zu schreiben, so wie Allah (es) ihn gelehrt hat. So soll er denn schreiben, und diktieren soll der Schuldner, und er soll Allah, seinen Herrn, fürchten und nichts davon schmälem. Wenn aber der Schuldner töricht oder schwach ist oder unfähig, selbst zu diktieren, so soll sein Sachwalter (es) gerecht diktieren. Und bringt zwei Männer von euch als Zeugen. Wenn es keine zwei Männer sein (können), dann sollen es ein Mann und zwei Frauen sein, mit denen als Zeugen ihr zufrieden seid, - damit, wenn eine von beiden sich irrt, eine die andere erinnere. Und die Zeugen sollen sich nicht weigern, wenn sie aufgefordert werden. Und seid nicht abgeneigt, es - (seien es) klein(e) oder groß(e Beträge) - mit seiner (vereinbarten) Frist aufzuschreiben! Das ist gerechter vor Allah und richtiger für das Zeugnis und eher geeignet, daß ihr nicht zweifelt; es sei denn, es ist ein sofortiger Handel, den ihr unter euch tätigt. Dann ist es keine Sünde für euch, wenn ihr es nicht aufschreibt. Und nehmt Zeugen, wenn ihr untereinander einen Verkauf abschließt. Und kein Schreiber oder Zeuge soll zu Schaden kommen. Wenn ihr (es) aber (dennoch) tut, so ist es ein Frevel von euch. Und fürchtet Allah! Und Allah lehrt euch. Allah weiß über alles Bescheid."
+"d": "O die ihr glaubt, wenn ihr auf eine festgesetzte Frist, einer vom anderen, eine Geldschuld aufnehmt, dann schreibt es auf. Und ein Schreiber soll (es) für euch gerecht aufschreiben. Und kein Schreiber soll sich weigern zu schreiben, so wie Allah (es) ihn gelehrt hat. So soll er denn schreiben, und diktieren soll der Schuldner, und er soll Allah, seinen Herrn, fürchten und nichts davon schmälern. Wenn aber der Schuldner töricht oder schwach ist oder unfähig, selbst zu diktieren, so soll sein Sachwalter (es) gerecht diktieren. Und bringt zwei Männer von euch als Zeugen. Wenn es keine zwei Männer sein (können), dann sollen es ein Mann und zwei Frauen sein, mit denen als Zeugen ihr zufrieden seid, - damit, wenn eine von beiden sich irrt, eine die andere erinnere. Und die Zeugen sollen sich nicht weigern, wenn sie aufgefordert werden. Und seid nicht abgeneigt, es - (seien es) klein(e) oder groß(e Beträge) - mit seiner (vereinbarten) Frist aufzuschreiben! Das ist gerechter vor Allah und richtiger für das Zeugnis und eher geeignet, daß ihr nicht zweifelt; es sei denn, es ist ein sofortiger Handel, den ihr unter euch tätigt. Dann ist es keine Sünde für euch, wenn ihr es nicht aufschreibt. Und nehmt Zeugen, wenn ihr untereinander einen Verkauf abschließt. Und kein Schreiber oder Zeuge soll zu Schaden kommen. Wenn ihr (es) aber (dennoch) tut, so ist es ein Frevel von euch. Und fürchtet Allah! Und Allah lehrt euch. Allah weiß über alles Bescheid."
 },
 {
 "n": 283,
@@ -2264,7 +2264,7 @@ window.SURATEXT = {
 {
 "n": 159,
 "a": "فَبِمَا رَحْمَةٍۢ مِّنَ ٱللَّهِ لِنتَ لَهُمْ ۖ وَلَوْ كُنتَ فَظًّا غَلِيظَ ٱلْقَلْبِ لَٱنفَضُّوا۟ مِنْ حَوْلِكَ ۖ فَٱعْفُ عَنْهُمْ وَٱسْتَغْفِرْ لَهُمْ وَشَاوِرْهُمْ فِى ٱلْأَمْرِ ۖ فَإِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى ٱللَّهِ ۚ إِنَّ ٱللَّهَ يُحِبُّ ٱلْمُتَوَكِّلِينَ",
-"d": "Durch Erbarmen von Allah bist du mild zu ihnen gewesen; wärst du aber schroff und hartherzig, so würden sie wahrlich rings um dich auseinandergelaufen. So verzeihe ihnen, bitte für sie um Vergebung und ziehe sie in den Angelegenheiten zu Rate. Und wenn du dich entschlossen hast, dann verlasse dich auf Allah! Gewiß, Allah liebt die sich (auf Ihn) Verlassenden."
+"d": "Durch Erbarmen von Allah bist du mild zu ihnen gewesen; wärst du aber schroff und hartherzig, so würden sie wahrlich rings um dich auseinanderlaufen. So verzeihe ihnen, bitte für sie um Vergebung und ziehe sie in den Angelegenheiten zu Rate. Und wenn du dich entschlossen hast, dann verlasse dich auf Allah! Gewiß, Allah liebt die sich (auf Ihn) Verlassenden."
 },
 {
 "n": 160,
@@ -2434,7 +2434,7 @@ window.SURATEXT = {
 {
 "n": 193,
 "a": "رَّبَّنَآ إِنَّنَا سَمِعْنَا مُنَادِيًۭا يُنَادِى لِلْإِيمَٰنِ أَنْ ءَامِنُوا۟ بِرَبِّكُمْ فَـَٔامَنَّا ۚ رَبَّنَا فَٱغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّـَٔاتِنَا وَتَوَفَّنَا مَعَ ٱلْأَبْرَارِ",
-"d": "Unser Herr, gewiß, wir hörten einen Rufer, der zum Glauben aufrief: .Glaubt an euren Herrn. Da glaubten wir. Unser Herr, vergib uns unsere Sünden, tilge unsere bösen Taten und berufe uns ab unter den Gütigen."
+"d": "Unser Herr, gewiß, wir hörten einen Rufer, der zum Glauben aufrief: ,Glaubt an euren Herrn. Da glaubten wir. Unser Herr, vergib uns unsere Sünden, tilge unsere bösen Taten und berufe uns ab unter den Gütigen."
 },
 {
 "n": 194,
@@ -2571,7 +2571,7 @@ window.SURATEXT = {
 {
 "n": 20,
 "a": "وَإِنْ أَرَدتُّمُ ٱسْتِبْدَالَ زَوْجٍۢ مَّكَانَ زَوْجٍۢ وَءَاتَيْتُمْ إِحْدَىٰهُنَّ قِنطَارًۭا فَلَا تَأْخُذُوا۟ مِنْهُ شَيْـًٔا ۚ أَتَأْخُذُونَهُۥ بُهْتَٰنًۭا وَإِثْمًۭا مُّبِينًۭا",
-"d": "Und wenn ihr eine Gattin anstelle einer anderen eintauschen wollt und ihr der einen von ihnen einen Qintar gegeben habt, dann nehmt nichts davon (zurück). Wollt ihres (etwa) durch Verleumdung und deutliche Sünde (zurück)nehmen?"
+"d": "Und wenn ihr eine Gattin anstelle einer anderen eintauschen wollt und ihr der einen von ihnen einen Qintar gegeben habt, dann nehmt nichts davon (zurück). Wollt ihr es (etwa) durch Verleumdung und deutliche Sünde (zurück)nehmen?"
 },
 {
 "n": 21,
@@ -2816,7 +2816,7 @@ window.SURATEXT = {
 {
 "n": 69,
 "a": "وَمَن يُطِعِ ٱللَّهَ وَٱلرَّسُولَ فَأُو۟لَٰٓئِكَ مَعَ ٱلَّذِينَ أَنْعَمَ ٱللَّهُ عَلَيْهِم مِّنَ ٱلنَّبِيِّۦنَ وَٱلصِّدِّيقِينَ وَٱلشُّهَدَآءِ وَٱلصَّٰلِحِينَ ۚ وَحَسُنَ أُو۟لَٰٓئِكَ رَفِيقًۭا",
-"d": "Wer Allah und dem Gesandten gehorcht, die werden mit denjenigen von den Propheten, den Wahrheitsliebenden, den Märtyrern und den Rechtschaffenen Zusammensein, denen Allah Gunst erwiesen hat. Welch gute Gefährten jene sind!"
+"d": "Wer Allah und dem Gesandten gehorcht, die werden mit denjenigen von den Propheten, den Wahrheitsliebenden, den Märtyrern und den Rechtschaffenen zusammen sein, denen Allah Gunst erwiesen hat. Welch gute Gefährten jene sind!"
 },
 {
 "n": 70,
@@ -2826,7 +2826,7 @@ window.SURATEXT = {
 {
 "n": 71,
 "a": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ خُذُوا۟ حِذْرَكُمْ فَٱنفِرُوا۟ ثُبَاتٍ أَوِ ٱنفِرُوا۟ جَمِيعًۭا",
-"d": "O die ihr glaubt, seid auf eurer Hut. Und rückt dann in Trupps aus oder rückt alle aus."
+"d": "O die ihr glaubt, seid auf eurer Hut. Und rückt dann in Truppen aus oder rückt alle aus."
 },
 {
 "n": 72,
@@ -2981,7 +2981,7 @@ window.SURATEXT = {
 {
 "n": 102,
 "a": "وَإِذَا كُنتَ فِيهِمْ فَأَقَمْتَ لَهُمُ ٱلصَّلَوٰةَ فَلْتَقُمْ طَآئِفَةٌۭ مِّنْهُم مَّعَكَ وَلْيَأْخُذُوٓا۟ أَسْلِحَتَهُمْ فَإِذَا سَجَدُوا۟ فَلْيَكُونُوا۟ مِن وَرَآئِكُمْ وَلْتَأْتِ طَآئِفَةٌ أُخْرَىٰ لَمْ يُصَلُّوا۟ فَلْيُصَلُّوا۟ مَعَكَ وَلْيَأْخُذُوا۟ حِذْرَهُمْ وَأَسْلِحَتَهُمْ ۗ وَدَّ ٱلَّذِينَ كَفَرُوا۟ لَوْ تَغْفُلُونَ عَنْ أَسْلِحَتِكُمْ وَأَمْتِعَتِكُمْ فَيَمِيلُونَ عَلَيْكُم مَّيْلَةًۭ وَٰحِدَةًۭ ۚ وَلَا جُنَاحَ عَلَيْكُمْ إِن كَانَ بِكُمْ أَذًۭى مِّن مَّطَرٍ أَوْ كُنتُم مَّرْضَىٰٓ أَن تَضَعُوٓا۟ أَسْلِحَتَكُمْ ۖ وَخُذُوا۟ حِذْرَكُمْ ۗ إِنَّ ٱللَّهَ أَعَدَّ لِلْكَٰفِرِينَ عَذَابًۭا مُّهِينًۭا",
-"d": "Und wenn du unter ihnen bist und nun für sie das Gebet anfuhrst, dann soll sich ein Teil von ihnen mit dir aufstellen, doch sollen sie ihre Waffen nehmen. Wenn sie (die Betenden) sich dann niedergeworfen haben, sollen sie hinter euch treten', und ein anderer Teil, die noch nicht gebetet hat, soll (nach vorne) kommen. Und sie sollen dann (auch) mit dir beten; doch sollen sie auf ihrer Hut sein und ihre Waffen nehmen. Diejenigen, die ungläubig sind, möchten, daß ihr eure Waffen und eure Sachen außer acht laßt, so daß sie auf einmal über euch herfallen (können). Es ist keine Sünde für euch, wenn ihr unter Regen zu leiden habt oder krank seid, eure Waffen abzulegen. Aber seid auf eurer Hut. Gewiß, Allah bereitet für die Ungläubigen schmachvolle Strafe."
+"d": "Und wenn du unter ihnen bist und nun für sie das Gebet anführst, dann soll sich ein Teil von ihnen mit dir aufstellen, doch sollen sie ihre Waffen nehmen. Wenn sie (die Betenden) sich dann niedergeworfen haben, sollen sie hinter euch treten', und ein anderer Teil, die noch nicht gebetet hat, soll (nach vorne) kommen. Und sie sollen dann (auch) mit dir beten; doch sollen sie auf ihrer Hut sein und ihre Waffen nehmen. Diejenigen, die ungläubig sind, möchten, daß ihr eure Waffen und eure Sachen außer acht laßt, so daß sie auf einmal über euch herfallen (können). Es ist keine Sünde für euch, wenn ihr unter Regen zu leiden habt oder krank seid, eure Waffen abzulegen. Aber seid auf eurer Hut. Gewiß, Allah bereitet für die Ungläubigen schmachvolle Strafe."
 },
 {
 "n": 103,
@@ -3126,7 +3126,7 @@ window.SURATEXT = {
 {
 "n": 131,
 "a": "وَلِلَّهِ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ وَلَقَدْ وَصَّيْنَا ٱلَّذِينَ أُوتُوا۟ ٱلْكِتَٰبَ مِن قَبْلِكُمْ وَإِيَّاكُمْ أَنِ ٱتَّقُوا۟ ٱللَّهَ ۚ وَإِن تَكْفُرُوا۟ فَإِنَّ لِلَّهِ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۚ وَكَانَ ٱللَّهُ غَنِيًّا حَمِيدًۭا",
-"d": "Allah gehört (alles), was in den Himmeln und was auf der Erde ist. Und Wir haben bereits denjenigen, denen vor euch die Schrift gegeben wurde, und euch anbefohlen: Fürchtet Allah! Wenn ihr aber ungläubig seid, gewiß, so gehört Allah (alles), was in den Himmeln und was auf der Erde ist. Allah ist Unbedürftig und Lobens würdig."
+"d": "Allah gehört (alles), was in den Himmeln und was auf der Erde ist. Und Wir haben bereits denjenigen, denen vor euch die Schrift gegeben wurde, und euch anbefohlen: Fürchtet Allah! Wenn ihr aber ungläubig seid, gewiß, so gehört Allah (alles), was in den Himmeln und was auf der Erde ist. Allah ist Unbedürftig und Lobenswürdig."
 },
 {
 "n": 132,
@@ -3236,7 +3236,7 @@ window.SURATEXT = {
 {
 "n": 153,
 "a": "يَسْـَٔلُكَ أَهْلُ ٱلْكِتَٰبِ أَن تُنَزِّلَ عَلَيْهِمْ كِتَٰبًۭا مِّنَ ٱلسَّمَآءِ ۚ فَقَدْ سَأَلُوا۟ مُوسَىٰٓ أَكْبَرَ مِن ذَٰلِكَ فَقَالُوٓا۟ أَرِنَا ٱللَّهَ جَهْرَةًۭ فَأَخَذَتْهُمُ ٱلصَّٰعِقَةُ بِظُلْمِهِمْ ۚ ثُمَّ ٱتَّخَذُوا۟ ٱلْعِجْلَ مِنۢ بَعْدِ مَا جَآءَتْهُمُ ٱلْبَيِّنَٰتُ فَعَفَوْنَا عَن ذَٰلِكَ ۚ وَءَاتَيْنَا مُوسَىٰ سُلْطَٰنًۭا مُّبِينًۭا",
-"d": "Die Leute der Schrift verlangen von dir, daß du ihnen vom Himmel ein Buch offenbaren läßt. Sie haben von Musa bereits etwas noch Größeres als dies verlangt, denn sie sagten: \"Zeige uns Allah unverhüllt!\" Da ergriff sie der Donnerschlag wegen ihrer Ungerechtigkeit. Hierauf nahmen sie das Kalb an, nachdem die klaren Beweise zu ihnen gekommen waren. Aber Wir verziehen es und gaben Musa offen kundige Gewalt."
+"d": "Die Leute der Schrift verlangen von dir, daß du ihnen vom Himmel ein Buch offenbaren läßt. Sie haben von Musa bereits etwas noch Größeres als dies verlangt, denn sie sagten: \"Zeige uns Allah unverhüllt!\" Da ergriff sie der Donnerschlag wegen ihrer Ungerechtigkeit. Hierauf nahmen sie das Kalb an, nachdem die klaren Beweise zu ihnen gekommen waren. Aber Wir verziehen es und gaben Musa offenkundige Gewalt."
 },
 {
 "n": 154,
@@ -3438,7 +3438,7 @@ window.SURATEXT = {
 {
 "n": 17,
 "a": "لَّقَدْ كَفَرَ ٱلَّذِينَ قَالُوٓا۟ إِنَّ ٱللَّهَ هُوَ ٱلْمَسِيحُ ٱبْنُ مَرْيَمَ ۚ قُلْ فَمَن يَمْلِكُ مِنَ ٱللَّهِ شَيْـًٔا إِنْ أَرَادَ أَن يُهْلِكَ ٱلْمَسِيحَ ٱبْنَ مَرْيَمَ وَأُمَّهُۥ وَمَن فِى ٱلْأَرْضِ جَمِيعًۭا ۗ وَلِلَّهِ مُلْكُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ وَمَا بَيْنَهُمَا ۚ يَخْلُقُ مَا يَشَآءُ ۚ وَٱللَّهُ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌۭ",
-"d": "Ungläubig sind ja diejenigen, die sagen: \"Allah ist ja al-Masih, der Sohn Maryams\". Sag: Wer vermag denn gegen Allah etwas (auszurichten), wenn Er alMasih, den Sohn Maryams, seine Mutter und all diejenigen, die auf der Erde sind, vernichten will? Allah gehört die Herrschaft der Himmel und der Erde und dessen, was dazwischen ist. Er erschafft, was Er will. Und Allah hat zu allem die Macht."
+"d": "Ungläubig sind ja diejenigen, die sagen: \"Allah ist ja al-Masih, der Sohn Maryams\". Sag: Wer vermag denn gegen Allah etwas (auszurichten), wenn Er al-Masih, den Sohn Maryams, seine Mutter und all diejenigen, die auf der Erde sind, vernichten will? Allah gehört die Herrschaft der Himmel und der Erde und dessen, was dazwischen ist. Er erschafft, was Er will. Und Allah hat zu allem die Macht."
 },
 {
 "n": 18,
@@ -3493,7 +3493,7 @@ window.SURATEXT = {
 {
 "n": 28,
 "a": "لَئِنۢ بَسَطتَ إِلَىَّ يَدَكَ لِتَقْتُلَنِى مَآ أَنَا۠ بِبَاسِطٍۢ يَدِىَ إِلَيْكَ لِأَقْتُلَكَ ۖ إِنِّىٓ أَخَافُ ٱللَّهَ رَبَّ ٱلْعَٰلَمِينَ",
-"d": "Wenn du deine Hand nach mir ausstreckst, um mich zu töten, so werde ich meine Hand nicht nach dir ausstrecken, um dich zu töten. Ich fürchte Allah, den Herrn der Weltenbwohner."
+"d": "Wenn du deine Hand nach mir ausstreckst, um mich zu töten, so werde ich meine Hand nicht nach dir ausstrecken, um dich zu töten. Ich fürchte Allah, den Herrn der Weltenbewohner."
 },
 {
 "n": 29,
@@ -3723,7 +3723,7 @@ window.SURATEXT = {
 {
 "n": 74,
 "a": "أَفَلَا يَتُوبُونَ إِلَى ٱللَّهِ وَيَسْتَغْفِرُونَهُۥ ۚ وَٱللَّهُ غَفُورٌۭ رَّحِيمٌۭ",
-"d": "Wenden sie sich denn nicht in Reue zu Allah und bitten Ihn um Vergebung? Allah ist All vergebend und Barmherzig."
+"d": "Wenden sie sich denn nicht in Reue zu Allah und bitten Ihn um Vergebung? Allah ist Allvergebend und Barmherzig."
 },
 {
 "n": 75,
@@ -3918,7 +3918,7 @@ window.SURATEXT = {
 {
 "n": 113,
 "a": "قَالُوا۟ نُرِيدُ أَن نَّأْكُلَ مِنْهَا وَتَطْمَئِنَّ قُلُوبُنَا وَنَعْلَمَ أَن قَدْ صَدَقْتَنَا وَنَكُونَ عَلَيْهَا مِنَ ٱلشَّٰهِدِينَ",
-"d": "Sie sagten: \"Wir wollen von ihm essen und, daß unsere Herzen Ruhe finden und, daß wir wissen, daß du zu uns tatsächlich die Wahrheit gesprochen hast und, daß wir zu denen gehören, die darüber Zeugnis ablegen (können).\""
+"d": "Sie sagten: \"Wir wollen von ihr essen und, daß unsere Herzen Ruhe finden und, daß wir wissen, daß du zu uns tatsächlich die Wahrheit gesprochen hast und, daß wir zu denen gehören, die darüber Zeugnis ablegen (können).\""
 },
 {
 "n": 114,
@@ -4385,7 +4385,7 @@ window.SURATEXT = {
 {
 "n": 86,
 "a": "وَإِسْمَٰعِيلَ وَٱلْيَسَعَ وَيُونُسَ وَلُوطًۭا ۚ وَكُلًّۭا فَضَّلْنَا عَلَى ٱلْعَٰلَمِينَ",
-"d": "und lsma'il, Alyasa', Yunus und Lut: jeden (von ihnen) haben Wir vor den (anderen) Weltenbewohnern bevorzugt;"
+"d": "und Isma'il, Alyasa', Yunus und Lut: jeden (von ihnen) haben Wir vor den (anderen) Weltenbewohnern bevorzugt;"
 },
 {
 "n": 87,
@@ -4922,7 +4922,7 @@ window.SURATEXT = {
 {
 "n": 28,
 "a": "وَإِذَا فَعَلُوا۟ فَٰحِشَةًۭ قَالُوا۟ وَجَدْنَا عَلَيْهَآ ءَابَآءَنَا وَٱللَّهُ أَمَرَنَا بِهَا ۗ قُلْ إِنَّ ٱللَّهَ لَا يَأْمُرُ بِٱلْفَحْشَآءِ ۖ أَتَقُولُونَ عَلَى ٱللَّهِ مَا لَا تَعْلَمُونَ",
-"d": "Und wenn sie eine Abscheulichkeit begehen, sagen sie: \"Wir haben unsere Väter darin (vorgefunden, und Allah hat es uns geboten.\" Sag: Allah gebietet nicht Schändliches. Wollt ihr (denn) über Allah sagen, was ihr nicht wißt?"
+"d": "Und wenn sie eine Abscheulichkeit begehen, sagen sie: \"Wir haben unsere Väter darin (vorgefunden), und Allah hat es uns geboten.\" Sag: Allah gebietet nicht Schändliches. Wollt ihr (denn) über Allah sagen, was ihr nicht wißt?"
 },
 {
 "n": 29,
@@ -5067,7 +5067,7 @@ window.SURATEXT = {
 {
 "n": 57,
 "a": "وَهُوَ ٱلَّذِى يُرْسِلُ ٱلرِّيَٰحَ بُشْرًۢا بَيْنَ يَدَىْ رَحْمَتِهِۦ ۖ حَتَّىٰٓ إِذَآ أَقَلَّتْ سَحَابًۭا ثِقَالًۭا سُقْنَٰهُ لِبَلَدٍۢ مَّيِّتٍۢ فَأَنزَلْنَا بِهِ ٱلْمَآءَ فَأَخْرَجْنَا بِهِۦ مِن كُلِّ ٱلثَّمَرَٰتِ ۚ كَذَٰلِكَ نُخْرِجُ ٱلْمَوْتَىٰ لَعَلَّكُمْ تَذَكَّرُونَ",
-"d": "Und Er ist es, Der die Winde als Frohboten Seiner Barmherzigkeit (voraus)sendet, bis daß, wenn sie dann schwere Wolken herbeitragen, Wir sie zu einem toten Land treiben, dadurch Wasser hinabsenden und dann dadurch bedenken möget! alle Früchte hervorbringen. Ebenso bringen Wir (dereinst) die Toten hervor, auf daß ihr"
+"d": "Und Er ist es, Der die Winde als Frohboten Seiner Barmherzigkeit (voraus)sendet, bis daß, wenn sie dann schwere Wolken herbeitragen, Wir sie zu einem toten Land treiben, dadurch Wasser hinabsenden und dann dadurch alle Früchte hervorbringen. Ebenso bringen Wir (dereinst) die Toten hervor, auf daß ihr bedenken möget!"
 },
 {
 "n": 58,
@@ -5472,7 +5472,7 @@ window.SURATEXT = {
 {
 "n": 138,
 "a": "وَجَٰوَزْنَا بِبَنِىٓ إِسْرَٰٓءِيلَ ٱلْبَحْرَ فَأَتَوْا۟ عَلَىٰ قَوْمٍۢ يَعْكُفُونَ عَلَىٰٓ أَصْنَامٍۢ لَّهُمْ ۚ قَالُوا۟ يَٰمُوسَى ٱجْعَل لَّنَآ إِلَٰهًۭا كَمَا لَهُمْ ءَالِهَةٌۭ ۚ قَالَ إِنَّكُمْ قَوْمٌۭ تَجْهَلُونَ",
-"d": "Und Wir ließen die Kinder lsra'ils das Meer durchschreiten. Sie kamen zu Leuten, die sich zur Andacht an ihren Götzen zurückzogen. Sie sagten: \"O Musa, mache uns einen Gott, so wie sie Götter haben!\" Er sagte: \"Ihr seid ja Leute, die töricht sind."
+"d": "Und Wir ließen die Kinder Isra'ils das Meer durchschreiten. Sie kamen zu Leuten, die sich zur Andacht an ihren Götzen zurückzogen. Sie sagten: O Musa, mache uns einen Gott, so wie sie Götter haben! Er sagte: Ihr seid ja Leute, die töricht sind."
 },
 {
 "n": 139,
@@ -5697,7 +5697,7 @@ window.SURATEXT = {
 {
 "n": 183,
 "a": "وَأُمْلِى لَهُمْ ۚ إِنَّ كَيْدِى مَتِينٌ",
-"d": "Und Ich gewähre ihnen Aufschub. Gewiß, Meine List ist fest."
+"d": "Und Ich gewähre ihnen Aufschub. (Aber) gewiß, Meine List ist fest."
 },
 {
 "n": 184,
@@ -5959,7 +5959,7 @@ window.SURATEXT = {
 {
 "n": 29,
 "a": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِن تَتَّقُوا۟ ٱللَّهَ يَجْعَل لَّكُمْ فُرْقَانًۭا وَيُكَفِّرْ عَنكُمْ سَيِّـَٔاتِكُمْ وَيَغْفِرْ لَكُمْ ۗ وَٱللَّهُ ذُو ٱلْفَضْلِ ٱلْعَظِيمِ",
-"d": "O die ihr glaubt, wenn ihr Allah fürchtet, bestimmt Er euch eine"
+"d": "O die ihr glaubt, wenn ihr Allah fürchtet, bestimmt Er euch eine Unterscheidung, tilgt euch eure bösen Taten und vergibt euch. Und Allah besitzt große Huld."
 },
 {
 "n": 30,
@@ -6211,7 +6211,7 @@ window.SURATEXT = {
 {
 "n": 4,
 "a": "إِلَّا ٱلَّذِينَ عَٰهَدتُّم مِّنَ ٱلْمُشْرِكِينَ ثُمَّ لَمْ يَنقُصُوكُمْ شَيْـًۭٔا وَلَمْ يُظَٰهِرُوا۟ عَلَيْكُمْ أَحَدًۭا فَأَتِمُّوٓا۟ إِلَيْهِمْ عَهْدَهُمْ إِلَىٰ مُدَّتِهِمْ ۚ إِنَّ ٱللَّهَ يُحِبُّ ٱلْمُتَّقِينَ",
-"d": "Mit Ausnahme derer von den Götzendienern, mit denen ihr einen Vertrag abgeschlossen habt und die (es) euch (in) nichts haben fehlen lassen und niemandem gegen euch beigestanden haben. So erfüllt ihnen gegenüber ihren Vertrag bis zu der ihnen eingeräumten Frist! Gottesfürchtigen."
+"d": "Mit Ausnahme derer von den Götzendienern, mit denen ihr einen Vertrag abgeschlossen habt und die (es) euch (in) nichts haben fehlen lassen und niemandem gegen euch beigestanden haben. So erfüllt ihnen gegenüber ihren Vertrag bis zu der ihnen eingeräumten Frist! Gewiß, Allah liebt die Gottesfürchtigen."
 },
 {
 "n": 5,
@@ -6221,7 +6221,7 @@ window.SURATEXT = {
 {
 "n": 6,
 "a": "وَإِنْ أَحَدٌۭ مِّنَ ٱلْمُشْرِكِينَ ٱسْتَجَارَكَ فَأَجِرْهُ حَتَّىٰ يَسْمَعَ كَلَٰمَ ٱللَّهِ ثُمَّ أَبْلِغْهُ مَأْمَنَهُۥ ۚ ذَٰلِكَ بِأَنَّهُمْ قَوْمٌۭ لَّا يَعْلَمُونَ",
-"d": "Und wenn jemand von den Götzendienern dich um Schutz bittet, dann gewähre ihm Schutz, bis er das Wort Allahs hört. Hierauf lasse ihn den Ort erreichen, wo er in Sicherheit ist. Dies, weil sie Leute sind, die nicht Bescheid wissen. Gewiß, Allah liebt die"
+"d": "Und wenn jemand von den Götzendienern dich um Schutz bittet, dann gewähre ihm Schutz, bis er das Wort Allahs hört. Hierauf lasse ihn den Ort erreichen, wo er in Sicherheit ist. Dies, weil sie Leute sind, die nicht Bescheid wissen."
 },
 {
 "n": 7,
@@ -6556,7 +6556,7 @@ window.SURATEXT = {
 {
 "n": 73,
 "a": "يَٰٓأَيُّهَا ٱلنَّبِىُّ جَٰهِدِ ٱلْكُفَّارَ وَٱلْمُنَٰفِقِينَ وَٱغْلُظْ عَلَيْهِمْ ۚ وَمَأْوَىٰهُمْ جَهَنَّمُ ۖ وَبِئْسَ ٱلْمَصِيرُ",
-"d": "O Prophet, mühe dich gegen die Ungläubigen und Heuchler ab und sei hart gegen sie! Ihr Zufluchtsort wird die Hölle sein - ein schlimmer Ausgang!"
+"d": "O Prophet, mühe dich gegen die Ungläubigen und die Heuchler ab und sei hart gegen sie. Ihr Zufluchtsort wird die Hölle sein - ein schlimmer Ausgang!"
 },
 {
 "n": 74,
@@ -6848,7 +6848,7 @@ window.SURATEXT = {
 {
 "n": 2,
 "a": "أَكَانَ لِلنَّاسِ عَجَبًا أَنْ أَوْحَيْنَآ إِلَىٰ رَجُلٍۢ مِّنْهُمْ أَنْ أَنذِرِ ٱلنَّاسَ وَبَشِّرِ ٱلَّذِينَ ءَامَنُوٓا۟ أَنَّ لَهُمْ قَدَمَ صِدْقٍ عِندَ رَبِّهِمْ ۗ قَالَ ٱلْكَٰفِرُونَ إِنَّ هَٰذَا لَسَٰحِرٌۭ مُّبِينٌ",
-"d": "Ist es denn für die Menschen verwunderlich, daß Wir einem Mann von ihnen (als Offenbarung) eingegeben haben: \"Warne die Menschen und verkünde denen, die glauben, die frohe Botschaft, daß sie bei ihrem Herrn einen wahrhaftigen Stand haben\"? Die Ungläubigen sagen: \"Das ist wahrlich ein deutlicher Zauberer.3\""
+"d": "Ist es denn für die Menschen verwunderlich, daß Wir einem Mann von ihnen (als Offenbarung) eingegeben haben: \"Warne die Menschen und verkünde denen, die glauben, die frohe Botschaft, daß sie bei ihrem Herrn einen wahrhaftigen Stand haben\"? Die Ungläubigen sagen: \"Das ist wahrlich ein deutlicher Zauberer.\""
 },
 {
 "n": 3,
@@ -7048,7 +7048,7 @@ window.SURATEXT = {
 {
 "n": 42,
 "a": "وَمِنْهُم مَّن يَسْتَمِعُونَ إِلَيْكَ ۚ أَفَأَنتَ تُسْمِعُ ٱلصُّمَّ وَلَوْ كَانُوا۟ لَا يَعْقِلُونَ",
-"d": "Und unter ihnen gibt manche, die dir zuhören. Kannst du aber die Tauben hören lassen, auch wenn sie nicht begreifen (wollen)?"
+"d": "Und unter ihnen gibt es manche, die dir zuhören. Kannst du aber die Tauben hören lassen, auch wenn sie nicht begreifen (wollen)?"
 },
 {
 "n": 43,
@@ -7198,7 +7198,7 @@ window.SURATEXT = {
 {
 "n": 72,
 "a": "فَإِن تَوَلَّيْتُمْ فَمَا سَأَلْتُكُم مِّنْ أَجْرٍ ۖ إِنْ أَجْرِىَ إِلَّا عَلَى ٱللَّهِ ۖ وَأُمِرْتُ أَنْ أَكُونَ مِنَ ٱلْمُسْلِمِينَ",
-"d": "Doch wenn ihr euch abkehrt, so habe ich von euch keinen Lohn verlangt. Mein Lohn obliegt nur Allah. Und mir ist befohlen worden, einer der (Allah) Ergebenen zu sein .\""
+"d": "Doch wenn ihr euch abkehrt, so habe ich von euch keinen Lohn verlangt. Mein Lohn obliegt nur Allah. Und mir ist befohlen worden, einer der (Allah) Ergebenen zu sein.\""
 },
 {
 "n": 73,
@@ -7685,7 +7685,7 @@ window.SURATEXT = {
 {
 "n": 60,
 "a": "وَأُتْبِعُوا۟ فِى هَٰذِهِ ٱلدُّنْيَا لَعْنَةًۭ وَيَوْمَ ٱلْقِيَٰمَةِ ۗ أَلَآ إِنَّ عَادًۭا كَفَرُوا۟ رَبَّهُمْ ۗ أَلَا بُعْدًۭا لِّعَادٍۢ قَوْمِ هُودٍۢ",
-"d": "Aber ein Fluch folgte ihnen im Diesseits nach und (wird ihnen) am Tag der Auferstehung (nachfolgen). Sicherlich, die l 'Ad verleugneten ihren Herrn. Aber ja, weg mit 'Ad, dem Volk von Hud!"
+"d": "Aber ein Fluch folgte ihnen im Diesseits nach und (wird ihnen) am Tag der Auferstehung (nachfolgen). Sicherlich, die 'Ad verleugneten ihren Herrn. Aber ja, weg mit 'Ad, dem Volk von Hud!"
 },
 {
 "n": 61,
@@ -7865,7 +7865,7 @@ window.SURATEXT = {
 {
 "n": 96,
 "a": "وَلَقَدْ أَرْسَلْنَا مُوسَىٰ بِـَٔايَٰتِنَا وَسُلْطَٰنٍۢ مُّبِينٍ",
-"d": "Und Wir sandten ja bereits Musa mit Unseren Zeichen und deutlicher Gewalt"
+"d": "Und Wir sandten bereits Musa mit Unseren Zeichen und mit einer deutlichen Ermächtigung"
 },
 {
 "n": 97,
@@ -7935,7 +7935,7 @@ window.SURATEXT = {
 {
 "n": 110,
 "a": "وَلَقَدْ ءَاتَيْنَا مُوسَى ٱلْكِتَٰبَ فَٱخْتُلِفَ فِيهِ ۚ وَلَوْلَا كَلِمَةٌۭ سَبَقَتْ مِن رَّبِّكَ لَقُضِىَ بَيْنَهُمْ ۚ وَإِنَّهُمْ لَفِى شَكٍّۢ مِّنْهُ مُرِيبٍۢ",
-"d": "Und Wir gaben ja bereits Musa die Schrift, doch wurde man darüber uneinig. Und wenn es nicht ein früher ergangenes Wort von deinem Herrn gäbe, so wäre zwischen ihnen wahrlich entschieden worden. Und sie sind darüber fürwahr in einem starken Zweifel."
+"d": "Und Wir gaben bereits Musa die Schrift, doch wurde man darüber uneinig. Und wenn es nicht ein früher ergangenes Wort von deinem Herrn gegeben hätte, so wäre zwischen ihnen wahrlich entschieden worden. Und sie sind darüber fürwahr in starkem Zweifel."
 },
 {
 "n": 111,
@@ -8032,7 +8032,7 @@ window.SURATEXT = {
 {
 "n": 6,
 "a": "وَكَذَٰلِكَ يَجْتَبِيكَ رَبُّكَ وَيُعَلِّمُكَ مِن تَأْوِيلِ ٱلْأَحَادِيثِ وَيُتِمُّ نِعْمَتَهُۥ عَلَيْكَ وَعَلَىٰٓ ءَالِ يَعْقُوبَ كَمَآ أَتَمَّهَا عَلَىٰٓ أَبَوَيْكَ مِن قَبْلُ إِبْرَٰهِيمَ وَإِسْحَٰقَ ۚ إِنَّ رَبَّكَ عَلِيمٌ حَكِيمٌۭ",
-"d": "Und so wird dein Herr dich erwählen und dich etwas von der Deutung der Geschichten lehren und Seine Gunst an dir und an der Sippe Ya'qubs vollenden, wie Er sie zuvor an deinen beiden Vätern Ibrahim und lshaq vollendet hat. Gewiß, dein Herr ist Allwissend und Allweise.\""
+"d": "Und so wird dein Herr dich erwählen und dich etwas von der Deutung der Geschichten lehren und Seine Gunst an dir und an der Sippe Ya'qubs vollenden, wie Er sie zuvor an deinen beiden Vätern Ibrahim und Ishaq vollendet hat. Gewiß, dein Herr ist Allwissend und Allweise.\""
 },
 {
 "n": 7,
@@ -8196,7 +8196,7 @@ window.SURATEXT = {
 },
 {
 "n": 39,
-"a": "يَٰصَىٰحِبَىِ ٱلسِّجْنِ ءَأَرْبَابٌۭ مُّتَفَرِّقُونَ خَيْرٌ أَمِ ٱللَّهُ ٱلْوَٰحِدُ ٱلْقَهَّارُ",
+"a": "يَٰصَٰحِبَىِ ٱلسِّجْنِ ءَأَرْبَابٌۭ مُّتَفَرِّقُونَ خَيْرٌ أَمِ ٱللَّهُ ٱلْوَٰحِدُ ٱلْقَهَّارُ",
 "d": "O meine beiden Gefängnisgefährten! Sind verschiedene Herren besser oder Allah, der Eine, der Allbezwinger?"
 },
 {
@@ -8206,7 +8206,7 @@ window.SURATEXT = {
 },
 {
 "n": 41,
-"a": "يَٰصَىٰحِبَىِ ٱلسِّجْنِ أَمَّآ أَحَدُكُمَا فَيَسْقِى رَبَّهُۥ خَمْرًۭا ۖ وَأَمَّا ٱلْءَاخَرُ فَيُصْلَبُ فَتَأْكُلُ ٱلطَّيْرُ مِن رَّأْسِهِۦ ۚ قُضِىَ ٱلْأَمْرُ ٱلَّذِى فِيهِ تَسْتَفْتِيَانِ",
+"a": "يَٰصَٰحِبَىِ ٱلسِّجْنِ أَمَّآ أَحَدُكُمَا فَيَسْقِى رَبَّهُۥ خَمْرًۭا ۖ وَأَمَّا ٱلْءَاخَرُ فَيُصْلَبُ فَتَأْكُلُ ٱلطَّيْرُ مِن رَّأْسِهِۦ ۚ قُضِىَ ٱلْأَمْرُ ٱلَّذِى فِيهِ تَسْتَفْتِيَانِ",
 "d": "O meine beiden Gefangnisgefährten! Was den einen von euch angeht, so wird er seinem Herrn Wein zu trinken geben. Was aber den anderen angeht, so wird er gekreuzigt, und die Vögel werden von seinem Kopf fressen. Entschieden ist die Angelegenheit, über die ihr um Auskunft fragt.\""
 },
 {
@@ -8734,7 +8734,7 @@ window.SURATEXT = {
 {
 "n": 35,
 "a": "۞ مَّثَلُ ٱلْجَنَّةِ ٱلَّتِى وُعِدَ ٱلْمُتَّقُونَ ۖ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَٰرُ ۖ أُكُلُهَا دَآئِمٌۭ وَظِلُّهَا ۚ تِلْكَ عُقْبَى ٱلَّذِينَ ٱتَّقَوا۟ ۖ وَّعُقْبَى ٱلْكَٰفِرِينَ ٱلنَّارُ",
-"d": "(Dies ist) das Gleichnis des (Paradies)gartens, der den Gottesfürchtigen versprochen ist: Er ist durcheilt von Bächen'; sein Ernteertrag ist immerwährend und (auch) sein Schatten. Das ist das ist die letztendliche (Taten)folge derjenigen, die gottesfürchtig sind, während das endgültige Ziel der Ungläubigen das (Höllen)feuer ist."
+"d": "(Dies ist) das Gleichnis des (Paradies)gartens, der den Gottesfürchtigen versprochen ist: Er ist durcheilt von Bächen; sein Ernteertrag ist immerwährend und (auch) sein Schatten. Das ist die letztendliche (Taten)folge derjenigen, die gottesfürchtig sind, während das endgültige Ziel der Ungläubigen das (Höllen)feuer ist."
 },
 {
 "n": 36,
@@ -9198,7 +9198,7 @@ window.SURATEXT = {
 {
 "n": 32,
 "a": "قَالَ يَٰٓإِبْلِيسُ مَا لَكَ أَلَّا تَكُونَ مَعَ ٱلسَّٰجِدِينَ",
-"d": "Er sagte: \"O lblis, was ist mit dir, daß du nicht mit denen bist, die sich niederwerfen?\""
+"d": "Er sagte: \"O Iblis, was ist mit dir, daß du nicht mit denen bist, die sich niederwerfen?\""
 },
 {
 "n": 33,
@@ -9358,7 +9358,7 @@ window.SURATEXT = {
 {
 "n": 64,
 "a": "وَأَتَيْنَٰكَ بِٱلْحَقِّ وَإِنَّا لَصَٰدِقُونَ",
-"d": "Und wir kommen zu dir mit der Gewißheit, und wir sagen gewiß Wahrheit."
+"d": "Und wir kommen zu dir mit der Gewißheit, und wir sagen gewiß die Wahrheit."
 },
 {
 "n": 65,
@@ -9388,7 +9388,7 @@ window.SURATEXT = {
 {
 "n": 70,
 "a": "قَالُوٓا۟ أَوَلَمْ نَنْهَكَ عَنِ ٱلْعَٰلَمِينَ",
-"d": "Sie sagten: \"Haben wir dir nicht die Weltenbewohner verboten (als Gäste aufzunehmen)?4\""
+"d": "Sie sagten: \"Haben wir dir nicht die Weltenbewohner verboten (als Gäste aufzunehmen)?\""
 },
 {
 "n": 71,
@@ -10532,7 +10532,7 @@ window.SURATEXT = {
 {
 "n": 71,
 "a": "يَوْمَ نَدْعُوا۟ كُلَّ أُنَاسٍۭ بِإِمَٰمِهِمْ ۖ فَمَنْ أُوتِىَ كِتَٰبَهُۥ بِيَمِينِهِۦ فَأُو۟لَٰٓئِكَ يَقْرَءُونَ كِتَٰبَهُمْ وَلَا يُظْلَمُونَ فَتِيلًۭا",
-"d": "(Gedenke) des Tages, da Wir alle Menschen mit ihrem (jeweiligen) Anführer rufen werden. Wem dann sein Buch in seine rechte Hand gegeben wird, jene wer den ihr Buch (ohne weiteres) lesen, und ihnen wird nicht um ein Fädchen Unrecht zugefügt."
+"d": "(Gedenke) des Tages, da Wir alle Menschen mit ihrem (jeweiligen) Anführer rufen werden. Wem dann sein Buch in seine rechte Hand gegeben wird, jene werden ihr Buch (ohne weiteres) lesen, und ihnen wird nicht um ein Fädchen Unrecht zugefügt."
 },
 {
 "n": 72,
@@ -10542,7 +10542,7 @@ window.SURATEXT = {
 {
 "n": 73,
 "a": "وَإِن كَادُوا۟ لَيَفْتِنُونَكَ عَنِ ٱلَّذِىٓ أَوْحَيْنَآ إِلَيْكَ لِتَفْتَرِىَ عَلَيْنَا غَيْرَهُۥ ۖ وَإِذًۭا لَّٱتَّخَذُوكَ خَلِيلًۭا",
-"d": "Beinahe hätten sie dich fürwahr verfuhrt (und) von dem (abgebracht), was Wir dir (als Offenbarung) eingegeben haben, damit du gegen Uns etwas anderes ersinnst, und dann hätten sie dich wahrlich zum Freund genommen."
+"d": "Beinahe hätten sie dich fürwahr verführt (und) von dem (abgebracht), was Wir dir (als Offenbarung) eingegeben haben, damit du gegen Uns etwas anderes ersinnst, und dann hätten sie dich wahrlich zum Freund genommen."
 },
 {
 "n": 74,
@@ -10727,7 +10727,7 @@ window.SURATEXT = {
 {
 "n": 110,
 "a": "قُلِ ٱدْعُوا۟ ٱللَّهَ أَوِ ٱدْعُوا۟ ٱلرَّحْمَٰنَ ۖ أَيًّۭا مَّا تَدْعُوا۟ فَلَهُ ٱلْأَسْمَآءُ ٱلْحُسْنَىٰ ۚ وَلَا تَجْهَرْ بِصَلَاتِكَ وَلَا تُخَافِتْ بِهَا وَٱبْتَغِ بَيْنَ ذَٰلِكَ سَبِيلًۭا",
-"d": "Sag: Ruft Allah oder ruft den Allerbarmer an; welchen ihr auch ruft, Sein sind die schönsten Namen. Und sei nicht zu laut beim Gebet, und sie auch nicht zu leise da bei, sondern suche einen Weg dazwischen."
+"d": "Sag: Ruft Allah oder ruft den Allerbarmer an; welchen ihr auch ruft, Sein sind die schönsten Namen. Und sei nicht zu laut beim Gebet, und sei auch nicht zu leise dabei, sondern suche einen Weg dazwischen."
 },
 {
 "n": 111,
@@ -10889,7 +10889,7 @@ window.SURATEXT = {
 {
 "n": 31,
 "a": "أُو۟لَٰٓئِكَ لَهُمْ جَنَّٰتُ عَدْنٍۢ تَجْرِى مِن تَحْتِهِمُ ٱلْأَنْهَٰرُ يُحَلَّوْنَ فِيهَا مِنْ أَسَاوِرَ مِن ذَهَبٍۢ وَيَلْبَسُونَ ثِيَابًا خُضْرًۭا مِّن سُندُسٍۢ وَإِسْتَبْرَقٍۢ مُّتَّكِـِٔينَ فِيهَا عَلَى ٱلْأَرَآئِكِ ۚ نِعْمَ ٱلثَّوَابُ وَحَسُنَتْ مُرْتَفَقًۭا",
-"d": "Für jene wird es die Gärten Edens geben, wo unterhalb von) ihnen Flüsse strömen. Geschmückt sind sie darin mit Armreifen aus Gold, und sie tragen grüne Gewänder aus Seidenbrokat und schwerem Brokat, indem sie sich darin auf überdachten Liegen lehnen. Wie trefflich ist die Belohnung und wie schön der Rastplatz!"
+"d": "Für jene wird es die Gärten Edens geben, wo unter(halb von) ihnen Flüsse strömen. Geschmückt sind sie darin mit Armreifen aus Gold, und sie tragen grüne Gewänder aus Seidenbrokat und schwerem Brokat, indem sie sich darin auf überdachten Liegen lehnen. Wie trefflich ist die Belohnung und wie schön der Rastplatz!"
 },
 {
 "n": 32,
@@ -10989,7 +10989,7 @@ window.SURATEXT = {
 {
 "n": 51,
 "a": "۞ مَّآ أَشْهَدتُّهُمْ خَلْقَ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ وَلَا خَلْقَ أَنفُسِهِمْ وَمَا كُنتُ مُتَّخِذَ ٱلْمُضِلِّينَ عَضُدًۭا",
-"d": "Ich habe sie weder bei der Erschaffung der Himmel und der Erde noch bei ihrer eigenen Erschaffung zu Zeugen genommen. Ich nehme Mir niemals die Irre führenden als Beistand."
+"d": "Ich habe sie weder bei der Erschaffung der Himmel und der Erde noch bei ihrer eigenen Erschaffung zu Zeugen genommen. Ich nehme Mir niemals die Irreführenden als Beistand."
 },
 {
 "n": 52,
@@ -11114,7 +11114,7 @@ window.SURATEXT = {
 {
 "n": 76,
 "a": "قَالَ إِن سَأَلْتُكَ عَن شَىْءٍۭ بَعْدَهَا فَلَا تُصَٰحِبْنِى ۖ قَدْ بَلَغْتَ مِن لَّدُنِّى عُذْرًۭا",
-"d": "Er (Musa) sagte: \"Wenn ich dich danach (noch einmal) nach irgend etwas frage, dann lasse mich dich nicht mehr begleiten. Dich trifft in Bezug auf mich kein Tadel.1\""
+"d": "Er (Musa) sagte: \"Wenn ich dich danach (noch einmal) nach irgend etwas frage, dann lasse mich dich nicht mehr begleiten. Dich trifft in Bezug auf mich kein Tadel.\""
 },
 {
 "n": 77,
@@ -11164,7 +11164,7 @@ window.SURATEXT = {
 {
 "n": 86,
 "a": "حَتَّىٰٓ إِذَا بَلَغَ مَغْرِبَ ٱلشَّمْسِ وَجَدَهَا تَغْرُبُ فِى عَيْنٍ حَمِئَةٍۢ وَوَجَدَ عِندَهَا قَوْمًۭا ۗ قُلْنَا يَٰذَا ٱلْقَرْنَيْنِ إِمَّآ أَن تُعَذِّبَ وَإِمَّآ أَن تَتَّخِذَ فِيهِمْ حُسْنًۭا",
-"d": "bis, als er den Ort des Sonnenuntergangs erreichte, er fand, daß sie in einer schlammigen Quelle unterging, und er fand bei ihr ein Volk. Wir sagten: \"O Du '1Qarnain, entweder strafst du (sie), oder du behandelst sie mit Güte.\""
+"d": "bis, als er den Ort des Sonnenuntergangs erreichte, er fand, daß sie in einer schlammigen Quelle unterging, und er fand bei ihr ein Volk. Wir sagten: \"O Du'l- Qarnain, entweder strafst du (sie), oder du behandelst sie mit Güte.\""
 },
 {
 "n": 87,
@@ -11204,12 +11204,12 @@ window.SURATEXT = {
 {
 "n": 94,
 "a": "قَالُوا۟ يَٰذَا ٱلْقَرْنَيْنِ إِنَّ يَأْجُوجَ وَمَأْجُوجَ مُفْسِدُونَ فِى ٱلْأَرْضِ فَهَلْ نَجْعَلُ لَكَ خَرْجًا عَلَىٰٓ أَن تَجْعَلَ بَيْنَنَا وَبَيْنَهُمْ سَدًّۭا",
-"d": "Sie sagten: \"O Du '1-Qarnain, Ya'gug und Ma'gug stiften Unheil auf der Erde. Sollen wir dir eine Gebühr dafür aussetzen, daß du zwischen uns und ihnen eine Sperrmauer errichtest?\""
+"d": "Sie sagten: \"O Du'l-Qarnain, Ya'gug und Ma'gug stiften Unheil auf der Erde. Sollen wir dir eine Gebühr dafür aussetzen, daß du zwischen uns und ihnen eine Sperrmauer errichtest?\""
 },
 {
 "n": 95,
 "a": "قَالَ مَا مَكَّنِّى فِيهِ رَبِّى خَيْرٌۭ فَأَعِينُونِى بِقُوَّةٍ أَجْعَلْ بَيْنَكُمْ وَبَيْنَهُمْ رَدْمًا",
-"d": "Er sagte: \"Was mir mein Herr an fester Stellung verliehen hat, ist besser (als eure Gebühr). Doch helft mir mit (eurer Arbeitskraft, damit ich zwischen euch und ihnen einen aufgeschütteten Wall errichte."
+"d": "Er sagte: \"Was mir mein Herr an fester Stellung verliehen hat, ist besser (als eure Gebühr). Doch helft mir mit (eurer Arbeits)kraft, damit ich zwischen euch und ihnen einen aufgeschütteten Wall errichte."
 },
 {
 "n": 96,
@@ -11611,7 +11611,7 @@ window.SURATEXT = {
 {
 "n": 65,
 "a": "رَّبُّ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ وَمَا بَيْنَهُمَا فَٱعْبُدْهُ وَٱصْطَبِرْ لِعِبَٰدَتِهِۦ ۚ هَلْ تَعْلَمُ لَهُۥ سَمِيًّۭا",
-"d": "(Er), der Herr der Himmel und der Erde und dessen, was dazwischen ist. So diene Ihm und sei beharrlich in Seinem Dienst. Weißt du (etwa) einen, der Kennzeichen gleich den Seinen besäße?1\""
+"d": "(Er), der Herr der Himmel und der Erde und dessen, was dazwischen ist. So diene Ihm und sei beharrlich in Seinem Dienst. Weißt du (etwa) einen, der Kennzeichen gleich den Seinen besäße?\""
 },
 {
 "n": 66,
@@ -11978,7 +11978,7 @@ window.SURATEXT = {
 {
 "n": 40,
 "a": "إِذْ تَمْشِىٓ أُخْتُكَ فَتَقُولُ هَلْ أَدُلُّكُمْ عَلَىٰ مَن يَكْفُلُهُۥ ۖ فَرَجَعْنَٰكَ إِلَىٰٓ أُمِّكَ كَىْ تَقَرَّ عَيْنُهَا وَلَا تَحْزَنَ ۚ وَقَتَلْتَ نَفْسًۭا فَنَجَّيْنَٰكَ مِنَ ٱلْغَمِّ وَفَتَنَّٰكَ فُتُونًۭا ۚ فَلَبِثْتَ سِنِينَ فِىٓ أَهْلِ مَدْيَنَ ثُمَّ جِئْتَ عَلَىٰ قَدَرٍۢ يَٰمُوسَىٰ",
-"d": "Als deine Schwester hinging und sagte: .Soll ich euch auf jemanden hinweisen, der ihn betreuen würde? So gaben Wir dich deiner Mutter wieder, damit sie frohen Mutes und nicht traurig sei. Und du tötetest eine Seele, und da erretteten Wir dich aus dem Kummer, und Wir unterzogen dich einer harten Prüfung. So verweiltest du jahrelang unter den Leuten von Madyan. Hierauf kamst du zu einer vorausbe stimmten Zeit, o Musa."
+"d": "Als deine Schwester hinging und sagte: ,Soll ich euch auf jemanden hinweisen, der ihn betreuen würde? So gaben Wir dich deiner Mutter wieder, damit sie frohen Mutes und nicht traurig sei. Und du tötetest eine Seele, und da erretteten Wir dich aus dem Kummer, und Wir unterzogen dich einer harten Prüfung. So verweiltest du jahrelang unter den Leuten von Madyan. Hierauf kamst du zu einer vorausbestimmten Zeit, o Musa."
 },
 {
 "n": 41,
@@ -12038,7 +12038,7 @@ window.SURATEXT = {
 {
 "n": 52,
 "a": "قَالَ عِلْمُهَا عِندَ رَبِّى فِى كِتَٰبٍۢ ۖ لَّا يَضِلُّ رَبِّى وَلَا يَنسَى",
-"d": "Er sagte: \"Das Wissen um sie ist bei meinem Herrn in .einem Buch. Mein Herr im nicht, noch vergißt Er.\""
+"d": "Er sagte: \"Das Wissen um sie ist bei meinem Herrn in einem Buch. Mein Herr irrt nicht, noch vergißt Er.\""
 },
 {
 "n": 53,
@@ -12123,7 +12123,7 @@ window.SURATEXT = {
 {
 "n": 69,
 "a": "وَأَلْقِ مَا فِى يَمِينِكَ تَلْقَفْ مَا صَنَعُوٓا۟ ۖ إِنَّمَا صَنَعُوا۟ كَيْدُ سَٰحِرٍۢ ۖ وَلَا يُفْلِحُ ٱلسَّاحِرُ حَيْثُ أَتَىٰ",
-"d": "Wirf hin, was in deiner Rechten ist, so verschlingt es das, was sie gemacht haben. Was sie gemacht haben, ist nur die List eines Zauberers, und dem Zauberer wird es nicht wohl ergehen, wohin er auch kommen mag .\""
+"d": "Wirf hin, was in deiner Rechten ist, so verschlingt es das, was sie gemacht haben. Was sie gemacht haben, ist nur die List eines Zauberers, und dem Zauberer wird es nicht wohl ergehen, wohin er auch kommen mag.\""
 },
 {
 "n": 70,
@@ -12163,7 +12163,7 @@ window.SURATEXT = {
 {
 "n": 77,
 "a": "وَلَقَدْ أَوْحَيْنَآ إِلَىٰ مُوسَىٰٓ أَنْ أَسْرِ بِعِبَادِى فَٱضْرِبْ لَهُمْ طَرِيقًۭا فِى ٱلْبَحْرِ يَبَسًۭا لَّا تَخَٰفُ دَرَكًۭا وَلَا تَخْشَىٰ",
-"d": "Und Wir gaben Musa ja (als Offenbarung) ein: \"Zieh bei Nacht mit Meinen Dienern fort und schlage ihnen einen trockenen Weg durch das Meer; du befürch test weder, eingeholt zu werden, noch hast du Angst'.\""
+"d": "Und Wir gaben Musa ja (als Offenbarung) ein: \"Zieh bei Nacht mit Meinen Dienern fort und schlage ihnen einen trockenen Weg durch das Meer; du befürchtest weder, eingeholt zu werden, noch hast du Angst'.\""
 },
 {
 "n": 78,
@@ -12263,7 +12263,7 @@ window.SURATEXT = {
 {
 "n": 97,
 "a": "قَالَ فَٱذْهَبْ فَإِنَّ لَكَ فِى ٱلْحَيَوٰةِ أَن تَقُولَ لَا مِسَاسَ ۖ وَإِنَّ لَكَ مَوْعِدًۭا لَّن تُخْلَفَهُۥ ۖ وَٱنظُرْ إِلَىٰٓ إِلَٰهِكَ ٱلَّذِى ظَلْتَ عَلَيْهِ عَاكِفًۭا ۖ لَّنُحَرِّقَنَّهُۥ ثُمَّ لَنَنسِفَنَّهُۥ فِى ٱلْيَمِّ نَسْفًا",
-"d": "Er sagte: \"Geh weg! Es ist dir im Leben beschieden, zu sagen: .Berührt mich nicht! Und du hast eine Verabredung, die dir nicht gebrochen wird. Und schau auf deinen Gott, dessen Andacht du dich dauernd hingegeben hast. Wir werden ihn ganz gewiß verbrennen, und hierauf werden wir ihn ganz gewiß in das große Gewässer streuen."
+"d": "Er sagte: \"Geh weg! Es ist dir im Leben beschieden, zu sagen: ,Berührt mich nicht! Und du hast eine Verabredung, die dir nicht gebrochen wird. Und schau auf deinen Gott, dessen Andacht du dich dauernd hingegeben hast. Wir werden ihn ganz gewiß verbrennen, und hierauf werden wir ihn ganz gewiß in das große Gewässer streuen."
 },
 {
 "n": 98,
@@ -12398,7 +12398,7 @@ window.SURATEXT = {
 {
 "n": 124,
 "a": "وَمَنْ أَعْرَضَ عَن ذِكْرِى فَإِنَّ لَهُۥ مَعِيشَةًۭ ضَنكًۭا وَنَحْشُرُهُۥ يَوْمَ ٱلْقِيَٰمَةِ أَعْمَىٰ",
-"d": "Wer sich aber von Meiner Ermahnung abwendet, der wird ein beengtes Leben fuhren, und Wir werden ihn am Tag der Auferstehung blind (zu den anderen) versammeln."
+"d": "Wer sich aber von Meiner Ermahnung abwendet, der wird ein beengtes Leben führen, und Wir werden ihn am Tag der Auferstehung blind (zu den anderen) versammeln."
 },
 {
 "n": 125,
@@ -12505,7 +12505,7 @@ window.SURATEXT = {
 {
 "n": 10,
 "a": "لَقَدْ أَنزَلْنَآ إِلَيْكُمْ كِتَٰبًۭا فِيهِ ذِكْرُكُمْ ۖ أَفَلَا تَعْقِلُونَ",
-"d": "Wir haben ja ein Buch zu euch hinabgesandt, in dem eure Ehre liegt . Begreift ihr denn nicht?"
+"d": "Wir haben ja ein Buch zu euch hinabgesandt, in dem eure Ehre liegt. Begreift ihr denn nicht?"
 },
 {
 "n": 11,
@@ -12815,7 +12815,7 @@ window.SURATEXT = {
 {
 "n": 72,
 "a": "وَوَهَبْنَا لَهُۥٓ إِسْحَٰقَ وَيَعْقُوبَ نَافِلَةًۭ ۖ وَكُلًّۭا جَعَلْنَا صَٰلِحِينَ",
-"d": "Und Wir schenkten ihm lshaq und Ya'qub zusätzlich; und alle machten Wir rechtschaffen."
+"d": "Und Wir schenkten ihm Ishaq und Ya'qub zusätzlich; und alle machten Wir rechtschaffen."
 },
 {
 "n": 73,
@@ -12880,7 +12880,7 @@ window.SURATEXT = {
 {
 "n": 85,
 "a": "وَإِسْمَٰعِيلَ وَإِدْرِيسَ وَذَا ٱلْكِفْلِ ۖ كُلٌّۭ مِّنَ ٱلصَّٰبِرِينَ",
-"d": "Und (auch) Isma'il und Idris und Du'1-Kifl. Jeder gehörte zu den Standhaften."
+"d": "Und (auch) Isma'il und Idris und Du'l-Kifl. Jeder gehörte zu den Standhaften."
 },
 {
 "n": 86,
@@ -12975,7 +12975,7 @@ window.SURATEXT = {
 {
 "n": 104,
 "a": "يَوْمَ نَطْوِى ٱلسَّمَآءَ كَطَىِّ ٱلسِّجِلِّ لِلْكُتُبِ ۚ كَمَا بَدَأْنَآ أَوَّلَ خَلْقٍۢ نُّعِيدُهُۥ ۚ وَعْدًا عَلَيْنَآ ۚ إِنَّا كُنَّا فَٰعِلِينَ",
-"d": "An dem Tag, da Wir den Himmel zusammenfalten, wie der Urkundenschreiber die Schriftstücke zusammenfaltet. Wie Wir eine erste Schöpfung am Anfang gemacht haben, wiederholen Wir sie; (das ist) ein für Uns bindendes Versprechen. Wir wer den es bestimmt tun."
+"d": "An dem Tag, da Wir den Himmel zusammenfalten, wie der Urkundenschreiber die Schriftstücke zusammenfaltet. Wie Wir eine erste Schöpfung am Anfang gemacht haben, wiederholen Wir sie; (das ist) ein für Uns bindendes Versprechen. Wir werden es bestimmt tun."
 },
 {
 "n": 105,
@@ -13015,7 +13015,7 @@ window.SURATEXT = {
 {
 "n": 112,
 "a": "قَٰلَ رَبِّ ٱحْكُم بِٱلْحَقِّ ۗ وَرَبُّنَا ٱلرَّحْمَٰنُ ٱلْمُسْتَعَانُ عَلَىٰ مَا تَصِفُونَ",
-"d": "Er sagte: Mein Herr, richte der Wahrheit entsprechend. Und unser Herr ist der Allerbanner, bei Dem Hilfe zu suchen ist gegen das, was ihr beschreibt."
+"d": "Er sagte: Mein Herr, richte der Wahrheit entsprechend. Und unser Herr ist der Allerbarmer, bei Dem Hilfe zu suchen ist gegen das, was ihr beschreibt."
 }
 ],
 "22": [
@@ -13227,7 +13227,7 @@ window.SURATEXT = {
 {
 "n": 42,
 "a": "وَإِن يُكَذِّبُوكَ فَقَدْ كَذَّبَتْ قَبْلَهُمْ قَوْمُ نُوحٍۢ وَعَادٌۭ وَثَمُودُ",
-"d": "Wenn sie dich der Lüge bezichtigen, so haben auch schon vor ihnen das Volk Nuhs, die (Ad und die Tamud (ihre Gesandten) der Lüge bezichtigt,"
+"d": "Wenn sie dich der Lüge bezichtigen, so haben auch schon vor ihnen das Volk Nuhs, die 'Ad und die Tamud (ihre Gesandten) der Lüge bezichtigt,"
 },
 {
 "n": 43,
@@ -13377,7 +13377,7 @@ window.SURATEXT = {
 {
 "n": 72,
 "a": "وَإِذَا تُتْلَىٰ عَلَيْهِمْ ءَايَٰتُنَا بَيِّنَٰتٍۢ تَعْرِفُ فِى وُجُوهِ ٱلَّذِينَ كَفَرُوا۟ ٱلْمُنكَرَ ۖ يَكَادُونَ يَسْطُونَ بِٱلَّذِينَ يَتْلُونَ عَلَيْهِمْ ءَايَٰتِنَا ۗ قُلْ أَفَأُنَبِّئُكُم بِشَرٍّۢ مِّن ذَٰلِكُمُ ۗ ٱلنَّارُ وَعَدَهَا ٱللَّهُ ٱلَّذِينَ كَفَرُوا۟ ۖ وَبِئْسَ ٱلْمَصِيرُ",
-"d": "Und wenn ihnen Unsere Zeichen als klare Beweise verlesen werden, erkennst du in den Gesichtern derjenigen, die ungläubig sind, Mißbilligung. Beinahe würden sie über diejenigen herfallen, die ihnen Unsere Zeichen verlesen. Sag: Soll ich euch denn kundtun, was schlechter ist als dies? (Es ist) das (Höllen)feuer; Allah hat es denjenigen angedroht hat, die ungläubig sind - ein schlimmer Ausgang!"
+"d": "Und wenn ihnen Unsere Zeichen als klare Beweise verlesen werden, erkennst du in den Gesichtern derjenigen, die ungläubig sind, Mißbilligung. Beinahe würden sie über diejenigen herfallen, die ihnen Unsere Zeichen verlesen. Sag: Soll ich euch denn kundtun, was schlechter ist als dies? (Es ist) das (Höllen)feuer; Allah hat es denjenigen angedroht, die ungläubig sind - ein schlimmer Ausgang!"
 },
 {
 "n": 73,
@@ -13407,7 +13407,7 @@ window.SURATEXT = {
 {
 "n": 78,
 "a": "وَجَٰهِدُوا۟ فِى ٱللَّهِ حَقَّ جِهَادِهِۦ ۚ هُوَ ٱجْتَبَىٰكُمْ وَمَا جَعَلَ عَلَيْكُمْ فِى ٱلدِّينِ مِنْ حَرَجٍۢ ۚ مِّلَّةَ أَبِيكُمْ إِبْرَٰهِيمَ ۚ هُوَ سَمَّىٰكُمُ ٱلْمُسْلِمِينَ مِن قَبْلُ وَفِى هَٰذَا لِيَكُونَ ٱلرَّسُولُ شَهِيدًا عَلَيْكُمْ وَتَكُونُوا۟ شُهَدَآءَ عَلَى ٱلنَّاسِ ۚ فَأَقِيمُوا۟ ٱلصَّلَوٰةَ وَءَاتُوا۟ ٱلزَّكَوٰةَ وَٱعْتَصِمُوا۟ بِٱللَّهِ هُوَ مَوْلَىٰكُمْ ۖ فَنِعْمَ ٱلْمَوْلَىٰ وَنِعْمَ ٱلنَّصِيرُ",
-"d": "Und müht euch für Allah ab, wie der wahre Einsatz für Ihn sein soll. Er hat euch erwählt und euch in der Religion keine Bedrängnis auferlegt, dem Glau bensbekenntnis eures Vaters Ibrahim: Er hat euch Muslime genannt, zuvor und (nunmehr) in diesem (Qur'an), damit der Gesandte Zeuge über euch sei und ihr Zeugen über die Menschen seid. So verrichtet das Gebet, entrichtet die Abgabe und haltet an Allah fest. Er ist euer Schutzherr. Wie trefflich ist doch der Schutzherr, und wie trefflich ist der Helfer!"
+"d": "Und müht euch für Allah ab, wie der wahre Einsatz für Ihn sein soll. Er hat euch erwählt und euch in der Religion keine Bedrängnis auferlegt, dem Glaubensbekenntnis eures Vaters Ibrahim: Er hat euch Muslime genannt, zuvor und (nunmehr) in diesem (Qur'an), damit der Gesandte Zeuge über euch sei und ihr Zeugen über die Menschen seid. So verrichtet das Gebet, entrichtet die Abgabe und haltet an Allah fest. Er ist euer Schutzherr. Wie trefflich ist doch der Schutzherr, und wie trefflich ist der Helfer!"
 }
 ],
 "23": [
@@ -13434,7 +13434,7 @@ window.SURATEXT = {
 {
 "n": 5,
 "a": "وَٱلَّذِينَ هُمْ لِفُرُوجِهِمْ حَٰفِظُونَ",
-"d": "und denjenigen, die ihre Scham hüten,"
+"d": "und diejenigen, die ihre Scham hüten,"
 },
 {
 "n": 6,
@@ -13449,7 +13449,7 @@ window.SURATEXT = {
 {
 "n": 8,
 "a": "وَٱلَّذِينَ هُمْ لِأَمَٰنَٰتِهِمْ وَعَهْدِهِمْ رَٰعُونَ",
-"d": "und denjenigen, die auf die ihnen anvertrauten Güter und ihre Verpflichtung achtgeben,"
+"d": "und diejenigen, die auf die ihnen anvertrauten Güter und ihre Verpflichtung achtgeben,"
 },
 {
 "n": 9,
@@ -13499,7 +13499,7 @@ window.SURATEXT = {
 {
 "n": 18,
 "a": "وَأَنزَلْنَا مِنَ ٱلسَّمَآءِ مَآءًۢ بِقَدَرٍۢ فَأَسْكَنَّٰهُ فِى ٱلْأَرْضِ ۖ وَإِنَّا عَلَىٰ ذَهَابٍۭ بِهِۦ لَقَٰدِرُونَ",
-"d": "Und Wir lassen vom Himmel Wasser in (bestimmtem) Maß herabkommen und lassen es sich dann in der Erde aufhalten. Und Wir habe'n fürwahr die Macht, es (wieder) wegzunehmen."
+"d": "Und Wir lassen vom Himmel Wasser in (bestimmtem) Maß herabkommen und lassen es sich dann in der Erde aufhalten. Und Wir haben fürwahr die Macht, es (wieder) wegzunehmen."
 },
 {
 "n": 19,
@@ -13834,7 +13834,7 @@ window.SURATEXT = {
 {
 "n": 85,
 "a": "سَيَقُولُونَ لِلَّهِ ۚ قُلْ أَفَلَا تَذَكَّرُونَ",
-"d": "Sie werden sagen: \"(Alles) gehört Allah.\" Bedenkt ihr denn nicht?"
+"d": "Sie werden sagen: \"(Alles) gehört Allah.\" Sag: \"Bedenkt ihr denn nicht?\""
 },
 {
 "n": 86,
@@ -13854,7 +13854,7 @@ window.SURATEXT = {
 {
 "n": 89,
 "a": "سَيَقُولُونَ لِلَّهِ ۚ قُلْ فَأَنَّىٰ تُسْحَرُونَ",
-"d": "Sie werden sagen: \"(Alles) gehört Allah.\" Wieso seid ihr denn einem Zauber verfallen?"
+"d": "Sie werden sagen: \"(Alles) gehört Allah.\" Sag: \"Wieso seid ihr denn einem Zauber verfallen?\""
 },
 {
 "n": 90,
@@ -13914,7 +13914,7 @@ window.SURATEXT = {
 {
 "n": 101,
 "a": "فَإِذَا نُفِخَ فِى ٱلصُّورِ فَلَآ أَنسَابَ بَيْنَهُمْ يَوْمَئِذٍۢ وَلَا يَتَسَآءَلُونَ",
-"d": "Wenn dann ins Horn geblasen wird, dann wird es zwischen ihnen keine Verwandt schaft mehr geben an jenem Tag, und sie fragen sich nicht mehr gegenseitig."
+"d": "Wenn dann ins Horn geblasen wird, dann wird es zwischen ihnen keine Verwandtschaft mehr geben an jenem Tag, und sie fragen sich nicht mehr gegenseitig."
 },
 {
 "n": 102,
@@ -13954,7 +13954,7 @@ window.SURATEXT = {
 {
 "n": 109,
 "a": "إِنَّهُۥ كَانَ فَرِيقٌۭ مِّنْ عِبَادِى يَقُولُونَ رَبَّنَآ ءَامَنَّا فَٱغْفِرْ لَنَا وَٱرْحَمْنَا وَأَنتَ خَيْرُ ٱلرَّٰحِمِينَ",
-"d": "Gewiß, eine Gruppe von Meinen Dienern pflegte zu sagen: .Unser Herr, wir glauben, so vergib uns und erbarme Dich unser, denn Du bist der Beste der Barmherzigen.'"
+"d": "Gewiß, eine Gruppe von Meinen Dienern pflegte zu sagen: ,Unser Herr, wir glauben, so vergib uns und erbarme Dich unser, denn Du bist der Beste der Barmherzigen.'"
 },
 {
 "n": 110,
@@ -14166,7 +14166,7 @@ window.SURATEXT = {
 {
 "n": 33,
 "a": "وَلْيَسْتَعْفِفِ ٱلَّذِينَ لَا يَجِدُونَ نِكَاحًا حَتَّىٰ يُغْنِيَهُمُ ٱللَّهُ مِن فَضْلِهِۦ ۗ وَٱلَّذِينَ يَبْتَغُونَ ٱلْكِتَٰبَ مِمَّا مَلَكَتْ أَيْمَٰنُكُمْ فَكَاتِبُوهُمْ إِنْ عَلِمْتُمْ فِيهِمْ خَيْرًۭا ۖ وَءَاتُوهُم مِّن مَّالِ ٱللَّهِ ٱلَّذِىٓ ءَاتَىٰكُمْ ۚ وَلَا تُكْرِهُوا۟ فَتَيَٰتِكُمْ عَلَى ٱلْبِغَآءِ إِنْ أَرَدْنَ تَحَصُّنًۭا لِّتَبْتَغُوا۟ عَرَضَ ٱلْحَيَوٰةِ ٱلدُّنْيَا ۚ وَمَن يُكْرِههُّنَّ فَإِنَّ ٱللَّهَ مِنۢ بَعْدِ إِكْرَٰهِهِنَّ غَفُورٌۭ رَّحِيمٌۭ",
-"d": "Diejenigen, die keine (Möglichkeit zum) Heirat(en) finden, sollen keusch bleiben, bis Allah sie durch Seine Huld reich macht. Und denjenigen von denen, die eure rechte Hand besitzt, die einen Freibrief begehren, sollt ihr einen Freibrief ausstellen, wenn ihr an ihnen etwas Gutes wißt. Und gebt ihnen (etwas) vom Besitz Allahs, den Er euch gegeben hat. Und zwingt nicht eure Sklavinnen, wo sie ehrbar sein wollen, zur Hurerei im Trachten nach den Glücksgütern des diesseitigen Le bens. Wenn aber einer sie dazu zwingt, so ist Allah, nachdem sie gezwungen wor den sind, Allvergebend und Barmherzig."
+"d": "Diejenigen, die keine (Möglichkeit zum) Heirat(en) finden, sollen keusch bleiben, bis Allah sie durch Seine Huld reich macht. Und denjenigen von denen, die eure rechte Hand besitzt, die einen Freibrief begehren, sollt ihr einen Freibrief ausstellen, wenn ihr an ihnen etwas Gutes wißt. Und gebt ihnen (etwas) vom Besitz Allahs, den Er euch gegeben hat. Und zwingt nicht eure Sklavinnen, wo sie ehrbar sein wollen, zur Hurerei im Trachten nach den Glücksgütern des diesseitigen Lebens. Wenn aber einer sie dazu zwingt, so ist Allah, nachdem sie gezwungen worden sind, Allvergebend und Barmherzig."
 },
 {
 "n": 34,
@@ -14186,7 +14186,7 @@ window.SURATEXT = {
 {
 "n": 37,
 "a": "رِجَالٌۭ لَّا تُلْهِيهِمْ تِجَٰرَةٌۭ وَلَا بَيْعٌ عَن ذِكْرِ ٱللَّهِ وَإِقَامِ ٱلصَّلَوٰةِ وَإِيتَآءِ ٱلزَّكَوٰةِ ۙ يَخَافُونَ يَوْمًۭا تَتَقَلَّبُ فِيهِ ٱلْقُلُوبُ وَٱلْأَبْصَٰرُ",
-"d": "Männer, die weder Handel noch Kaufgeschäft ablenken vom Gedenken Allahs, von der Verrichtung des Gebets und der Entrichtung der Abgabe', die einen Tag fürch ten, an dem Herzen und Augenlicht umgekehrt werden,"
+"d": "Männer, die weder Handel noch Kaufgeschäft ablenken vom Gedenken Allahs, von der Verrichtung des Gebets und der Entrichtung der Abgabe', die einen Tag fürchten, an dem Herzen und Augenlicht umgekehrt werden,"
 },
 {
 "n": 38,
@@ -14296,7 +14296,7 @@ window.SURATEXT = {
 {
 "n": 59,
 "a": "وَإِذَا بَلَغَ ٱلْأَطْفَٰلُ مِنكُمُ ٱلْحُلُمَ فَلْيَسْتَـْٔذِنُوا۟ كَمَا ٱسْتَـْٔذَنَ ٱلَّذِينَ مِن قَبْلِهِمْ ۚ كَذَٰلِكَ يُبَيِّنُ ٱللَّهُ لَكُمْ ءَايَٰتِهِۦ ۗ وَٱللَّهُ عَلِيمٌ حَكِيمٌۭ",
-"d": "Und wenn die Kinder unter euch die Geschlechtsreife erreicht haben, dann sollen sie um Erlaubnis bitten, wie diejenigen um Erlaubnis gebeten haben, die vor ihnen waren. So macht Allah euch Seine Zeichen klar. Und Allah ist Allwissend und All weise."
+"d": "Und wenn die Kinder unter euch die Geschlechtsreife erreicht haben, dann sollen sie um Erlaubnis bitten, wie diejenigen um Erlaubnis gebeten haben, die vor ihnen waren. So macht Allah euch Seine Zeichen klar. Und Allah ist Allwissend und Allweise."
 },
 {
 "n": 60,
@@ -14311,7 +14311,7 @@ window.SURATEXT = {
 {
 "n": 62,
 "a": "إِنَّمَا ٱلْمُؤْمِنُونَ ٱلَّذِينَ ءَامَنُوا۟ بِٱللَّهِ وَرَسُولِهِۦ وَإِذَا كَانُوا۟ مَعَهُۥ عَلَىٰٓ أَمْرٍۢ جَامِعٍۢ لَّمْ يَذْهَبُوا۟ حَتَّىٰ يَسْتَـْٔذِنُوهُ ۚ إِنَّ ٱلَّذِينَ يَسْتَـْٔذِنُونَكَ أُو۟لَٰٓئِكَ ٱلَّذِينَ يُؤْمِنُونَ بِٱللَّهِ وَرَسُولِهِۦ ۚ فَإِذَا ٱسْتَـْٔذَنُوكَ لِبَعْضِ شَأْنِهِمْ فَأْذَن لِّمَن شِئْتَ مِنْهُمْ وَٱسْتَغْفِرْ لَهُمُ ٱللَّهَ ۚ إِنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌۭ",
-"d": "Die (wahren) Gläubigen sind ja diejenigen, die an Allah und Seinen Gesandten glauben und, wenn sie bei ihm in einer für alle wichtigen Angelegenheit ver sammelt sind, nicht eher weggehen, als bis sie ihn um Erlaubnis gebeten haben. Diejenigen, die dich um Erlaubnis bitten, das sind diejenigen, die an Allah und Seinen Gesandten glauben. Wenn sie dich nun wegen manch eines eigenen Anliegens um Erlaubnis bitten, so gib Erlaubnis, wem von ihnen du willst. Und bitte Allah um Vergebung für sie, denn gewiß, Allah ist Allvergebend und Barmherzig."
+"d": "Die (wahren) Gläubigen sind ja diejenigen, die an Allah und Seinen Gesandten glauben und, wenn sie bei ihm in einer für alle wichtigen Angelegenheit versammelt sind, nicht eher weggehen, als bis sie ihn um Erlaubnis gebeten haben. Diejenigen, die dich um Erlaubnis bitten, das sind diejenigen, die an Allah und Seinen Gesandten glauben. Wenn sie dich nun wegen manch eines eigenen Anliegens um Erlaubnis bitten, so gib Erlaubnis, wem von ihnen du willst. Und bitte Allah um Vergebung für sie, denn gewiß, Allah ist Allvergebend und Barmherzig."
 },
 {
 "n": 63,
@@ -14338,7 +14338,7 @@ window.SURATEXT = {
 {
 "n": 3,
 "a": "وَٱتَّخَذُوا۟ مِن دُونِهِۦٓ ءَالِهَةًۭ لَّا يَخْلُقُونَ شَيْـًۭٔا وَهُمْ يُخْلَقُونَ وَلَا يَمْلِكُونَ لِأَنفُسِهِمْ ضَرًّۭا وَلَا نَفْعًۭا وَلَا يَمْلِكُونَ مَوْتًۭا وَلَا حَيَوٰةًۭ وَلَا نُشُورًۭا",
-"d": "Und sie haben sich außer Ihm Götter genommen, die nichts erschaffen, während sie (selbst) erschaffen werden, und die sich selbst weder Schaden noch Nutzen zu bringen vermögen und die weder über Tod noch über Leben noch über Auferstehung verfugen."
+"d": "Und sie haben sich außer Ihm Götter genommen, die nichts erschaffen, während sie (selbst) erschaffen werden, und die sich selbst weder Schaden noch Nutzen zu bringen vermögen und die weder über Tod noch über Leben noch über Auferstehung verfügen."
 },
 {
 "n": 4,
@@ -14393,7 +14393,7 @@ window.SURATEXT = {
 {
 "n": 14,
 "a": "لَّا تَدْعُوا۟ ٱلْيَوْمَ ثُبُورًۭا وَٰحِدًۭا وَٱدْعُوا۟ ثُبُورًۭا كَثِيرًۭا",
-"d": "\"Ruft heute nicht nach (nur) einer einzigen Vernichtung, sondern ruft nach vielen Vernichtungen!1\""
+"d": "\"Ruft heute nicht nach (nur) einer einzigen Vernichtung, sondern ruft nach vielen Vernichtungen!\""
 },
 {
 "n": 15,
@@ -14413,7 +14413,7 @@ window.SURATEXT = {
 {
 "n": 18,
 "a": "قَالُوا۟ سُبْحَٰنَكَ مَا كَانَ يَنۢبَغِى لَنَآ أَن نَّتَّخِذَ مِن دُونِكَ مِنْ أَوْلِيَآءَ وَلَٰكِن مَّتَّعْتَهُمْ وَءَابَآءَهُمْ حَتَّىٰ نَسُوا۟ ٱلذِّكْرَ وَكَانُوا۟ قَوْمًۢا بُورًۭا",
-"d": "Sie werden sagen: \"Preis sei Dir! Es ziemte uns nicht, uns anstatt Deiner (andere) Sc,hutzherren zu nehmen. Aber Du ließt sie und ihre Väter genießen, bis sie die Ermahnung vergaßen und zu einem Volk des Niedergangs wurden.\""
+"d": "Sie werden sagen: \"Preis sei Dir! Es ziemte uns nicht, uns anstatt Deiner (andere) Schutzherren zu nehmen. Aber Du ließt sie und ihre Väter genießen, bis sie die Ermahnung vergaßen und zu einem Volk des Niedergangs wurden.\""
 },
 {
 "n": 19,
@@ -14688,7 +14688,7 @@ window.SURATEXT = {
 {
 "n": 73,
 "a": "وَٱلَّذِينَ إِذَا ذُكِّرُوا۟ بِـَٔايَٰتِ رَبِّهِمْ لَمْ يَخِرُّوا۟ عَلَيْهَا صُمًّۭا وَعُمْيَانًۭا",
-"d": "Und diejenigen, die, wenn sie mit den Zeichen ihres Herrn ermahnt werden, ihnen gegenüber nicht taub und blind niederfallen ."
+"d": "Und diejenigen, die, wenn sie mit den Zeichen ihres Herrn ermahnt werden, ihnen gegenüber nicht taub und blind niederfallen."
 },
 {
 "n": 74,
@@ -14708,7 +14708,7 @@ window.SURATEXT = {
 {
 "n": 77,
 "a": "قُلْ مَا يَعْبَؤُا۟ بِكُمْ رَبِّى لَوْلَا دُعَآؤُكُمْ ۖ فَقَدْ كَذَّبْتُمْ فَسَوْفَ يَكُونُ لِزَامًۢا",
-"d": "Sag: Mein Herr kümmerte Sich nicht um euch, wenn nicht euer Bittgebet (zu Ihm) wäre. Ihr habt doch (alles) für Lüge erklärt, und so wird (eure Strafe hierfür) un abwendbar sein."
+"d": "Sag: Mein Herr kümmerte Sich nicht um euch, wenn nicht euer Bittgebet (zu Ihm) wäre. Ihr habt doch (alles) für Lüge erklärt, und so wird (eure Strafe hierfür) unabwendbar sein."
 }
 ],
 "26": [
@@ -14820,7 +14820,7 @@ window.SURATEXT = {
 {
 "n": 22,
 "a": "وَتِلْكَ نِعْمَةٌۭ تَمُنُّهَا عَلَىَّ أَنْ عَبَّدتَّ بَنِىٓ إِسْرَٰٓءِيلَ",
-"d": "Ist das (etwa) eine Gunst, die du mir vorhältst, daß du die Kinder lsra'ils geknechtet hast?\""
+"d": "Ist das (etwa) eine Gunst, die du mir vorhältst, daß du die Kinder Isra'ils geknechtet hast?\""
 },
 {
 "n": 23,
@@ -14955,7 +14955,7 @@ window.SURATEXT = {
 {
 "n": 49,
 "a": "قَالَ ءَامَنتُمْ لَهُۥ قَبْلَ أَنْ ءَاذَنَ لَكُمْ ۖ إِنَّهُۥ لَكَبِيرُكُمُ ٱلَّذِى عَلَّمَكُمُ ٱلسِّحْرَ فَلَسَوْفَ تَعْلَمُونَ ۚ لَأُقَطِّعَنَّ أَيْدِيَكُمْ وَأَرْجُلَكُم مِّنْ خِلَٰفٍۢ وَلَأُصَلِّبَنَّكُمْ أَجْمَعِينَ",
-"d": "Er (Fir'aun) sagte: \"Ihr glaubt ihm, bevor ich es euch erlaube? Er ist wahrlich euer Ältester, der euch die Zauberei gelehrt hat. Ihr werdet (es) wahrlich erfahren. Ganz gewiß werde ich eure Hände und eure Füße wechselseitig abhacken und euch al lesamt ganz gewiß kreuzigen (lassen).\""
+"d": "Er (Fir'aun) sagte: \"Ihr glaubt ihm, bevor ich es euch erlaube? Er ist wahrlich euer Ältester, der euch die Zauberei gelehrt hat. Ihr werdet (es) wahrlich erfahren. Ganz gewiß werde ich eure Hände und eure Füße wechselseitig abhacken und euch allesamt ganz gewiß kreuzigen (lassen).\""
 },
 {
 "n": 50,
@@ -15005,7 +15005,7 @@ window.SURATEXT = {
 {
 "n": 59,
 "a": "كَذَٰلِكَ وَأَوْرَثْنَٰهَا بَنِىٓ إِسْرَٰٓءِيلَ",
-"d": "So war es. Und Wir gaben sie den Kindern lsra'ils zum Erbe."
+"d": "So war es. Und Wir gaben sie den Kindern Isra'ils zum Erbe."
 },
 {
 "n": 60,
@@ -15025,7 +15025,7 @@ window.SURATEXT = {
 {
 "n": 63,
 "a": "فَأَوْحَيْنَآ إِلَىٰ مُوسَىٰٓ أَنِ ٱضْرِب بِّعَصَاكَ ٱلْبَحْرَ ۖ فَٱنفَلَقَ فَكَانَ كُلُّ فِرْقٍۢ كَٱلطَّوْدِ ٱلْعَظِيمِ",
-"d": "Da gaben Wir Musa ein: \"Schlag mit deinem Stock auf das Meer.\""
+"d": "Da gaben Wir Musa ein: \"Schlag mit deinem Stock auf das Meer.\" So spaltete es sich, und jeder Teil war wie ein gewaltiger Berg."
 },
 {
 "n": 64,
@@ -15045,7 +15045,7 @@ window.SURATEXT = {
 {
 "n": 67,
 "a": "إِنَّ فِى ذَٰلِكَ لَءَايَةًۭ ۖ وَمَا كَانَ أَكْثَرُهُم مُّؤْمِنِينَ",
-"d": "Darin ist wahrlich ein Zeichen, doch die meisten von ihnen sind nicht gläubig."
+"d": "Darin ist wahrlich ein Zeichen, doch sind die meisten von ihnen nicht gläubig."
 },
 {
 "n": 68,
@@ -15250,7 +15250,7 @@ window.SURATEXT = {
 {
 "n": 108,
 "a": "فَٱتَّقُوا۟ ٱللَّهَ وَأَطِيعُونِ",
-"d": "So furchtet Allah und gehorcht mir."
+"d": "So fürchtet Allah und gehorcht mir."
 },
 {
 "n": 109,
@@ -15495,7 +15495,7 @@ window.SURATEXT = {
 {
 "n": 157,
 "a": "فَعَقَرُوهَا فَأَصْبَحُوا۟ نَٰدِمِينَ",
-"d": "Aber sie schnitten ihr die Sehnen durch . So wurden sie zu Leuten, die Reue empfinden."
+"d": "Aber sie schnitten ihr die Sehnen durch. So wurden sie zu Leuten, die Reue empfinden."
 },
 {
 "n": 158,
@@ -15630,7 +15630,7 @@ window.SURATEXT = {
 {
 "n": 184,
 "a": "وَٱتَّقُوا۟ ٱلَّذِى خَلَقَكُمْ وَٱلْجِبِلَّةَ ٱلْأَوَّلِينَ",
-"d": "Und furchtet Denjenigen, Der euch und die früheren Geschöpfe erschaffen hat.\""
+"d": "Und fürchtet Denjenigen, Der euch und die früheren Geschöpfe erschaffen hat.\""
 },
 {
 "n": 185,
@@ -16057,7 +16057,7 @@ window.SURATEXT = {
 {
 "n": 42,
 "a": "فَلَمَّا جَآءَتْ قِيلَ أَهَٰكَذَا عَرْشُكِ ۖ قَالَتْ كَأَنَّهُۥ هُوَ ۚ وَأُوتِينَا ٱلْعِلْمَ مِن قَبْلِهَا وَكُنَّا مُسْلِمِينَ",
-"d": "Als sie kam, wurde (zu ihr) gesagt: \"Ist dein Thron so (wie dieser hier)?\" Sie sagte: \"Es ist so, als ob er es sei.8\" (Sulaiman sagte:) \"Und uns wurde schon davor das Wissen gegeben, und wir waren (Allah) ergeben.\""
+"d": "Als sie kam, wurde (zu ihr) gesagt: \"Ist dein Thron so (wie dieser hier)?\" Sie sagte: \"Es ist so, als ob er es sei.\" (Sulaiman sagte:) \"Und uns wurde schon davor das Wissen gegeben, und wir waren (Allah) ergeben.\""
 },
 {
 "n": 43,
@@ -16137,7 +16137,7 @@ window.SURATEXT = {
 {
 "n": 58,
 "a": "وَأَمْطَرْنَا عَلَيْهِم مَّطَرًۭا ۖ فَسَآءَ مَطَرُ ٱلْمُنذَرِينَ",
-"d": "Und Wir ließen einen Regen auf sie niedergehen; wie böse war der Regen der Ge warnten!"
+"d": "Und Wir ließen einen Regen auf sie niedergehen; wie böse war der Regen der Gewarnten!"
 },
 {
 "n": 59,
@@ -16484,7 +16484,7 @@ window.SURATEXT = {
 {
 "n": 34,
 "a": "وَأَخِى هَٰرُونُ هُوَ أَفْصَحُ مِنِّى لِسَانًۭا فَأَرْسِلْهُ مَعِىَ رِدْءًۭا يُصَدِّقُنِىٓ ۖ إِنِّىٓ أَخَافُ أَن يُكَذِّبُونِ",
-"d": "Auch hat mein Bruder Harun eine redegewandtere Zunge. So sende ihn mit mir zur Unterstützung, mich zu bestätigen, denn ich furchte, daß sie mich der Lüge bezichtigen.\""
+"d": "Auch hat mein Bruder Harun eine redegewandtere Zunge. So sende ihn mit mir zur Unterstützung, mich zu bestätigen, denn ich fürchte, daß sie mich der Lüge bezichtigen.\""
 },
 {
 "n": 35,
@@ -16539,12 +16539,12 @@ window.SURATEXT = {
 {
 "n": 45,
 "a": "وَلَٰكِنَّآ أَنشَأْنَا قُرُونًۭا فَتَطَاوَلَ عَلَيْهِمُ ٱلْعُمُرُ ۚ وَمَا كُنتَ ثَاوِيًۭا فِىٓ أَهْلِ مَدْيَنَ تَتْلُوا۟ عَلَيْهِمْ ءَايَٰتِنَا وَلَٰكِنَّا كُنَّا مُرْسِلِينَ",
-"d": "Wir aber ließen Geschlechter entstehen, und es war ihnen ein langes Leben beschieden. Und du hattest dich nicht unter den Leuten von Madyan niederge lassen, um ihnen Unsere Zeichen zu verlesen. Wir aber entsandten immer wieder (Propheten)."
+"d": "Wir aber ließen Geschlechter entstehen, und es war ihnen ein langes Leben beschieden. Und du hattest dich nicht unter den Leuten von Madyan niedergelassen, um ihnen Unsere Zeichen zu verlesen. Wir aber entsandten immer wieder (Propheten)."
 },
 {
 "n": 46,
 "a": "وَمَا كُنتَ بِجَانِبِ ٱلطُّورِ إِذْ نَادَيْنَا وَلَٰكِن رَّحْمَةًۭ مِّن رَّبِّكَ لِتُنذِرَ قَوْمًۭا مَّآ أَتَىٰهُم مِّن نَّذِيرٍۢ مِّن قَبْلِكَ لَعَلَّهُمْ يَتَذَكَّرُونَ",
-"d": "Und du warst nicht auf der Seite des Berges, als Wir zuriefen. Aber (die Offenbarung ist) als Barmherzigkeit von deinem Herrn (zu dir gekommen), damit du Leute warnst, zu denen noch kein Warner vor dir gekommen ist, auf daß sie be denken mögen."
+"d": "Und du warst nicht auf der Seite des Berges, als Wir zuriefen. Aber (die Offenbarung ist) als Barmherzigkeit von deinem Herrn (zu dir gekommen), damit du Leute warnst, zu denen noch kein Warner vor dir gekommen ist, auf daß sie bedenken mögen."
 },
 {
 "n": 47,
@@ -16624,7 +16624,7 @@ window.SURATEXT = {
 {
 "n": 62,
 "a": "وَيَوْمَ يُنَادِيهِمْ فَيَقُولُ أَيْنَ شُرَكَآءِىَ ٱلَّذِينَ كُنتُمْ تَزْعُمُونَ",
-"d": "Und am Tag, da Er ihnen zuruft und sagt: \"Wo sind (nun) Meine Teilhaber, die ihr stets angegeben habt?\""
+"d": "Und am Tag, da Er ihnen zurufen wird und dann sagt: \"Wo sind denn Meine Teilhaber, die ihr stets angegeben habt?\""
 },
 {
 "n": 63,
@@ -16841,7 +16841,7 @@ window.SURATEXT = {
 {
 "n": 17,
 "a": "إِنَّمَا تَعْبُدُونَ مِن دُونِ ٱللَّهِ أَوْثَٰنًۭا وَتَخْلُقُونَ إِفْكًا ۚ إِنَّ ٱلَّذِينَ تَعْبُدُونَ مِن دُونِ ٱللَّهِ لَا يَمْلِكُونَ لَكُمْ رِزْقًۭا فَٱبْتَغُوا۟ عِندَ ٱللَّهِ ٱلرِّزْقَ وَٱعْبُدُوهُ وَٱشْكُرُوا۟ لَهُۥٓ ۖ إِلَيْهِ تُرْجَعُونَ",
-"d": "Ihr dient anstatt Allahs nur Götzen und schafft (dabei nur) ungeheuerliche Lüge. Gewiß, diejenigen, denen ihr anstatt Allahs dient, vermögen euch nicht zu versor gen. Sucht darum bei Allah die Versorgung und dient Ihm und dankt Ihm. Zu Ihm werdet ihr zurückgebracht."
+"d": "Ihr dient anstatt Allahs nur Götzen und schafft (dabei nur) ungeheuerliche Lüge. Gewiß, diejenigen, denen ihr anstatt Allahs dient, vermögen euch nicht zu versorgen. Sucht darum bei Allah die Versorgung und dient Ihm und dankt Ihm. Zu Ihm werdet ihr zurückgebracht."
 },
 {
 "n": 18,
@@ -17006,7 +17006,7 @@ window.SURATEXT = {
 {
 "n": 50,
 "a": "وَقَالُوا۟ لَوْلَآ أُنزِلَ عَلَيْهِ ءَايَٰتٌۭ مِّن رَّبِّهِۦ ۖ قُلْ إِنَّمَا ٱلْءَايَٰتُ عِندَ ٱللَّهِ وَإِنَّمَآ أَنَا۠ نَذِيرٌۭ مُّبِينٌ",
-"d": "Und sie sagen: \"Wenn doch Zeichen von seinem Herrn auf ihn herabgesandt würden!\" Sag: Über die Zeichen verfügt (allein) Allah . Und ich bin nur ein deutlicher Warner."
+"d": "Und sie sagen: \"Wenn doch Zeichen von seinem Herrn auf ihn herabgesandt würden!\" Sag: Über die Zeichen verfügt (allein) Allah. Und ich bin nur ein deutlicher Warner."
 },
 {
 "n": 51,
@@ -17071,7 +17071,7 @@ window.SURATEXT = {
 {
 "n": 63,
 "a": "وَلَئِن سَأَلْتَهُم مَّن نَّزَّلَ مِنَ ٱلسَّمَآءِ مَآءًۭ فَأَحْيَا بِهِ ٱلْأَرْضَ مِنۢ بَعْدِ مَوْتِهَا لَيَقُولُنَّ ٱللَّهُ ۚ قُلِ ٱلْحَمْدُ لِلَّهِ ۚ بَلْ أَكْثَرُهُمْ لَا يَعْقِلُونَ",
-"d": "Und wenn du sie fragst, wer vom Himmel Wasser herabkommen läßt und dann damit die Erde nach ihrem Tod wieder lebendig macht, sagen sie ganz gewiß: \"Allah.\" Sag: (Alles) Lob gehört Allah! Aber nein! Die meisten von ihnen be greifen nicht."
+"d": "Und wenn du sie fragst, wer vom Himmel Wasser herabkommen läßt und dann damit die Erde nach ihrem Tod wieder lebendig macht, sagen sie ganz gewiß: \"Allah.\" Sag: (Alles) Lob gehört Allah! Aber nein! Die meisten von ihnen begreifen nicht."
 },
 {
 "n": 64,
@@ -17183,7 +17183,7 @@ window.SURATEXT = {
 {
 "n": 16,
 "a": "وَأَمَّا ٱلَّذِينَ كَفَرُوا۟ وَكَذَّبُوا۟ بِـَٔايَٰتِنَا وَلِقَآئِ ٱلْءَاخِرَةِ فَأُو۟لَٰٓئِكَ فِى ٱلْعَذَابِ مُحْضَرُونَ",
-"d": "Was aber diejenigen angeht, die ungläubig waren und Unsere Zeichen und die Begegnung mit dem Jenseits für Lüge erklärt haben, sie werden zur Strafe vorge führt werden."
+"d": "Was aber diejenigen angeht, die ungläubig waren und Unsere Zeichen und die Begegnung mit dem Jenseits für Lüge erklärt haben, sie werden zur Strafe vorgeführt werden."
 },
 {
 "n": 17,
@@ -17213,7 +17213,7 @@ window.SURATEXT = {
 {
 "n": 22,
 "a": "وَمِنْ ءَايَٰتِهِۦ خَلْقُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ وَٱخْتِلَٰفُ أَلْسِنَتِكُمْ وَأَلْوَٰنِكُمْ ۚ إِنَّ فِى ذَٰلِكَ لَءَايَٰتٍۢ لِّلْعَٰلِمِينَ",
-"d": "Und zu Seinen Zeichen gehört die Erschaffung der Himmel und der Erde und (auch) die Verschiedenheit eurer Sprachen und Farben. Darin sind wahrlich Zei chen für die Wissenden."
+"d": "Und zu Seinen Zeichen gehört die Erschaffung der Himmel und der Erde und (auch) die Verschiedenheit eurer Sprachen und Farben. Darin sind wahrlich Zeichen für die Wissenden."
 },
 {
 "n": 23,
@@ -17253,7 +17253,7 @@ window.SURATEXT = {
 {
 "n": 30,
 "a": "فَأَقِمْ وَجْهَكَ لِلدِّينِ حَنِيفًۭا ۚ فِطْرَتَ ٱللَّهِ ٱلَّتِى فَطَرَ ٱلنَّاسَ عَلَيْهَا ۚ لَا تَبْدِيلَ لِخَلْقِ ٱللَّهِ ۚ ذَٰلِكَ ٱلدِّينُ ٱلْقَيِّمُ وَلَٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يَعْلَمُونَ",
-"d": "So richte dein Gesicht aufrichtig zur Religion hin als Anhänger des rechten Glaubens, - (gemäß) der natürlichen Anlage Allahs, in der Er die Menschen er schaffen hat. Keine Abänderung gibt es für die Schöpfung Allahs. Das ist die richtige Religion. Aber die meisten Menschen wissen nicht."
+"d": "So richte dein Gesicht aufrichtig zur Religion hin als Anhänger des rechten Glaubens, - (gemäß) der natürlichen Anlage Allahs, in der Er die Menschen erschaffen hat. Keine Abänderung gibt es für die Schöpfung Allahs. Das ist die richtige Religion. Aber die meisten Menschen wissen nicht."
 },
 {
 "n": 31,
@@ -17318,7 +17318,7 @@ window.SURATEXT = {
 {
 "n": 43,
 "a": "فَأَقِمْ وَجْهَكَ لِلدِّينِ ٱلْقَيِّمِ مِن قَبْلِ أَن يَأْتِىَ يَوْمٌۭ لَّا مَرَدَّ لَهُۥ مِنَ ٱللَّهِ ۖ يَوْمَئِذٍۢ يَصَّدَّعُونَ",
-"d": "So richte dein Gesicht aufrichtig zur richtigen Religion hin, bevor von Allah ein Tag kommt, der nicht zurückgewiesen wird"
+"d": "So richte dein Gesicht aufrichtig zur richtigen Religion hin, bevor von Allah ein Tag kommt, der nicht zurückgewiesen wird. An jenem Tag werden sie sich (in Gruppen) spalten."
 },
 {
 "n": 44,
@@ -17470,7 +17470,7 @@ window.SURATEXT = {
 {
 "n": 13,
 "a": "وَإِذْ قَالَ لُقْمَٰنُ لِٱبْنِهِۦ وَهُوَ يَعِظُهُۥ يَٰبُنَىَّ لَا تُشْرِكْ بِٱللَّهِ ۖ إِنَّ ٱلشِّرْكَ لَظُلْمٌ عَظِيمٌۭ",
-"d": "Und (gedenke,) als Luqman zu seinem Sohn sagte, indem er ihn ermahnte: \"O mein lieber Sohn, geselle Allah nicht(s) bei, denn Götzendienst ist fürwahr ein gewal tiges Unrecht.\""
+"d": "Und (gedenke,) als Luqman zu seinem Sohn sagte, indem er ihn ermahnte: \"O mein lieber Sohn, geselle Allah nicht(s) bei, denn Götzendienst ist fürwahr ein gewaltiges Unrecht.\""
 },
 {
 "n": 14,
@@ -17480,7 +17480,7 @@ window.SURATEXT = {
 {
 "n": 15,
 "a": "وَإِن جَٰهَدَاكَ عَلَىٰٓ أَن تُشْرِكَ بِى مَا لَيْسَ لَكَ بِهِۦ عِلْمٌۭ فَلَا تُطِعْهُمَا ۖ وَصَاحِبْهُمَا فِى ٱلدُّنْيَا مَعْرُوفًۭا ۖ وَٱتَّبِعْ سَبِيلَ مَنْ أَنَابَ إِلَىَّ ۚ ثُمَّ إِلَىَّ مَرْجِعُكُمْ فَأُنَبِّئُكُم بِمَا كُنتُمْ تَعْمَلُونَ",
-"d": "Wenn sie sich aber darum bemühen, daß du Mir das beigesellst, wovon du kein Wissen hast, dann gehorche ihnen nicht, doch geh mit ihnen im Diesseits in rechtli cher Weise um. Und folge dem Weg dessen, der sich Mir reuig zuwendet. Zu Mir wird hierauf eure Rückkehr sein, da werde Ich euch kundtun, was ihr zu tun pflegtet."
+"d": "Wenn sie sich aber darum bemühen, daß du Mir das beigesellst, wovon du kein Wissen hast, dann gehorche ihnen nicht, doch geh mit ihnen im Diesseits in rechtlicher Weise um. Und folge dem Weg dessen, der sich Mir reuig zuwendet. Zu Mir wird hierauf eure Rückkehr sein, da werde Ich euch kundtun, was ihr zu tun pflegtet."
 },
 {
 "n": 16,
@@ -17490,7 +17490,7 @@ window.SURATEXT = {
 {
 "n": 17,
 "a": "يَٰبُنَىَّ أَقِمِ ٱلصَّلَوٰةَ وَأْمُرْ بِٱلْمَعْرُوفِ وَٱنْهَ عَنِ ٱلْمُنكَرِ وَٱصْبِرْ عَلَىٰ مَآ أَصَابَكَ ۖ إِنَّ ذَٰلِكَ مِنْ عَزْمِ ٱلْأُمُورِ",
-"d": "O mein lieber Sohn, verrichte das Gebet, gebiete das Rechte und verbiete das Verwerfliche und ertrage standhaft, was dich trifft. Gewiß, dies gehört zur Ent schlossenheit (in der Handhabung) der Angelegenheiten."
+"d": "O mein lieber Sohn, verrichte das Gebet, gebiete das Rechte und verbiete das Verwerfliche und ertrage standhaft, was dich trifft. Gewiß, dies gehört zur Entschlossenheit (in der Handhabung) der Angelegenheiten."
 },
 {
 "n": 18,
@@ -17592,7 +17592,7 @@ window.SURATEXT = {
 {
 "n": 3,
 "a": "أَمْ يَقُولُونَ ٱفْتَرَىٰهُ ۚ بَلْ هُوَ ٱلْحَقُّ مِن رَّبِّكَ لِتُنذِرَ قَوْمًۭا مَّآ أَتَىٰهُم مِّن نَّذِيرٍۢ مِّن قَبْلِكَ لَعَلَّهُمْ يَهْتَدُونَ",
-"d": "Oder sagen sie: \"Er hat es ersonnen\"? Nein! Vielmehr ist es die Wahrheit von deinem Herrn, damit du ein Volk warnst, zu denen noch kein Warner vor dir ge kommen ist, auf daß sie rechtgeleitet werden mögen."
+"d": "Oder sagen sie: \"Er hat es ersonnen\"? Nein! Vielmehr ist es die Wahrheit von deinem Herrn, damit du ein Volk warnst, zu denen noch kein Warner vor dir gekommen ist, auf daß sie rechtgeleitet werden mögen."
 },
 {
 "n": 4,
@@ -17677,7 +17677,7 @@ window.SURATEXT = {
 {
 "n": 20,
 "a": "وَأَمَّا ٱلَّذِينَ فَسَقُوا۟ فَمَأْوَىٰهُمُ ٱلنَّارُ ۖ كُلَّمَآ أَرَادُوٓا۟ أَن يَخْرُجُوا۟ مِنْهَآ أُعِيدُوا۟ فِيهَا وَقِيلَ لَهُمْ ذُوقُوا۟ عَذَابَ ٱلنَّارِ ٱلَّذِى كُنتُم بِهِۦ تُكَذِّبُونَ",
-"d": "Was aber diejenigen angeht, die freveln, so wird das (Höllen)feuer ihr Zufluchtsort sein. Jedesmal, wenn sie aus ihm herauskommen wollen, werden sie dahinein zu rückgebracht, und es wird zu ihnen gesagt: \"Kostet die Strafe des (Höllen)feuers, die ihr für Lüge zu erklären pflegtet.\""
+"d": "Was aber diejenigen angeht, die freveln, so wird das (Höllen)feuer ihr Zufluchtsort sein. Jedesmal, wenn sie aus ihm herauskommen wollen, werden sie dahinein zurückgebracht, und es wird zu ihnen gesagt: \"Kostet die Strafe des (Höllen)feuers, die ihr für Lüge zu erklären pflegtet.\""
 },
 {
 "n": 21,
@@ -17697,7 +17697,7 @@ window.SURATEXT = {
 {
 "n": 24,
 "a": "وَجَعَلْنَا مِنْهُمْ أَئِمَّةًۭ يَهْدُونَ بِأَمْرِنَا لَمَّا صَبَرُوا۟ ۖ وَكَانُوا۟ بِـَٔايَٰتِنَا يُوقِنُونَ",
-"d": "Und Wir bestellten unter ihnen Vorbilder, die (sie) nach Unserem Befehl leiteten, als sie sich standhaft gezeigt halten und von Unseren Zeichen überzeugt waren."
+"d": "Und Wir bestellten unter ihnen Vorbilder, die (sie) nach Unserem Befehl leiteten, als sie sich standhaft gezeigt hatten und von Unseren Zeichen überzeugt waren."
 },
 {
 "n": 25,
@@ -17734,7 +17734,7 @@ window.SURATEXT = {
 {
 "n": 1,
 "a": "يَٰٓأَيُّهَا ٱلنَّبِىُّ ٱتَّقِ ٱللَّهَ وَلَا تُطِعِ ٱلْكَٰفِرِينَ وَٱلْمُنَٰفِقِينَ ۗ إِنَّ ٱللَّهَ كَانَ عَلِيمًا حَكِيمًۭا",
-"d": "O Prophet, furchte Allah und gehorche nicht den Ungläubigen und den Heuchlern. Gewiß, Allah ist Allwissend und Allweise."
+"d": "O Prophet, fürchte Allah und gehorche nicht den Ungläubigen und den Heuchlern. Gewiß, Allah ist Allwissend und Allweise."
 },
 {
 "n": 2,
@@ -17804,7 +17804,7 @@ window.SURATEXT = {
 {
 "n": 15,
 "a": "وَلَقَدْ كَانُوا۟ عَٰهَدُوا۟ ٱللَّهَ مِن قَبْلُ لَا يُوَلُّونَ ٱلْأَدْبَٰرَ ۚ وَكَانَ عَهْدُ ٱللَّهِ مَسْـُٔولًۭا",
-"d": "Dabei hatten sie sich zuvor gegenüber Allah verpflichtet, sie würden nicht den Rücken kehren. Nach der (Erfüllung der) Verpflichtung gegenüber Allah wird ge fragt werden."
+"d": "Dabei hatten sie sich zuvor gegenüber Allah verpflichtet, sie würden nicht den Rücken kehren. Nach der (Erfüllung der) Verpflichtung gegenüber Allah wird gefragt werden."
 },
 {
 "n": 16,
@@ -17844,7 +17844,7 @@ window.SURATEXT = {
 {
 "n": 23,
 "a": "مِّنَ ٱلْمُؤْمِنِينَ رِجَالٌۭ صَدَقُوا۟ مَا عَٰهَدُوا۟ ٱللَّهَ عَلَيْهِ ۖ فَمِنْهُم مَّن قَضَىٰ نَحْبَهُۥ وَمِنْهُم مَّن يَنتَظِرُ ۖ وَمَا بَدَّلُوا۟ تَبْدِيلًۭا",
-"d": "Unter den Gläubigen gibt es Männer, die das wahr gemacht haben, wozu sie sich Allah gegenüber verpflichteten. Unter ihnen gibt es manche, die ihr Gelübde er füllt haben; und unter ihnen gibt es manche, die noch warten (müssen). Und sie haben keine Änderung vorgenommen;"
+"d": "Unter den Gläubigen gibt es Männer, die das wahr gemacht haben, wozu sie sich Allah gegenüber verpflichteten. Unter ihnen gibt es manche, die ihr Gelübde erfüllt haben; und unter ihnen gibt es manche, die noch warten (müssen). Und sie haben keine Änderung vorgenommen;"
 },
 {
 "n": 24,
@@ -17904,7 +17904,7 @@ window.SURATEXT = {
 {
 "n": 35,
 "a": "إِنَّ ٱلْمُسْلِمِينَ وَٱلْمُسْلِمَٰتِ وَٱلْمُؤْمِنِينَ وَٱلْمُؤْمِنَٰتِ وَٱلْقَٰنِتِينَ وَٱلْقَٰنِتَٰتِ وَٱلصَّٰدِقِينَ وَٱلصَّٰدِقَٰتِ وَٱلصَّٰبِرِينَ وَٱلصَّٰبِرَٰتِ وَٱلْخَٰشِعِينَ وَٱلْخَٰشِعَٰتِ وَٱلْمُتَصَدِّقِينَ وَٱلْمُتَصَدِّقَٰتِ وَٱلصَّٰٓئِمِينَ وَٱلصَّٰٓئِمَٰتِ وَٱلْحَٰفِظِينَ فُرُوجَهُمْ وَٱلْحَٰفِظَٰتِ وَٱلذَّٰكِرِينَ ٱللَّهَ كَثِيرًۭا وَٱلذَّٰكِرَٰتِ أَعَدَّ ٱللَّهُ لَهُم مَّغْفِرَةًۭ وَأَجْرًا عَظِيمًۭا",
-"d": "Gewiß, muslimische Männer und muslimische Frauen, gläubige Männer und gläubige Frauen, ergebene Männer und ergebene Frauen, wahrhaftige Männer und wahrhaftige Frauen, standhafte Männer und standhafte Frauen, demütige Männer und demütige Frauen, Almosen gebende Männer und Almosen gebende Frauen, fa stende Männer und fastende Frauen, Männer, die ihre Scham hüten und Frauen, die (ihre Scham) hüten, und Allahs viel gedenkende Männer und gedenkende Frauen für (all) sie hat Allah Vergebung und großartigen Lohn bereitet."
+"d": "Gewiß, muslimische Männer und muslimische Frauen, gläubige Männer und gläubige Frauen, ergebene Männer und ergebene Frauen, wahrhaftige Männer und wahrhaftige Frauen, standhafte Männer und standhafte Frauen, demütige Männer und demütige Frauen, Almosen gebende Männer und Almosen gebende Frauen, fastende Männer und fastende Frauen, Männer, die ihre Scham hüten und Frauen, die (ihre Scham) hüten, und Allahs viel gedenkende Männer und gedenkende Frauen für (all) sie hat Allah Vergebung und großartigen Lohn bereitet."
 },
 {
 "n": 36,
@@ -17979,7 +17979,7 @@ window.SURATEXT = {
 {
 "n": 50,
 "a": "يَٰٓأَيُّهَا ٱلنَّبِىُّ إِنَّآ أَحْلَلْنَا لَكَ أَزْوَٰجَكَ ٱلَّٰتِىٓ ءَاتَيْتَ أُجُورَهُنَّ وَمَا مَلَكَتْ يَمِينُكَ مِمَّآ أَفَآءَ ٱللَّهُ عَلَيْكَ وَبَنَاتِ عَمِّكَ وَبَنَاتِ عَمَّٰتِكَ وَبَنَاتِ خَالِكَ وَبَنَاتِ خَٰلَٰتِكَ ٱلَّٰتِى هَاجَرْنَ مَعَكَ وَٱمْرَأَةًۭ مُّؤْمِنَةً إِن وَهَبَتْ نَفْسَهَا لِلنَّبِىِّ إِنْ أَرَادَ ٱلنَّبِىُّ أَن يَسْتَنكِحَهَا خَالِصَةًۭ لَّكَ مِن دُونِ ٱلْمُؤْمِنِينَ ۗ قَدْ عَلِمْنَا مَا فَرَضْنَا عَلَيْهِمْ فِىٓ أَزْوَٰجِهِمْ وَمَا مَلَكَتْ أَيْمَٰنُهُمْ لِكَيْلَا يَكُونَ عَلَيْكَ حَرَجٌۭ ۗ وَكَانَ ٱللَّهُ غَفُورًۭا رَّحِيمًۭا",
-"d": "O Prophet, Wir haben dir (zu heiraten) erlaubt: deine Gattinnen, denen du ihren Lohn gegeben hast, das, was deine rechte Hand (an Sklavinnen) besitzt von dem, was Allah dir als Beute zugeteilt hat, die Töchter deiner Onkel väterlicherseits und die Töchter deiner Tanten väterlicherseits, die Töchter deiner Onkel müt terlicherseits und die Töchter deiner Tanten mütterlicherseits, die mit dir ausgewandert sind; auch eine (jede) gläubige Frau, wenn sie sich dem Propheten (ohne Gegenforderung) schenkt und falls der Prophet sie heiraten will: Dies ist dir vorbehalten unter Ausschluß der (übrigen) Gläubigen - Wir wissen wohl, was Wir ihnen hinsichtlich ihrer Gattinnen und dessen, was ihre rechte Hand (an Sklavinnen) besitzt, verpflichtend gemacht haben -, damit für dich kein Grund zur Bedrängnis bestehe. Und Allah ist Allvergebend und Barmherzig."
+"d": "O Prophet, Wir haben dir (zu heiraten) erlaubt: deine Gattinnen, denen du ihren Lohn gegeben hast, das, was deine rechte Hand (an Sklavinnen) besitzt von dem, was Allah dir als Beute zugeteilt hat, die Töchter deiner Onkel väterlicherseits und die Töchter deiner Tanten väterlicherseits, die Töchter deiner Onkel mütterlicherseits und die Töchter deiner Tanten mütterlicherseits, die mit dir ausgewandert sind; auch eine (jede) gläubige Frau, wenn sie sich dem Propheten (ohne Gegenforderung) schenkt und falls der Prophet sie heiraten will: Dies ist dir vorbehalten unter Ausschluß der (übrigen) Gläubigen - Wir wissen wohl, was Wir ihnen hinsichtlich ihrer Gattinnen und dessen, was ihre rechte Hand (an Sklavinnen) besitzt, verpflichtend gemacht haben -, damit für dich kein Grund zur Bedrängnis bestehe. Und Allah ist Allvergebend und Barmherzig."
 },
 {
 "n": 51,
@@ -17989,7 +17989,7 @@ window.SURATEXT = {
 {
 "n": 52,
 "a": "لَّا يَحِلُّ لَكَ ٱلنِّسَآءُ مِنۢ بَعْدُ وَلَآ أَن تَبَدَّلَ بِهِنَّ مِنْ أَزْوَٰجٍۢ وَلَوْ أَعْجَبَكَ حُسْنُهُنَّ إِلَّا مَا مَلَكَتْ يَمِينُكَ ۗ وَكَانَ ٱللَّهُ عَلَىٰ كُلِّ شَىْءٍۢ رَّقِيبًۭا",
-"d": "Darüber hinaus ist dir weder erlaubt, Frauen zu heiraten noch sie gegen (andere) Gattinnen einzutauschen, auch wenn ihre Schönheit dir gefallen sollte, mit Aus nahme dessen, was deine rechte Hand (an Sklavinnen) besitzt. Und Allah ist Wächter über alles."
+"d": "Darüber hinaus ist dir weder erlaubt, Frauen zu heiraten noch sie gegen (andere) Gattinnen einzutauschen, auch wenn ihre Schönheit dir gefallen sollte, mit Ausnahme dessen, was deine rechte Hand (an Sklavinnen) besitzt. Und Allah ist Wächter über alles."
 },
 {
 "n": 53,
@@ -18024,7 +18024,7 @@ window.SURATEXT = {
 {
 "n": 59,
 "a": "يَٰٓأَيُّهَا ٱلنَّبِىُّ قُل لِّأَزْوَٰجِكَ وَبَنَاتِكَ وَنِسَآءِ ٱلْمُؤْمِنِينَ يُدْنِينَ عَلَيْهِنَّ مِن جَلَٰبِيبِهِنَّ ۚ ذَٰلِكَ أَدْنَىٰٓ أَن يُعْرَفْنَ فَلَا يُؤْذَيْنَ ۗ وَكَانَ ٱللَّهُ غَفُورًۭا رَّحِيمًۭا",
-"d": "O Prophet, sag deinen Gattinnen und deinen Töchtern und den Frauen der Gläubigen, sie sollen etwas von ihrem Überwurf über sich herunterziehen. Das ist eher geeignet, daß sie erkannt und so nicht belästigt werden. Und Allah ist Allver gebend und Barmherzig."
+"d": "O Prophet, sag deinen Gattinnen und deinen Töchtern und den Frauen der Gläubigen, sie sollen etwas von ihrem Überwurf über sich herunterziehen. Das ist eher geeignet, daß sie erkannt und so nicht belästigt werden. Und Allah ist Allvergebend und Barmherzig."
 },
 {
 "n": 60,
@@ -18094,7 +18094,7 @@ window.SURATEXT = {
 {
 "n": 73,
 "a": "لِّيُعَذِّبَ ٱللَّهُ ٱلْمُنَٰفِقِينَ وَٱلْمُنَٰفِقَٰتِ وَٱلْمُشْرِكِينَ وَٱلْمُشْرِكَٰتِ وَيَتُوبَ ٱللَّهُ عَلَى ٱلْمُؤْمِنِينَ وَٱلْمُؤْمِنَٰتِ ۗ وَكَانَ ٱللَّهُ غَفُورًۭا رَّحِيمًۢا",
-"d": "(Das ist so,) damit Allah die Heuchler, Männer und Frauen, und die Götzendiener, Männer und Frauen, straft und sich den Gläubigen, Männern und Frauen, ReueAnnehmend zuwendet. Allah ist Allvergebend und Barmherzig."
+"d": "(Das ist so,) damit Allah die Heuchler, Männer und Frauen, und die Götzendiener, Männer und Frauen, straft und sich den Gläubigen, Männern und Frauen, Reue-Annehmend zuwendet. Allah ist Allvergebend und Barmherzig."
 }
 ],
 "34": [
@@ -18146,7 +18146,7 @@ window.SURATEXT = {
 {
 "n": 10,
 "a": "۞ وَلَقَدْ ءَاتَيْنَا دَاوُۥدَ مِنَّا فَضْلًۭا ۖ يَٰجِبَالُ أَوِّبِى مَعَهُۥ وَٱلطَّيْرَ ۖ وَأَلَنَّا لَهُ ٱلْحَدِيدَ",
-"d": "Und Wir gaben ja Dawud eine Huld von Uns. - \"Ihr Berge, preist (Allah) im Widerhall mit ihm, und auch ihr Vögel.\" Und Wir machten für ihn das Eisen ge schmeidig:"
+"d": "Und Wir gaben ja Dawud eine Huld von Uns. - \"Ihr Berge, preist (Allah) im Widerhall mit ihm, und auch ihr Vögel.\" Und Wir machten für ihn das Eisen geschmeidig:"
 },
 {
 "n": 11,
@@ -18171,12 +18171,12 @@ window.SURATEXT = {
 {
 "n": 15,
 "a": "لَقَدْ كَانَ لِسَبَإٍۢ فِى مَسْكَنِهِمْ ءَايَةٌۭ ۖ جَنَّتَانِ عَن يَمِينٍۢ وَشِمَالٍۢ ۖ كُلُوا۟ مِن رِّزْقِ رَبِّكُمْ وَٱشْكُرُوا۟ لَهُۥ ۚ بَلْدَةٌۭ طَيِّبَةٌۭ وَرَبٌّ غَفُورٌۭ",
-"d": "Die Sabaer hatten ja in ihrem Wohnort ein Zeichen: zwei Gärten zur Rechten und zur Linken. - \"Eßt von der Versorgung eures Herrn und dankt Ihm. Eine gute Ort schaft (ist es) und ein Allvergebender Herr.\""
+"d": "Die Sabäer hatten ja in ihrem Wohnort ein Zeichen: zwei Gärten zur Rechten und zur Linken. - \"Eßt von der Versorgung eures Herrn und dankt Ihm. Eine gute Ortschaft (ist es) und ein Allvergebender Herr.\""
 },
 {
 "n": 16,
 "a": "فَأَعْرَضُوا۟ فَأَرْسَلْنَا عَلَيْهِمْ سَيْلَ ٱلْعَرِمِ وَبَدَّلْنَٰهُم بِجَنَّتَيْهِمْ جَنَّتَيْنِ ذَوَاتَىْ أُكُلٍ خَمْطٍۢ وَأَثْلٍۢ وَشَىْءٍۢ مِّن سِدْرٍۢ قَلِيلٍۢ",
-"d": "Aber sie wandten sich ab. Da sandten Wir gegen sie die Flut des Staudammes, und Wir tauschten ihnen ihre zwei Gärten aus gegen zwei Gärten mit bitterem Ern teertrag und Tamarisken und einigen wenigen Zizyphusbäumen."
+"d": "Aber sie wandten sich ab. Da sandten Wir gegen sie die Flut des Staudammes, und Wir tauschten ihnen ihre zwei Gärten aus gegen zwei Gärten mit bitterem Ernteertrag und Tamarisken und einigen wenigen Zizyphusbäumen."
 },
 {
 "n": 17,
@@ -18211,7 +18211,7 @@ window.SURATEXT = {
 {
 "n": 23,
 "a": "وَلَا تَنفَعُ ٱلشَّفَٰعَةُ عِندَهُۥٓ إِلَّا لِمَنْ أَذِنَ لَهُۥ ۚ حَتَّىٰٓ إِذَا فُزِّعَ عَن قُلُوبِهِمْ قَالُوا۟ مَاذَا قَالَ رَبُّكُمْ ۖ قَالُوا۟ ٱلْحَقَّ ۖ وَهُوَ ٱلْعَلِىُّ ٱلْكَبِيرُ",
-"d": "Auch nützt bei Ihm die Fürsprache nicht - außer, wem Er es erlaubt. Wenn dann der Schrecken von ihren Herzen genommen ist, sagen sie: \"Was hat euer Herr ge sagt?\" Sie sagen: \"Die Wahrheit\", und Er ist der Erhabene, der Große."
+"d": "Auch nützt bei Ihm die Fürsprache nicht - außer, wem Er es erlaubt. Wenn dann der Schrecken von ihren Herzen genommen ist, sagen sie: \"Was hat euer Herr gesagt?\" Sie sagen: \"Die Wahrheit\", und Er ist der Erhabene, der Große."
 },
 {
 "n": 24,
@@ -18458,7 +18458,7 @@ window.SURATEXT = {
 {
 "n": 18,
 "a": "وَلَا تَزِرُ وَازِرَةٌۭ وِزْرَ أُخْرَىٰ ۚ وَإِن تَدْعُ مُثْقَلَةٌ إِلَىٰ حِمْلِهَا لَا يُحْمَلْ مِنْهُ شَىْءٌۭ وَلَوْ كَانَ ذَا قُرْبَىٰٓ ۗ إِنَّمَا تُنذِرُ ٱلَّذِينَ يَخْشَوْنَ رَبَّهُم بِٱلْغَيْبِ وَأَقَامُوا۟ ٱلصَّلَوٰةَ ۚ وَمَن تَزَكَّىٰ فَإِنَّمَا يَتَزَكَّىٰ لِنَفْسِهِۦ ۚ وَإِلَى ٱللَّهِ ٱلْمَصِيرُ",
-"d": "Keine lasttragende (Seele) nimmt die Last einer anderen auf sich. Und wenn eine Schwerbeladene (zum Mittragen) ihrer Last aufruft, wird nichts davon (für sie) getragen, und handelte es sich dabei um einen Verwandten . Du kannst nur diejenigen warnen, die ihren Herrn im Verborgenen fürchten und das Gebet verrichten. Und wer sich läutert, läutert sich nur zu seinem eigenen Vorteil. Und zu Allah ist der Ausgang."
+"d": "Keine lasttragende (Seele) nimmt die Last einer anderen auf sich. Und wenn eine Schwerbeladene (zum Mittragen) ihrer Last aufruft, wird nichts davon (für sie) getragen, und handelte es sich dabei um einen Verwandten. Du kannst nur diejenigen warnen, die ihren Herrn im Verborgenen fürchten und das Gebet verrichten. Und wer sich läutert, läutert sich nur zu seinem eigenen Vorteil. Und zu Allah ist der Ausgang."
 },
 {
 "n": 19,
@@ -18578,7 +18578,7 @@ window.SURATEXT = {
 {
 "n": 42,
 "a": "وَأَقْسَمُوا۟ بِٱللَّهِ جَهْدَ أَيْمَٰنِهِمْ لَئِن جَآءَهُمْ نَذِيرٌۭ لَّيَكُونُنَّ أَهْدَىٰ مِنْ إِحْدَى ٱلْأُمَمِ ۖ فَلَمَّا جَآءَهُمْ نَذِيرٌۭ مَّا زَادَهُمْ إِلَّا نُفُورًا",
-"d": "Und sie haben bei Allah ihren kräftigsten Eid geschworen, sie würden, wenn ein Warner zu ihnen käme, wahrlich eher rechtgeleitet sein als irgendeine der Ge meinschaften. Als dann aber ein Warner zu ihnen kam, mehrte es in ihnen nur (noch) die Abneigung,"
+"d": "Und sie haben bei Allah ihren kräftigsten Eid geschworen, sie würden, wenn ein Warner zu ihnen käme, wahrlich eher rechtgeleitet sein als irgendeine der Gemeinschaften. Als dann aber ein Warner zu ihnen kam, mehrte es in ihnen nur (noch) die Abneigung,"
 },
 {
 "n": 43,
@@ -18665,7 +18665,7 @@ window.SURATEXT = {
 {
 "n": 14,
 "a": "إِذْ أَرْسَلْنَآ إِلَيْهِمُ ٱثْنَيْنِ فَكَذَّبُوهُمَا فَعَزَّزْنَا بِثَالِثٍۢ فَقَالُوٓا۟ إِنَّآ إِلَيْكُم مُّرْسَلُونَ",
-"d": "Als Wir zwei zu ihnen sandten, da bezichtigten sie beide der Lüge, und so brachten Wir durch einen dritten Verstärkung. Sie sagten: \"Gewiß, wir sind zu euch ge sandt.\""
+"d": "Als Wir zwei zu ihnen sandten, da bezichtigten sie beide der Lüge, und so brachten Wir durch einen dritten Verstärkung. Sie sagten: \"Gewiß, wir sind zu euch gesandt.\""
 },
 {
 "n": 15,
@@ -18800,7 +18800,7 @@ window.SURATEXT = {
 {
 "n": 41,
 "a": "وَءَايَةٌۭ لَّهُمْ أَنَّا حَمَلْنَا ذُرِّيَّتَهُمْ فِى ٱلْفُلْكِ ٱلْمَشْحُونِ",
-"d": "Und ein Zeichen ist es für sie, daß Wir ihre Nachkommenschaft vollbeladenen Schiff trugen."
+"d": "Und ein Zeichen ist es für sie, daß Wir ihre Nachkommenschaft auf dem vollbeladenen Schiff trugen."
 },
 {
 "n": 42,
@@ -19067,7 +19067,7 @@ window.SURATEXT = {
 {
 "n": 11,
 "a": "فَٱسْتَفْتِهِمْ أَهُمْ أَشَدُّ خَلْقًا أَم مَّنْ خَلَقْنَآ ۚ إِنَّا خَلَقْنَٰهُم مِّن طِينٍۢ لَّازِبٍۭ",
-"d": "Frage sie doch um ihre Meinung: Ist es etwa schwerer, sie zu erschaffen als wen Wir (sonst) erschaffen"
+"d": "Frage sie doch um ihre Meinung: Ist es etwa schwerer, sie zu erschaffen als wen Wir (sonst) erschaffen haben? Wir haben sie ja aus haftendem Lehm erschaffen."
 },
 {
 "n": 12,
@@ -19272,7 +19272,7 @@ window.SURATEXT = {
 {
 "n": 52,
 "a": "يَقُولُ أَءِنَّكَ لَمِنَ ٱلْمُصَدِّقِينَ",
-"d": "der da sagte: .Gehörst du wirklich zu denjenigen, die es für wahr halten?"
+"d": "der da sagte: ,Gehörst du wirklich zu denjenigen, die es für wahr halten?"
 },
 {
 "n": 53,
@@ -19382,7 +19382,7 @@ window.SURATEXT = {
 {
 "n": 74,
 "a": "إِلَّا عِبَادَ ٱللَّهِ ٱلْمُخْلَصِينَ",
-"d": "außer Allahs auserlesener Diener."
+"d": "außer Allahs auserlesenen Dienern."
 },
 {
 "n": 75,
@@ -19412,7 +19412,7 @@ window.SURATEXT = {
 {
 "n": 80,
 "a": "إِنَّا كَذَٰلِكَ نَجْزِى ٱلْمُحْسِنِينَ",
-"d": "Gewiß, so vergelten Wir den Gutes Tuenden."
+"d": "Gewiß, so vergelten Wir den Rechtschaffenen."
 },
 {
 "n": 81,
@@ -19617,7 +19617,7 @@ window.SURATEXT = {
 {
 "n": 121,
 "a": "إِنَّا كَذَٰلِكَ نَجْزِى ٱلْمُحْسِنِينَ",
-"d": "Gewiß, so vergelten Wir den Gutes Tuenden."
+"d": "Gewiß, so vergelten Wir den Rechtschaffenen."
 },
 {
 "n": 122,
@@ -19667,7 +19667,7 @@ window.SURATEXT = {
 {
 "n": 131,
 "a": "إِنَّا كَذَٰلِكَ نَجْزِى ٱلْمُحْسِنِينَ",
-"d": "Gewiß, so vergelten Wir den Gutes Tuenden."
+"d": "Gewiß, so vergelten Wir den Rechtschaffenen."
 },
 {
 "n": 132,
@@ -19822,7 +19822,7 @@ window.SURATEXT = {
 {
 "n": 162,
 "a": "مَآ أَنتُمْ عَلَيْهِ بِفَٰتِنِينَ",
-"d": "könnt niemanden gegen Ihn verfuhren,"
+"d": "könnt niemanden gegen Ihn verführen,"
 },
 {
 "n": 163,
@@ -19994,7 +19994,7 @@ window.SURATEXT = {
 {
 "n": 14,
 "a": "إِن كُلٌّ إِلَّا كَذَّبَ ٱلرُّسُلَ فَحَقَّ عِقَابِ",
-"d": "Al]e ausnahmslos bezichtigten die Gesandten der Lüge, so wurde Meine Bestra fung unvermeidlich fällig."
+"d": "Alle ausnahmslos bezichtigten die Gesandten der Lüge, so wurde Meine Bestrafung unvermeidlich fällig."
 },
 {
 "n": 15,
@@ -20039,7 +20039,7 @@ window.SURATEXT = {
 {
 "n": 23,
 "a": "إِنَّ هَٰذَآ أَخِى لَهُۥ تِسْعٌۭ وَتِسْعُونَ نَعْجَةًۭ وَلِىَ نَعْجَةٌۭ وَٰحِدَةٌۭ فَقَالَ أَكْفِلْنِيهَا وَعَزَّنِى فِى ٱلْخِطَابِ",
-"d": "Dieser da, mein Bruder, hat neunundneunzig weibliche Schafe, ich aber (nur) ein einziges Schaf. Dann sagte er: .Vertraue es mir an', und er überwand mich in der Rede.\""
+"d": "Dieser da, mein Bruder, hat neunundneunzig weibliche Schafe, ich aber (nur) ein einziges Schaf. Dann sagte er: ,Vertraue es mir an', und er überwand mich in der Rede.\""
 },
 {
 "n": 24,
@@ -20139,7 +20139,7 @@ window.SURATEXT = {
 {
 "n": 43,
 "a": "وَوَهَبْنَا لَهُۥٓ أَهْلَهُۥ وَمِثْلَهُم مَّعَهُمْ رَحْمَةًۭ مِّنَّا وَذِكْرَىٰ لِأُو۟لِى ٱلْأَلْبَٰبِ",
-"d": "Und Wir schenkten ihm seine Angehörigen (wieder) und noch einmal die gleiche Zahl dazu, aus Barmherzigkeit von Uns und als Ermahnung für diejenigen, die Ver stand besitzen."
+"d": "Und Wir schenkten ihm seine Angehörigen (wieder) und noch einmal die gleiche Zahl dazu, aus Barmherzigkeit von Uns und als Ermahnung für diejenigen, die Verstand besitzen."
 },
 {
 "n": 44,
@@ -20164,7 +20164,7 @@ window.SURATEXT = {
 {
 "n": 48,
 "a": "وَٱذْكُرْ إِسْمَٰعِيلَ وَٱلْيَسَعَ وَذَا ٱلْكِفْلِ ۖ وَكُلٌّۭ مِّنَ ٱلْأَخْيَارِ",
-"d": "Und gedenke Isma'ils, Alyasa's und Du '1-Kifls. Alle gehören zu den Besten."
+"d": "Und gedenke Isma'ils, Alyasa's und Du'l-Kifls. Alle gehören zu den Besten."
 },
 {
 "n": 49,
@@ -20381,7 +20381,7 @@ window.SURATEXT = {
 {
 "n": 3,
 "a": "أَلَا لِلَّهِ ٱلدِّينُ ٱلْخَالِصُ ۚ وَٱلَّذِينَ ٱتَّخَذُوا۟ مِن دُونِهِۦٓ أَوْلِيَآءَ مَا نَعْبُدُهُمْ إِلَّا لِيُقَرِّبُونَآ إِلَى ٱللَّهِ زُلْفَىٰٓ إِنَّ ٱللَّهَ يَحْكُمُ بَيْنَهُمْ فِى مَا هُمْ فِيهِ يَخْتَلِفُونَ ۗ إِنَّ ٱللَّهَ لَا يَهْدِى مَنْ هُوَ كَٰذِبٌۭ كَفَّارٌۭ",
-"d": "Sicherlich, Allah gehört die aufrichtige Religion. Diejenigen aber, die sich anstatt Seiner Schutzherren nehmen (, sagen:) \"Wir dienen ihnen nur, damit sie uns Zutritt in Allahs Nähe verschaffen\" -, gewiß, Allah wird zwischen ihnen richten über das, worüber sie uneinig sind. Gewiß, Allah leitet nicht recht, wer ein Lügner und be harrlicher Ungläubiger ist."
+"d": "Sicherlich, Allah gehört die aufrichtige Religion. Diejenigen aber, die sich anstatt Seiner Schutzherren nehmen (, sagen:) \"Wir dienen ihnen nur, damit sie uns Zutritt in Allahs Nähe verschaffen\" -, gewiß, Allah wird zwischen ihnen richten über das, worüber sie uneinig sind. Gewiß, Allah leitet nicht recht, wer ein Lügner und beharrlicher Ungläubiger ist."
 },
 {
 "n": 4,
@@ -20411,7 +20411,7 @@ window.SURATEXT = {
 {
 "n": 9,
 "a": "أَمَّنْ هُوَ قَٰنِتٌ ءَانَآءَ ٱلَّيْلِ سَاجِدًۭا وَقَآئِمًۭا يَحْذَرُ ٱلْءَاخِرَةَ وَيَرْجُوا۟ رَحْمَةَ رَبِّهِۦ ۗ قُلْ هَلْ يَسْتَوِى ٱلَّذِينَ يَعْلَمُونَ وَٱلَّذِينَ لَا يَعْلَمُونَ ۗ إِنَّمَا يَتَذَكَّرُ أُو۟لُوا۟ ٱلْأَلْبَٰبِ",
-"d": "Ist etwa einer, der sich zu (verschiedenen) Stunden der Nacht in demütiger Andacht befindet, (ob er) sich niederwirft oder aufrecht steht, der sich vor dem Jenseits vorsieht und auf seines Herrn Barmherzigkeit hofft ...? - Sag: Sind etwa dieje nigen, die wissen, und diejenigen, die nicht wissen, gleich? Doch bedenken nur diejenigen, die Verstand besitzen."
+"d": "Ist etwa einer, der sich zu (verschiedenen) Stunden der Nacht in demütiger Andacht befindet, (ob er) sich niederwirft oder aufrecht steht, der sich vor dem Jenseits vorsieht und auf seines Herrn Barmherzigkeit hofft ...? - Sag: Sind etwa diejenigen, die wissen, und diejenigen, die nicht wissen, gleich? Doch bedenken nur diejenigen, die Verstand besitzen."
 },
 {
 "n": 10,
@@ -20556,7 +20556,7 @@ window.SURATEXT = {
 {
 "n": 38,
 "a": "وَلَئِن سَأَلْتَهُم مَّنْ خَلَقَ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ لَيَقُولُنَّ ٱللَّهُ ۚ قُلْ أَفَرَءَيْتُم مَّا تَدْعُونَ مِن دُونِ ٱللَّهِ إِنْ أَرَادَنِىَ ٱللَّهُ بِضُرٍّ هَلْ هُنَّ كَٰشِفَٰتُ ضُرِّهِۦٓ أَوْ أَرَادَنِى بِرَحْمَةٍ هَلْ هُنَّ مُمْسِكَٰتُ رَحْمَتِهِۦ ۚ قُلْ حَسْبِىَ ٱللَّهُ ۖ عَلَيْهِ يَتَوَكَّلُ ٱلْمُتَوَكِّلُونَ",
-"d": "Und wenn du sie fragst, wer die Himmel und die Erde erschaffen hat, sagen sie ganz gewiß: \"Allah.\" Sag: Was meint ihr wohl zu dem, was ihr anstatt Allahs anruft; wenn Allah für mich Unheil will, können sie (dann) Sein Unheil hinwegnehmen? Oder wenn Er für mich Barmherzigkeit will, können sie (dann) Seine Barmherzigkeit zurückhalten? Sag: Meine Genüge ist Allah. Auf Ihn ver lassen sich diejenigen, die sich (überhaupt auf jemanden) verlassen."
+"d": "Und wenn du sie fragst, wer die Himmel und die Erde erschaffen hat, sagen sie ganz gewiß: \"Allah.\" Sag: Was meint ihr wohl zu dem, was ihr anstatt Allahs anruft; wenn Allah für mich Unheil will, können sie (dann) Sein Unheil hinwegnehmen? Oder wenn Er für mich Barmherzigkeit will, können sie (dann) Seine Barmherzigkeit zurückhalten? Sag: Meine Genüge ist Allah. Auf Ihn verlassen sich diejenigen, die sich (überhaupt auf jemanden) verlassen."
 },
 {
 "n": 39,
@@ -20721,7 +20721,7 @@ window.SURATEXT = {
 {
 "n": 71,
 "a": "وَسِيقَ ٱلَّذِينَ كَفَرُوٓا۟ إِلَىٰ جَهَنَّمَ زُمَرًا ۖ حَتَّىٰٓ إِذَا جَآءُوهَا فُتِحَتْ أَبْوَٰبُهَا وَقَالَ لَهُمْ خَزَنَتُهَآ أَلَمْ يَأْتِكُمْ رُسُلٌۭ مِّنكُمْ يَتْلُونَ عَلَيْكُمْ ءَايَٰتِ رَبِّكُمْ وَيُنذِرُونَكُمْ لِقَآءَ يَوْمِكُمْ هَٰذَا ۚ قَالُوا۟ بَلَىٰ وَلَٰكِنْ حَقَّتْ كَلِمَةُ ٱلْعَذَابِ عَلَى ٱلْكَٰفِرِينَ",
-"d": "Zur Hölle getrieben werden diejenigen, die ungläubig waren, in Scharen. Wenn sie dann dort ankommen, werden ihre Tore geöffnet und ihre Wärter sagen zu ihnen: \"Sind nicht zu euch Gesandte von euch (selbst) gekommen, die euch die Zeichen eures Herrn verlesen und euch die Begegnung mit diesem eurem Tag warnend an kündigen?\" Sie werden sagen: \"Ja doch! Aber das Wort der Strafe ist gegen die Ungläubigen unvermeidlich fällig geworden.\""
+"d": "Zur Hölle getrieben werden diejenigen, die ungläubig waren, in Scharen. Wenn sie dann dort ankommen, werden ihre Tore geöffnet und ihre Wärter sagen zu ihnen: \"Sind nicht zu euch Gesandte von euch (selbst) gekommen, die euch die Zeichen eures Herrn verlesen und euch die Begegnung mit diesem eurem Tag warnend ankündigen?\" Sie werden sagen: \"Ja doch! Aber das Wort der Strafe ist gegen die Ungläubigen unvermeidlich fällig geworden.\""
 },
 {
 "n": 72,
@@ -20828,7 +20828,7 @@ window.SURATEXT = {
 {
 "n": 17,
 "a": "ٱلْيَوْمَ تُجْزَىٰ كُلُّ نَفْسٍۭ بِمَا كَسَبَتْ ۚ لَا ظُلْمَ ٱلْيَوْمَ ۚ إِنَّ ٱللَّهَ سَرِيعُ ٱلْحِسَابِ",
-"d": "Heute wird jeder Seele das vergolten, was sie erworben hat. Heute gibt es kein Un recht. Gewiß, Allah ist schnell im Abrechnen."
+"d": "Heute wird jeder Seele das vergolten, was sie erworben hat. Heute gibt es kein Unrecht. Gewiß, Allah ist schnell im Abrechnen."
 },
 {
 "n": 18,
@@ -21572,7 +21572,7 @@ window.SURATEXT = {
 {
 "n": 26,
 "a": "وَيَسْتَجِيبُ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَيَزِيدُهُم مِّن فَضْلِهِۦ ۚ وَٱلْكَٰفِرُونَ لَهُمْ عَذَابٌۭ شَدِيدٌۭ",
-"d": "Und Er erhört diejenigen, die glauben und rechtschaffene Werke tun, und Er gibt ihnen noch mehr von Seiner Huld. Für die Ungläubigen aber wird es schmerzhafte Strafe geben."
+"d": "Und Er erhört diejenigen, die glauben und rechtschaffene Werke tun, und Er gibt ihnen noch mehr von Seiner Huld. Für die Ungläubigen aber wird es strenge Strafe geben."
 },
 {
 "n": 27,
@@ -21632,7 +21632,7 @@ window.SURATEXT = {
 {
 "n": 38,
 "a": "وَٱلَّذِينَ ٱسْتَجَابُوا۟ لِرَبِّهِمْ وَأَقَامُوا۟ ٱلصَّلَوٰةَ وَأَمْرُهُمْ شُورَىٰ بَيْنَهُمْ وَمِمَّا رَزَقْنَٰهُمْ يُنفِقُونَ",
-"d": "und diejenigen, die auf ihren Herrn hören und das Gebet verrichten, ihre An gelegenheiten) durch Beratung untereinander (regeln) und von dem ausgeben, womit Wir sie versorgt haben,"
+"d": "und diejenigen, die auf ihren Herrn hören und das Gebet verrichten, ihre Angelegenheit(en) durch Beratung untereinander (regeln) und von dem ausgeben, womit Wir sie versorgt haben,"
 },
 {
 "n": 39,
@@ -21904,7 +21904,7 @@ window.SURATEXT = {
 {
 "n": 39,
 "a": "وَلَن يَنفَعَكُمُ ٱلْيَوْمَ إِذ ظَّلَمْتُمْ أَنَّكُمْ فِى ٱلْعَذَابِ مُشْتَرِكُونَ",
-"d": "Heute wird euch, da ihr Unrecht getan habt, nicht nützen, daß ihr an demselben) Strafe teilhabt."
+"d": "Heute wird euch, da ihr Unrecht getan habt, nicht nützen, daß ihr an der(selben) Strafe teilhabt."
 },
 {
 "n": 40,
@@ -22054,7 +22054,7 @@ window.SURATEXT = {
 {
 "n": 69,
 "a": "ٱلَّذِينَ ءَامَنُوا۟ بِـَٔايَٰتِنَا وَكَانُوا۟ مُسْلِمِينَ",
-"d": "(ihr,) die ihr an Unsere Zeichen glaubtet und (Allah) ergeben wart."
+"d": "(ihr,) die ihr an Unsere Zeichen glaubtet und (Uns) ergeben wart."
 },
 {
 "n": 70,
@@ -22114,7 +22114,7 @@ window.SURATEXT = {
 {
 "n": 81,
 "a": "قُلْ إِن كَانَ لِلرَّحْمَٰنِ وَلَدٌۭ فَأَنَا۠ أَوَّلُ ٱلْعَٰبِدِينَ",
-"d": "Sag: Wenn der Allerbarmer Kinder hätte, wäre ich der erste derjenigen, die (ihnen) dienen."
+"d": "Sag: Wenn der Allerbarmer Kinder hätte, wäre ich der erste derjenigen, die (Ihm) dienen."
 },
 {
 "n": 82,
@@ -22124,7 +22124,7 @@ window.SURATEXT = {
 {
 "n": 83,
 "a": "فَذَرْهُمْ يَخُوضُوا۟ وَيَلْعَبُوا۟ حَتَّىٰ يُلَٰقُوا۟ يَوْمَهُمُ ٱلَّذِى يُوعَدُونَ",
-"d": "So lasse sie schweifende Gespräche führen und ihr Spiel treiben, bis sie ihrem Tag begegnen, der ihnen angedroht ist."
+"d": "So lasse sie nur schweifende Gespräche führen und ihr Spiel treiben, bis sie ihrem Tag begegnen, der ihnen angedroht ist,"
 },
 {
 "n": 84,
@@ -22306,7 +22306,7 @@ window.SURATEXT = {
 {
 "n": 30,
 "a": "وَلَقَدْ نَجَّيْنَا بَنِىٓ إِسْرَٰٓءِيلَ مِنَ ٱلْعَذَابِ ٱلْمُهِينِ",
-"d": "Und Wir erretteten bereits die Kinder lsra'ils von der schmachvollen Qual,"
+"d": "Und Wir erretteten bereits die Kinder Isra'ils von der schmachvollen Qual,"
 },
 {
 "n": 31,
@@ -22553,7 +22553,7 @@ window.SURATEXT = {
 {
 "n": 20,
 "a": "هَٰذَا بَصَٰٓئِرُ لِلنَّاسِ وَهُدًۭى وَرَحْمَةٌۭ لِّقَوْمٍۢ يُوقِنُونَ",
-"d": "Dies sind einsichtbringende Zeichen für die Menschen und Rechtleitung und Barm herzigkeit für Leute, die überzeugt sind."
+"d": "Dies sind einsichtbringende Zeichen für die Menschen und Rechtleitung und Barmherzigkeit für Leute, die überzeugt sind."
 },
 {
 "n": 21,
@@ -22613,7 +22613,7 @@ window.SURATEXT = {
 {
 "n": 32,
 "a": "وَإِذَا قِيلَ إِنَّ وَعْدَ ٱللَّهِ حَقٌّۭ وَٱلسَّاعَةُ لَا رَيْبَ فِيهَا قُلْتُم مَّا نَدْرِى مَا ٱلسَّاعَةُ إِن نَّظُنُّ إِلَّا ظَنًّۭا وَمَا نَحْنُ بِمُسْتَيْقِنِينَ",
-"d": "Und wenn gesagt wurde: .Gewiß, Allahs Versprechen ist wahr, und an der Stunde gibt es keinen Zweifel', sagtet ihr: ,Wir wissen nicht, was die Stunde ist. Wir stellen ja nur Mutmaßungen an und sind gar nicht überzeugt'.\""
+"d": "Und wenn gesagt wurde: ,Gewiß, Allahs Versprechen ist wahr, und an der Stunde gibt es keinen Zweifel', sagtet ihr: ,Wir wissen nicht, was die Stunde ist. Wir stellen ja nur Mutmaßungen an und sind gar nicht überzeugt'.\""
 },
 {
 "n": 33,
@@ -22695,7 +22695,7 @@ window.SURATEXT = {
 {
 "n": 11,
 "a": "وَقَالَ ٱلَّذِينَ كَفَرُوا۟ لِلَّذِينَ ءَامَنُوا۟ لَوْ كَانَ خَيْرًۭا مَّا سَبَقُونَآ إِلَيْهِ ۚ وَإِذْ لَمْ يَهْتَدُوا۟ بِهِۦ فَسَيَقُولُونَ هَٰذَآ إِفْكٌۭ قَدِيمٌۭ",
-"d": "Und diejenigen, die ungläubig sind, sagen von denjenigen, die glauben: \"Wenn er etwas Gutes wäre, wären sie uns damit nicht zuvorgekommen.\" Und da sie sich nicht durch ihn rechtleiten lassen, werden sie sagen: \"Das ist eine alte unge heuerliche Lüge.\""
+"d": "Und diejenigen, die ungläubig sind, sagen von denjenigen, die glauben: \"Wenn er etwas Gutes wäre, wären sie uns damit nicht zuvorgekommen.\" Und da sie sich nicht durch ihn rechtleiten lassen, werden sie sagen: \"Das ist eine alte ungeheuerliche Lüge.\""
 },
 {
 "n": 12,
@@ -22805,7 +22805,7 @@ window.SURATEXT = {
 {
 "n": 33,
 "a": "أَوَلَمْ يَرَوْا۟ أَنَّ ٱللَّهَ ٱلَّذِى خَلَقَ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ وَلَمْ يَعْىَ بِخَلْقِهِنَّ بِقَٰدِرٍ عَلَىٰٓ أَن يُحْۦِىَ ٱلْمَوْتَىٰ ۚ بَلَىٰٓ إِنَّهُۥ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌۭ",
-"d": "Sehen sie denn nicht, daß Allah, Der die Himmel und die Erde erschaffen hat und bei ihrer Erschaffung nicht ermüdet ist, (auch) die Macht hat, die Toten wieder le bendig zu machen? Ja doch, gewiß, Er hat zu allem die Macht."
+"d": "Sehen sie denn nicht, daß Allah, Der die Himmel und die Erde erschaffen hat und bei ihrer Erschaffung nicht ermüdet ist, (auch) die Macht hat, die Toten wieder lebendig zu machen? Ja doch, gewiß, Er hat zu allem die Macht."
 },
 {
 "n": 34,
@@ -22837,7 +22837,7 @@ window.SURATEXT = {
 {
 "n": 4,
 "a": "فَإِذَا لَقِيتُمُ ٱلَّذِينَ كَفَرُوا۟ فَضَرْبَ ٱلرِّقَابِ حَتَّىٰٓ إِذَآ أَثْخَنتُمُوهُمْ فَشُدُّوا۟ ٱلْوَثَاقَ فَإِمَّا مَنًّۢا بَعْدُ وَإِمَّا فِدَآءً حَتَّىٰ تَضَعَ ٱلْحَرْبُ أَوْزَارَهَا ۚ ذَٰلِكَ وَلَوْ يَشَآءُ ٱللَّهُ لَٱنتَصَرَ مِنْهُمْ وَلَٰكِن لِّيَبْلُوَا۟ بَعْضَكُم بِبَعْضٍۢ ۗ وَٱلَّذِينَ قُتِلُوا۟ فِى سَبِيلِ ٱللَّهِ فَلَن يُضِلَّ أَعْمَٰلَهُمْ",
-"d": "Wenn ihr auf diejenigen, die ungläubig sind, (im Kampf) trefft, dann schlagt den Hals. Wenn ihr sie schließlich schwer niedergeschlagen habt, dann legt (ihnen) die Fesseln fest an. Danach (laßt sie) als Wohltat frei oder gegen Lösegeld, bis der Krieg seine Lasten ablegt. Dies (soll so sein)! Und wenn Allah wollte, würde Er sie wahrlich (allein) besiegen . Er will aber damit die einen von euch durch die anderen prüfen. Und denjenigen, die auf Allahs Weg getötet werden, wird Er ihre Werke nicht fehlgehen lassen;"
+"d": "Wenn ihr auf diejenigen, die ungläubig sind, (im Kampf) trefft, dann schlagt (ihnen auf) die Nacken. Wenn ihr sie schließlich schwer niedergeschlagen habt, dann legt (ihnen) die Fesseln fest an. Danach (laßt sie) als Wohltat frei oder gegen Lösegeld, bis der Krieg seine Lasten ablegt. Dies (soll so sein)! Und wenn Allah wollte, würde Er sie wahrlich (allein) besiegen. Er will aber damit die einen von euch durch die anderen prüfen. Und denjenigen, die auf Allahs Weg getötet werden, wird Er ihre Werke nicht fehlgehen lassen;"
 },
 {
 "n": 5,
@@ -23134,7 +23134,7 @@ window.SURATEXT = {
 {
 "n": 25,
 "a": "هُمُ ٱلَّذِينَ كَفَرُوا۟ وَصَدُّوكُمْ عَنِ ٱلْمَسْجِدِ ٱلْحَرَامِ وَٱلْهَدْىَ مَعْكُوفًا أَن يَبْلُغَ مَحِلَّهُۥ ۚ وَلَوْلَا رِجَالٌۭ مُّؤْمِنُونَ وَنِسَآءٌۭ مُّؤْمِنَٰتٌۭ لَّمْ تَعْلَمُوهُمْ أَن تَطَـُٔوهُمْ فَتُصِيبَكُم مِّنْهُم مَّعَرَّةٌۢ بِغَيْرِ عِلْمٍۢ ۖ لِّيُدْخِلَ ٱللَّهُ فِى رَحْمَتِهِۦ مَن يَشَآءُ ۚ لَوْ تَزَيَّلُوا۟ لَعَذَّبْنَا ٱلَّذِينَ كَفَرُوا۟ مِنْهُمْ عَذَابًا أَلِيمًا",
-"d": "Sie sind es, die ungläubig gewesen sind und euch von der geschützten Gebetsstätte abgehalten und die Opfertiere aufgehalten haben, daß sie (nicht) ihren Schlachtort erreichen. Und wenn es (dort) nicht gläubige Männer und gläubige Frauen gegeben hätte, die ihr nicht kanntet, und damit ihr sie nicht niedertretet und damit euch nicht dadurch Schande ohne Wissen trifft, (haben Wir ..?. Dies,) damit Allah in Seine Barmherzigkeit eingehen läßt, wen Er will. Wenn diese sich (von den Un gläubigen) deutlich getrennt hätten, hätten Wir diejenigen von ihnen, die ungläubig sind, wahrlich mit schmerzhafter Strafe gestraft."
+"d": "Sie sind es, die ungläubig gewesen sind und euch von der geschützten Gebetsstätte abgehalten und die Opfertiere aufgehalten haben, daß sie (nicht) ihren Schlachtort erreichen. Und wenn es (dort) nicht gläubige Männer und gläubige Frauen gegeben hätte, die ihr nicht kanntet, und damit ihr sie nicht niedertretet und damit euch nicht dadurch Schande ohne Wissen trifft, (haben Wir ... Dies,) damit Allah in Seine Barmherzigkeit eingehen läßt, wen Er will. Wenn diese sich (von den Ungläubigen) deutlich getrennt hätten, hätten Wir diejenigen von ihnen, die ungläubig sind, wahrlich mit schmerzhafter Strafe gestraft."
 },
 {
 "n": 26,
@@ -23144,7 +23144,7 @@ window.SURATEXT = {
 {
 "n": 27,
 "a": "لَّقَدْ صَدَقَ ٱللَّهُ رَسُولَهُ ٱلرُّءْيَا بِٱلْحَقِّ ۖ لَتَدْخُلُنَّ ٱلْمَسْجِدَ ٱلْحَرَامَ إِن شَآءَ ٱللَّهُ ءَامِنِينَ مُحَلِّقِينَ رُءُوسَكُمْ وَمُقَصِّرِينَ لَا تَخَافُونَ ۖ فَعَلِمَ مَا لَمْ تَعْلَمُوا۟ فَجَعَلَ مِن دُونِ ذَٰلِكَ فَتْحًۭا قَرِيبًا",
-"d": "Allah hat ja Seinem Gesandten das Traumgesicht der Wahrheit entsprechend wahr gemacht: Ihr werdet ganz gewiß, wenn Allah will, die geschützte Gebetsstätte in Sicherheit betreten, sowohl mit geschorenem Kopf als auch (mit) gekürztem Haar), und ohne euch zu fürchten. Er wußte doch, was ihr nicht wußtet, und so be stimmte Er (für euch) vorher einen nahen Sieg."
+"d": "Allah hat ja Seinem Gesandten das Traumgesicht der Wahrheit entsprechend wahr gemacht: Ihr werdet ganz gewiß, wenn Allah will, die geschützte Gebetsstätte in Sicherheit betreten, sowohl mit geschorenem Kopf als auch (mit) gekürzt(em Haar), und ohne euch zu fürchten. Er wußte doch, was ihr nicht wußtet, und so bestimmte Er (für euch) vorher einen nahen Sieg."
 },
 {
 "n": 28,
@@ -23765,7 +23765,7 @@ window.SURATEXT = {
 {
 "n": 58,
 "a": "إِنَّ ٱللَّهَ هُوَ ٱلرَّزَّاقُ ذُو ٱلْقُوَّةِ ٱلْمَتِينُ",
-"d": "Gewiß, Allah ist der Versorger, der Besitzer von Kraft und der Feste ."
+"d": "Gewiß, Allah ist der Versorger, der Besitzer von Kraft und der Feste."
 },
 {
 "n": 59,
@@ -24179,7 +24179,7 @@ window.SURATEXT = {
 {
 "n": 31,
 "a": "وَلِلَّهِ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ لِيَجْزِىَ ٱلَّذِينَ أَسَٰٓـُٔوا۟ بِمَا عَمِلُوا۟ وَيَجْزِىَ ٱلَّذِينَ أَحْسَنُوا۟ بِٱلْحُسْنَى",
-"d": "Allah gehört (alles), was in den Himmeln und was auf der Erde ist, auf daß Er denjenigen, die Böses tun, das vergelte, was sie tun, und daß Er denjenigen, die Gutes tun, mit dem (Allerbesten vergelte."
+"d": "Allah gehört (alles), was in den Himmeln und was auf der Erde ist, auf daß Er denjenigen, die Böses tun, das vergelte, was sie tun, und daß Er denjenigen, die Gutes tun, mit dem (Aller)besten vergelte."
 },
 {
 "n": 32,
@@ -24993,7 +24993,7 @@ window.SURATEXT = {
 {
 "n": 76,
 "a": "مُتَّكِـِٔينَ عَلَىٰ رَفْرَفٍ خُضْرٍۢ وَعَبْقَرِىٍّ حِسَانٍۢ",
-"d": "Sie lehnen sich aufgrünen Decken und schönen Teppichen."
+"d": "Sie lehnen sich auf grünen Decken und schönen Teppichen."
 },
 {
 "n": 77,
@@ -25492,7 +25492,7 @@ window.SURATEXT = {
 {
 "n": 1,
 "a": "سَبَّحَ لِلَّهِ مَا فِى ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ ۖ وَهُوَ ٱلْعَزِيزُ ٱلْحَكِيمُ",
-"d": "Allah preist (alles), was in den Himmeln und auf der Erde ist. Und Er ist der Allmächtige und Allweise."
+"d": "Es preist Allah (alles), was in den Himmeln und auf der Erde ist. Und Er ist der Allmächtige und Allweise."
 },
 {
 "n": 2,
@@ -25612,7 +25612,7 @@ window.SURATEXT = {
 {
 "n": 25,
 "a": "لَقَدْ أَرْسَلْنَا رُسُلَنَا بِٱلْبَيِّنَٰتِ وَأَنزَلْنَا مَعَهُمُ ٱلْكِتَٰبَ وَٱلْمِيزَانَ لِيَقُومَ ٱلنَّاسُ بِٱلْقِسْطِ ۖ وَأَنزَلْنَا ٱلْحَدِيدَ فِيهِ بَأْسٌۭ شَدِيدٌۭ وَمَنَٰفِعُ لِلنَّاسِ وَلِيَعْلَمَ ٱللَّهُ مَن يَنصُرُهُۥ وَرُسُلَهُۥ بِٱلْغَيْبِ ۚ إِنَّ ٱللَّهَ قَوِىٌّ عَزِيزٌۭ",
-"d": "Wir haben ja Unsere Gesandten mit den klaren Beweisen gesandt und mit ihnen die Schrift und die Waage herabkommen lassen, damit die Menschen für die Gerechtigkeit eintreten. Und Wir haben das Eisen herabkommen lassen. In ihm ist starke Gewalt und Nutzen für die Menschen -, damit Allah kennt, wer Ihm und Seinen Gesandten im Verborgenen hilft. Gewiß, Allah ist Stark und Allmächtig."
+"d": "Wir haben ja Unsere Gesandten mit den klaren Beweisen gesandt und mit ihnen die Schrift und die Waage herabgesandt, damit die Menschen für die Gerechtigkeit eintreten. Und Wir haben das Eisen herabgesandt. In ihm ist starke Gewalt und Nutzen für die Menschen -, damit Allah kennt, wer Ihm und Seinen Gesandten im Verborgenen hilft. Gewiß, Allah ist Stark und Allmächtig."
 },
 {
 "n": 26,
@@ -25644,7 +25644,7 @@ window.SURATEXT = {
 {
 "n": 2,
 "a": "ٱلَّذِينَ يُظَٰهِرُونَ مِنكُم مِّن نِّسَآئِهِم مَّا هُنَّ أُمَّهَٰتِهِمْ ۖ إِنْ أُمَّهَٰتُهُمْ إِلَّا ٱلَّٰٓـِٔى وَلَدْنَهُمْ ۚ وَإِنَّهُمْ لَيَقُولُونَ مُنكَرًۭا مِّنَ ٱلْقَوْلِ وَزُورًۭا ۚ وَإِنَّ ٱللَّهَ لَعَفُوٌّ غَفُورٌۭ",
-"d": "Diejenigen von euch, die sich von ihren Frauen durch den Rückenschwur trennen - sie sind doch nicht ihre Mütter. Ihre Mütter sind nur diejenigen, die sie geboren haben. Sie sagen da fürwahr etwas Verwerfliches an Worten und etwas Falsches. Und Allah ist wahrlich All verzeihend und Allvergebend."
+"d": "Diejenigen von euch, die sich von ihren Frauen durch den Rückenschwur trennen - sie sind doch nicht ihre Mütter. Ihre Mütter sind nur diejenigen, die sie geboren haben. Sie sagen da fürwahr etwas Verwerfliches an Worten und etwas Falsches. Und Allah ist wahrlich Allverzeihend und Allvergebend."
 },
 {
 "n": 3,
@@ -25654,12 +25654,12 @@ window.SURATEXT = {
 {
 "n": 4,
 "a": "فَمَن لَّمْ يَجِدْ فَصِيَامُ شَهْرَيْنِ مُتَتَابِعَيْنِ مِن قَبْلِ أَن يَتَمَآسَّا ۖ فَمَن لَّمْ يَسْتَطِعْ فَإِطْعَامُ سِتِّينَ مِسْكِينًۭا ۚ ذَٰلِكَ لِتُؤْمِنُوا۟ بِٱللَّهِ وَرَسُولِهِۦ ۚ وَتِلْكَ حُدُودُ ٱللَّهِ ۗ وَلِلْكَٰفِرِينَ عَذَابٌ أَلِيمٌ",
-"d": "Wer aber keine (Möglichkeit dazu) findet, (der hat) zwei aufeinanderfolgende Monate (zu) fasten, bevor sie beide einander berühren. Wer (es) aber nicht kann, (der hat) sechzig Arme (zu) speisen. Dies, damit ihr an Allah und Seinen Gesandten glaubt. Dies sind Allahs Grenzen"
+"d": "Wer aber keine (Möglichkeit dazu) findet, (der hat) zwei aufeinanderfolgende Monate (zu) fasten, bevor sie beide einander berühren. Wer (es) aber nicht kann, (der hat) sechzig Arme (zu) speisen. Dies, damit ihr an Allah und Seinen Gesandten glaubt. Dies sind Allahs Grenzen. Und für die Ungläubigen wird es schmerzhafte Strafe geben."
 },
 {
 "n": 5,
 "a": "إِنَّ ٱلَّذِينَ يُحَآدُّونَ ٱللَّهَ وَرَسُولَهُۥ كُبِتُوا۟ كَمَا كُبِتَ ٱلَّذِينَ مِن قَبْلِهِمْ ۚ وَقَدْ أَنزَلْنَآ ءَايَٰتٍۭ بَيِّنَٰتٍۢ ۚ وَلِلْكَٰفِرِينَ عَذَابٌۭ مُّهِينٌۭ",
-"d": "Und für die Ungläubigen wird es schmerzhafte Strafe geben. Gewiß, diejenigen, die Allah und Seinem Gesandten zuwiderhandeln, werden niedergeworfen, wie diejenigen vor ihnen niedergeworfen worden sind. Wir haben ja doch klare Zeichen hinabgesandt. Und für die Ungläubigen wird es schmachvolle Strafe geben."
+"d": "Gewiß, diejenigen, die Allah und Seinem Gesandten zuwiderhandeln, werden niedergeworfen, wie diejenigen vor ihnen niedergeworfen worden sind. Wir haben ja doch klare Zeichen hinabgesandt. Und für die Ungläubigen wird es schmachvolle Strafe geben."
 },
 {
 "n": 6,
@@ -25751,7 +25751,7 @@ window.SURATEXT = {
 {
 "n": 1,
 "a": "سَبَّحَ لِلَّهِ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۖ وَهُوَ ٱلْعَزِيزُ ٱلْحَكِيمُ",
-"d": "Allah preist (alles), was in den Himmeln und was auf der Erde ist. Und Er ist der Allmächtige und All weise."
+"d": "Es preist Allah (alles), was in den Himmeln und was auf der Erde ist. Und Er ist der Allmächtige und Allweise."
 },
 {
 "n": 2,
@@ -26012,7 +26012,7 @@ window.SURATEXT = {
 {
 "n": 1,
 "a": "يُسَبِّحُ لِلَّهِ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ٱلْمَلِكِ ٱلْقُدُّوسِ ٱلْعَزِيزِ ٱلْحَكِيمِ",
-"d": "Allah preist (alles), was in den Himmeln und was auf der Erde ist, (Ihn), den König, den Heiligen, den Allmächtigen und Allweisen."
+"d": "Es preist Allah (alles), was in den Himmeln und was auf der Erde ist, (Ihn), den König, den Heiligen, den Allmächtigen und Allweisen."
 },
 {
 "n": 2,
@@ -26126,7 +26126,7 @@ window.SURATEXT = {
 {
 "n": 1,
 "a": "يُسَبِّحُ لِلَّهِ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۖ لَهُ ٱلْمُلْكُ وَلَهُ ٱلْحَمْدُ ۖ وَهُوَ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌ",
-"d": "Allah preist (alles), was in den Himmeln und (alles) was auf der Erde ist. Ihm gehört die Herrschaft, und Ihm gehört (alles) Lob, und Er hat zu allem die Macht."
+"d": "Es preist Allah (alles), was in den Himmeln und (alles) was auf der Erde ist. Ihm gehört die Herrschaft, und Ihm gehört (alles) Lob, und Er hat zu allem die Macht."
 },
 {
 "n": 2,
@@ -26218,12 +26218,12 @@ window.SURATEXT = {
 {
 "n": 1,
 "a": "يَٰٓأَيُّهَا ٱلنَّبِىُّ إِذَا طَلَّقْتُمُ ٱلنِّسَآءَ فَطَلِّقُوهُنَّ لِعِدَّتِهِنَّ وَأَحْصُوا۟ ٱلْعِدَّةَ ۖ وَٱتَّقُوا۟ ٱللَّهَ رَبَّكُمْ ۖ لَا تُخْرِجُوهُنَّ مِنۢ بُيُوتِهِنَّ وَلَا يَخْرُجْنَ إِلَّآ أَن يَأْتِينَ بِفَٰحِشَةٍۢ مُّبَيِّنَةٍۢ ۚ وَتِلْكَ حُدُودُ ٱللَّهِ ۚ وَمَن يَتَعَدَّ حُدُودَ ٱللَّهِ فَقَدْ ظَلَمَ نَفْسَهُۥ ۚ لَا تَدْرِى لَعَلَّ ٱللَّهَ يُحْدِثُ بَعْدَ ذَٰلِكَ أَمْرًۭا",
-"d": "O Prophet, wenn ihr euch von Frauen scheidet, dann scheidet euch von ihnen auf ihre Wartezeit hin, und berechnet die Wartezeit. Und fürchtet Allah, euren Herrn. Weist sie nicht aus ihren Häusern aus; sie sollen auch nicht selbst ausziehen, außer, sie begehen etwas klar Abscheuliches. Dies sind Allahs Grenzen"
+"d": "O Prophet, wenn ihr euch von Frauen scheidet, dann scheidet euch von ihnen auf ihre Wartezeit hin, und berechnet die Wartezeit. Und fürchtet Allah, euren Herrn. Weist sie nicht aus ihren Häusern aus; sie sollen auch nicht selbst ausziehen, außer, sie begehen etwas klar Abscheuliches. Dies sind Allahs Grenzen. Wer aber Allahs Grenzen übertritt, der fügt sich ja selbst Unrecht zu. Du weißt nicht, vielleicht führt Allah danach eine neue Lage herbei."
 },
 {
 "n": 2,
 "a": "فَإِذَا بَلَغْنَ أَجَلَهُنَّ فَأَمْسِكُوهُنَّ بِمَعْرُوفٍ أَوْ فَارِقُوهُنَّ بِمَعْرُوفٍۢ وَأَشْهِدُوا۟ ذَوَىْ عَدْلٍۢ مِّنكُمْ وَأَقِيمُوا۟ ٱلشَّهَٰدَةَ لِلَّهِ ۚ ذَٰلِكُمْ يُوعَظُ بِهِۦ مَن كَانَ يُؤْمِنُ بِٱللَّهِ وَٱلْيَوْمِ ٱلْءَاخِرِ ۚ وَمَن يَتَّقِ ٱللَّهَ يَجْعَل لَّهُۥ مَخْرَجًۭا",
-"d": "Wer aber Allahs Grenzen übertritt, der fügt sich ja selbst Unrecht zu. Du weißt nicht, vielleicht führt Allah danach eine neue Lage herbei. Wenn sie dann ihre Frist erreichen, so behaltet sie in rechtlicher Weise oder trennt euch von ihnen in rechtlicher Weise. Und nehmt zwei gerechte Personen von euch zu Zeugen, und legt das Zeugnis (in Aufrichtigkeit) um Allahs willen ab. Damit wird ermahnt, wer an Allah und den Jüngsten Tag glaubt. Und wer Allah fürchtet, dem schafft Er einen Ausweg"
+"d": "Wenn sie dann ihre Frist erreichen, so behaltet sie in rechtlicher Weise oder trennt euch von ihnen in rechtlicher Weise. Und nehmt zwei gerechte Personen von euch zu Zeugen, und legt das Zeugnis (in Aufrichtigkeit) um Allahs willen ab. Damit wird ermahnt, wer an Allah und den Jüngsten Tag glaubt. Und wer Allah fürchtet, dem schafft Er einen Ausweg"
 },
 {
 "n": 3,
@@ -26966,7 +26966,7 @@ window.SURATEXT = {
 {
 "n": 43,
 "a": "تَنزِيلٌۭ مِّن رَّبِّ ٱلْعَٰلَمِينَ",
-"d": "(Es ist) eine Offenbarung vom Herrn der Weltenbewohner."
+"d": "(Er ist) eine Offenbarung vom Herrn der Weltenbewohner."
 },
 {
 "n": 44,
@@ -27285,7 +27285,7 @@ window.SURATEXT = {
 {
 "n": 10,
 "a": "فَقُلْتُ ٱسْتَغْفِرُوا۟ رَبَّكُمْ إِنَّهُۥ كَانَ غَفَّارًۭا",
-"d": "Ich sagte: .Bittet euren Herrn um Vergebung - Er ist ja Allvergebend -,"
+"d": "Ich sagte: ,Bittet euren Herrn um Vergebung - Er ist ja Allvergebend -,"
 },
 {
 "n": 11,
@@ -27350,7 +27350,7 @@ window.SURATEXT = {
 {
 "n": 23,
 "a": "وَقَالُوا۟ لَا تَذَرُنَّ ءَالِهَتَكُمْ وَلَا تَذَرُنَّ وَدًّۭا وَلَا سُوَاعًۭا وَلَا يَغُوثَ وَيَعُوقَ وَنَسْرًۭا",
-"d": "Und sie haben gesagt: .Verlaßt doch nicht eure Götter; verlaßt doch nicht Wadd, noch Suwa\", noch Yagut,Ya'uq und Nasr.'"
+"d": "Und sie haben gesagt: ,Verlaßt doch nicht eure Götter; verlaßt doch nicht Wadd, noch Suwa\", noch Yagut, Ya'uq und Nasr.'"
 },
 {
 "n": 24,
@@ -27978,7 +27978,7 @@ window.SURATEXT = {
 {
 "n": 15,
 "a": "وَلَوْ أَلْقَىٰ مَعَاذِيرَهُۥ",
-"d": "auch wenn er seine Entschuldigungen vorbrächte ."
+"d": "auch wenn er seine Entschuldigungen vorbrächte."
 },
 {
 "n": 16,
@@ -28255,7 +28255,7 @@ window.SURATEXT = {
 {
 "n": 30,
 "a": "وَمَا تَشَآءُونَ إِلَّآ أَن يَشَآءَ ٱللَّهُ ۚ إِنَّ ٱللَّهَ كَانَ عَلِيمًا حَكِيمًۭا",
-"d": "Und ihr könnt nicht(s) wollen, außer daß Allah (es) will. Gewiß, Allah ist All wissend und All weise."
+"d": "Und ihr könnt nicht(s) wollen, außer daß Allah (es) will. Gewiß, Allah ist Allwissend und Allweise."
 },
 {
 "n": 31,
@@ -28322,7 +28322,7 @@ window.SURATEXT = {
 {
 "n": 12,
 "a": "لِأَىِّ يَوْمٍ أُجِّلَتْ",
-"d": "Aufweichen Tag ist ihre Frist festgelegt worden?"
+"d": "Auf weichen Tag ist ihre Frist festgelegt worden?"
 },
 {
 "n": 13,
@@ -30358,7 +30358,7 @@ window.SURATEXT = {
 {
 "n": 13,
 "a": "فَكُّ رَقَبَةٍ",
-"d": "(Es ist) die Freilassung eines Sklaven10"
+"d": "(Es ist) die Freilassung eines Sklaven"
 },
 {
 "n": 14,
@@ -30682,7 +30682,7 @@ window.SURATEXT = {
 "95": [
 {
 "n": 1,
-"a": "بِّسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ وَٱلتِّينِ وَٱلزَّيْتُونِ",
+"a": "وَٱلتِّينِ وَٱلزَّيْتُونِ",
 "d": "Bei der Feige und der Olive"
 },
 {
@@ -30821,7 +30821,7 @@ window.SURATEXT = {
 "97": [
 {
 "n": 1,
-"a": "بِّسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ إِنَّآ أَنزَلْنَٰهُ فِى لَيْلَةِ ٱلْقَدْرِ",
+"a": "إِنَّآ أَنزَلْنَٰهُ فِى لَيْلَةِ ٱلْقَدْرِ",
 "d": "Wir haben ihn ja in der Nacht der Bestimmung hinabgesandt."
 },
 {
@@ -31249,7 +31249,7 @@ window.SURATEXT = {
 {
 "n": 3,
 "a": "إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ",
-"d": "Gewiß, derjenige, der dich haßt, - er ist vom Guten abgetrennt ."
+"d": "Gewiß, derjenige, der dich haßt, - er ist vom Guten abgetrennt."
 }
 ],
 "109": [
@@ -31298,7 +31298,7 @@ window.SURATEXT = {
 {
 "n": 3,
 "a": "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًۢا",
-"d": "dann lobpreise deinen Herrn und bitte Ihn um Vergebung; gewiß, Er ist Reueannehmend."
+"d": "dann lobpreise deinen Herrn und bitte Ihn um Vergebung; gewiß, Er ist Reue-Annehmend."
 }
 ],
 "111": [
@@ -31332,7 +31332,7 @@ window.SURATEXT = {
 {
 "n": 1,
 "a": "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
-"d": "Sag: Er ist Allah, ein Einer,"
+"d": "Sag: Er ist Allah, Einer,"
 },
 {
 "n": 2,

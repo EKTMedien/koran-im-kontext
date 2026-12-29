@@ -7,6 +7,6 @@ Eine Koran-App auf Deutsch. Sie merkt sich die Seite im Medina-Mushaf, hilft bei
 - iPhone: in Safari öffnen → Teilen → „Zum Home-Bildschirm“
 - Mac: in Safari öffnen → Ablage → „Zum Dock hinzufügen“
 
-Quellen: Arabischer Korantext (Uthmani) und Übersetzung Bubenheim & Elyas über api.alquran.cloud; Duʿā-Texte nach Ḥiṣn al-Muslim (hisnmuslim.com); Rezitation von everyayah.com; Wort-Zeitmarken von quran-align (Colin Fair, github.com/cpfair/quran-align, CC BY 4.0). Die Inhalte sind Zusammenfassungen und ersetzen keine Gelehrten.
+Quellen: Arabischer Korantext (Uthmani) und Übersetzung Bubenheim & Elyas über api.alquran.cloud, Vers für Vers abgeglichen mit QuranEnc.com (german_bubenheim); Duʿā-Texte nach Ḥiṣn al-Muslim (hisnmuslim.com); Rezitation von everyayah.com; Wort-Zeitmarken von quran-align (Colin Fair, github.com/cpfair/quran-align, CC BY 4.0). Die Inhalte sind Zusammenfassungen und ersetzen keine Gelehrten.
 
 Schriften: Reddit Sans und Amiri (SIL Open Font License); für die beiden Schmuckseiten des 3D-Korans die Seitenschriften des Medina-Mushafs vom König-Fahd-Komplex (über quran.com). 3D: three.js (MIT).

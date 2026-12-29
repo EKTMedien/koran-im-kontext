@@ -15,6 +15,8 @@ python3 werkzeuge/bauen.py         # Pflicht nach jeder Änderung: neue Version 
 git push                           # nach 1–2 Minuten live
 ```
 
+`bauen.py` prüft zuerst alle 6236 Verse (`werkzeuge/verse_pruefen.py`) und bricht ab, wenn ein Vers, eine Übersetzung oder ein Lernstück nicht an seiner Stelle steht. Diese Prüfung nie umgehen oder abschwächen: Ein verrutschter Koranvers darf auf keinen Fall veröffentlicht werden. Ist `suratext.js` absichtlich geändert, gibt `python3 werkzeuge/verse_pruefen.py --freigeben` den Stand frei, aber nur wenn er mit QuranEnc.com übereinstimmt.
+
 Ohne `bauen.py` bleibt die Versionsnummer gleich und installierte Apps bekommen die Änderung nie. Installierte Apps zeigen nach dem Update oben „Neue Version verfügbar“.
 
 ## Dateien
@@ -43,7 +45,7 @@ Ohne `bauen.py` bleibt die Versionsnummer gleich und installierte Apps bekommen 
 - Nichts von fremden Servern nachladen, was die App zum Starten braucht. Nur Ton kommt von außen (everyayah.com, hisnmuslim.com).
 - Diese Speicher-Namen nie umbenennen, daran hängen Fortschritt und bis zu 900 MB gespeicherter Ton: `kik-done`, `kik-dua-learned`, `kik-dua-liste`, `kik-dua-satz`, `kik-dua-stufe`, `kik-dua-wdh`, `kik-koran-seite`, `kik-lesestelle`, `kik-lese-art`, `kik-hifz-sure`, `kik-tempo`, `kik-letzte`, `kik-qibla-ort`, Cache `kik-audio-alafasy64-v1`, Cache `kik-eigene-ton-v1`. Neue Lernstände auch in `fortschritt.js` (`sammle`, `einspielen`) aufnehmen.
 - Hash-Ziele bleiben gültig: `#sure-2` (nur Verse lesen, Vorbild quran.com), `#l-112` (Lektion mit Erklärung), `#dua-ko22` (ganze Duʿā lesen), `#ueben-ve11`, `#wieder-ve11`, `#auswendig`, `#ueben-h114000`, `#duas-koran`, `#suren`, `#qibla`, `#kompass`, `#offline`, `#sichern`.
-- Koranverse nie abtippen, sondern aus `suratext.js` nehmen. Hadithe mit Werk und Nummer; umstrittene oder schwache Überlieferungen offen kennzeichnen.
+- Koranverse nie abtippen, sondern aus `suratext.js` nehmen. Die Basmala gehört nur in 1:1 und 27:30 zum Vers, sonst steht sie als eigene Zeile darüber. Hadithe mit Werk und Nummer; umstrittene oder schwache Überlieferungen offen kennzeichnen.
 - Gestaltung: tiefgrüner Grund, Gold als einzige Akzentfarbe, Listen auf runden Flächen, keine Kästen in Kästen. Lesetext ruhig und groß. Keine Emojis, Symbole aus `icons.js`.
 
 ## Häufige Aufgaben

@@ -70,6 +70,7 @@ window.QUELLEN = {
  ]},
  {t:"Ton", items:[
   {n:"Rezitation", d:"Mishary Alafasy, von everyayah.com. Duʿās aus Ḥiṣn al-Muslim von hisnmuslim.com."},
+  {n:"Abgleich der Verse", d:"Arabischer Text und Übersetzung (Bubenheim/Elyas) sind Vers für Vers mit QuranEnc.com abgeglichen."},
   {n:"Zeitmarken zum Auswendiglernen", d:"quran-align von Colin Fair (github.com/cpfair/quran-align), Lizenz CC BY 4.0, gekürzt. Damit spielt bei langen Versen nur das Stück, das du gerade lernst."}
  ]}
  ],

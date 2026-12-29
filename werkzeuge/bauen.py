@@ -4,6 +4,9 @@ Der Service Worker hält alle App-Dateien offline bereit. Seine Versionsnummer i
 bleibt sie gleich, bekommen installierte Apps die Änderungen nicht.
 """
 import hashlib, json, os, re, shutil
+import verse_pruefen
+
+verse_pruefen.pruefe()  # bricht ab, wenn ein Vers nicht an seiner Stelle steht
 
 # Der Name der App steht nur hier. bauen.py trägt ihn in index.html, manifest.webmanifest und app.js ein.
 NAME = "Tadabbur"

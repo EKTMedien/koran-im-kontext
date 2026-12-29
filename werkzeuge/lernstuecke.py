@@ -3,6 +3,7 @@
 ACHTUNG: Der Lernstand hängt an der Reihenfolge der Abschnitte. Ändert sich die Teilung, passt gespeicherter Fortschritt nicht mehr.
 
 Aufruf: python3 werkzeuge/lernstuecke.py Alafasy_128kbps.json
+Von Hand geändert: 78:40 (Schnitt bei 18000 ms), weil everyayah.com dort inzwischen eine längere Aufnahme hat.
 Zeitmarken: github.com/cpfair/quran-align (CC BY 4.0), Datei Alafasy_128kbps.json aus dem Release 2016-11-24.
 
 Stück     = ein Bildschirm: mehrere kurze Verse, ein Vers oder ein Teil eines langen Verses (etwa 5 bis 10 Wörter)
